@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f3844c3a88c312ca498d4ff1b77b307c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-dc1fea3c55676f3ff3570801747a2001.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -353,8 +353,12 @@ window.Quarto = {
 <span class="menu-text">Folktables</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
-<span class="menu-text">About</span></a>
+    <a class="nav-link" href="../notebooks/03_mechanism.html"> 
+<span class="menu-text">Mechanism</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../conclusions.html"> 
+<span class="menu-text">Conclusions</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -374,7 +378,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#why-adult" id="toc-why-adult" class="nav-link active" data-scroll-target="#why-adult">Why Adult</a></li>
+  <li><a href="#the-uci-adult-dataset" id="toc-the-uci-adult-dataset" class="nav-link active" data-scroll-target="#the-uci-adult-dataset">The UCI Adult Dataset</a></li>
   <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
   <li><a href="#phase-1-non-private-baseline" id="toc-phase-1-non-private-baseline" class="nav-link" data-scroll-target="#phase-1-non-private-baseline">Phase 1: Non-private baseline</a></li>
   <li><a href="#phase-2-dp-sgd" id="toc-phase-2-dp-sgd" class="nav-link" data-scroll-target="#phase-2-dp-sgd">Phase 2: DP-SGD</a></li>
@@ -382,10 +386,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#accuracy-hides-failure" id="toc-accuracy-hides-failure" class="nav-link" data-scroll-target="#accuracy-hides-failure">Accuracy hides failure</a></li>
   </ul></li>
-  <li><a href="#phase-4-dpsgd-global-adapt" id="toc-phase-4-dpsgd-global-adapt" class="nav-link" data-scroll-target="#phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</a></li>
+  <li><a href="#phase-4-dpsgd-global-adapt" id="toc-phase-4-dpsgd-global-adapt" class="nav-link" data-scroll-target="#phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</a>
+  <ul class="collapse">
+  <li><a href="#adult-lr" id="toc-adult-lr" class="nav-link" data-scroll-target="#adult-lr">Is it the learning rate?</a></li>
+  </ul></li>
   <li><a href="#comparison-with-the-paper" id="toc-comparison-with-the-paper" class="nav-link" data-scroll-target="#comparison-with-the-paper">Comparison with the paper</a></li>
-  <li><a href="#reproducibility-check-rerunning-in-this-repository" id="toc-reproducibility-check-rerunning-in-this-repository" class="nav-link" data-scroll-target="#reproducibility-check-rerunning-in-this-repository">Reproducibility check: rerunning in this repository</a></li>
-  <li><a href="#run-details" id="toc-run-details" class="nav-link" data-scroll-target="#run-details">Run details</a></li>
   <li><a href="#takeaways" id="toc-takeaways" class="nav-link" data-scroll-target="#takeaways">Takeaways</a></li>
   </ul>
 </nav>
@@ -397,7 +402,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Subgroup Disparity with the UCI Adult Dataset</h1>
-<p class="subtitle lead">Real people, equal-sized groups, and testing who pays for privacy?</p>
+<p class="subtitle lead">Real people in equal-sized groups: who pays for privacy?</p>
 </div>
 
 
@@ -414,10 +419,10 @@ window.Quarto = {
 </header>
 
 
-<section id="why-adult" class="level2">
-<h2 class="anchored" data-anchor-id="why-adult">Why Adult</h2>
-<p>The MNIST page shows the effect under controlled conditions. Adult asks whether it shows up for real people. The data is the UCI Adult dataset (1994 US Census), the task is predicting whether income exceeds <strong>$50K</strong>, and the protected attribute is <strong>sex</strong>.</p>
-<p>The design choice that matters most is that we <strong>balance the two groups</strong> to about 14,700 people each. Neither group is underrepresented, so any extra cost one group pays comes from how <strong>hard</strong> that group is to learn, not from how <em>rare</em> it is. In this setup <strong>men are the harder group</strong>: they have lower accuracy and, per Esipova et al.&nbsp;(Fig. 8), larger gradients. This is a <em>subgroup disparity</em> on balanced groups, not the class imbalance studied on MNIST.</p>
+<section id="the-uci-adult-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="the-uci-adult-dataset">The UCI Adult Dataset</h2>
+<p>MNIST showed the effect under controlled conditions; Adult asks whether it shows up for real people. The data is the UCI Adult dataset (1994 US Census), the task is predicting whether income exceeds $50K, and the protected attribute is sex.</p>
+<p>We balance the two groups to about 14,700 people each, so neither is underrepresented. Any extra cost one group pays comes from how hard it is to learn, not necessarily how rare it is. Here, men are the harder group, with lower accuracy and, per Esipova et al.&nbsp;(Fig. 8), have larger gradients. This is <strong>subgroup disparity on balanced groups</strong>, which differs from the class imbalance explored in the MNIST section</p>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
@@ -426,30 +431,29 @@ window.Quarto = {
 <ul>
 <li>drop rows with missing values (48,842 → 45,222; 30,527 men, 14,695 women);</li>
 <li>drop <code>fnlwgt</code> and binarize race (white / non-white);</li>
-<li>standardize the numeric features and one-hot encode the categoricals;</li>
-<li><strong>balance by sex</strong> by keeping every woman and a random 14,695 / 30,527 share of men;</li>
-<li>split 80/20 into train and test.</li>
-<li>Sex stays an input feature (98 inputs).</li>
+<li>standardize numeric features and one-hot encode categoricals, keeping sex as an input (98 inputs);</li>
+<li>balance by sex: keep every woman and a random 14,695 / 30,527 share of men;</li>
+<li>train test split of 80/20.</li>
 </ul></li>
 <li><strong>Model:</strong> an MLP with two hidden layers of 256 units and tanh (91,650 parameters).</li>
 <li><strong>Training:</strong> cross-entropy, plain SGD, 20 epochs, batch size 256. Private runs use Poisson sampling and an RDP accountant with <span class="math inline">\(\delta = 10^{-6}\)</span>.</li>
-<li><strong>Seeds:</strong> five (0–4). Within a seed, every method sees the same split and starts from the same initial weights.</li>
+<li><strong>Seeds:</strong> five (0–4). Within a seed, every method sees the same split and initial weights.</li>
 </ul>
-<div id="4e09a0da" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:46.123542Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:46.123172Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.554981Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.554415Z&quot;}}" data-execution_count="1">
+<div id="4e09a0da" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:01.830873Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:01.830802Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.642737Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.642392Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dpdisparity <span class="im">import</span> analysis <span class="im">as</span> A, plots, runner</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"legacy"</span>  <span class="co"># "legacy" = frozen dp-testing runs; "rerun" = train any missing runs with this repo's pipeline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"legacy"</span>  <span class="co"># "legacy" = frozen dp-testing runs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.556605Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.556449Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.564270Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.563907Z&quot;}}" data-execution_count="2">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.644478Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.644221Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.649431Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.649280Z&quot;}}" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>A.settings_table(<span class="st">"adult"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-adult-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.556605Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.556449Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.564270Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.563907Z&quot;}}" data-execution_count="2">
+<div id="tbl-adult-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.644478Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.644221Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.649431Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.649280Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adult-settings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
@@ -524,7 +528,7 @@ Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
 </figure>
 </div>
 </div>
-<div id="aac8d08a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.565604Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.565503Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.570951Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.570500Z&quot;}}" data-execution_count="3">
+<div id="aac8d08a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.650494Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.650424Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.654651Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.654313Z&quot;}}" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> runner.load(<span class="st">"adult"</span>, SOURCE)</span>
@@ -536,15 +540,15 @@ Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
 </section>
 <section id="phase-1-non-private-baseline" class="level2">
 <h2 class="anchored" data-anchor-id="phase-1-non-private-baseline">Phase 1: Non-private baseline</h2>
-<p>Without privacy, the model is about <strong>81%</strong> accurate for men and <strong>92%</strong> for women. Part of the reason is the base rate. Only about 12% of women in the test set earn over $50K, against about 32% of men, so for women “≤ $50K” is usually the right answer.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.572226Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.572114Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.577548Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.577150Z&quot;}}" data-execution_count="4">
+<p>Without privacy, the model is about 81% accurate for men and 92% for women. Part of the reason is the base rate: only about 12% of women in the test set earn over $50K, against about 32% of men, so for women “≤ $50K” is usually the right answer.</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.655370Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.655302Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.659448Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.659126Z&quot;}}" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> df[df.method <span class="op">==</span> <span class="st">"nonprivate"</span>].assign(share_over_50k<span class="op">=</span><span class="kw">lambda</span> d: <span class="dv">100</span> <span class="op">*</span> (d.fn <span class="op">+</span> d.tp) <span class="op">/</span> d.n)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> base.groupby(<span class="st">"group"</span>)[[<span class="st">"n"</span>, <span class="st">"share_over_50k"</span>]].mean().loc[SEXES]</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>base.assign(always_predict_under_50k<span class="op">=</span><span class="dv">100</span> <span class="op">-</span> base.share_over_50k).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-adult-base" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.572226Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.572114Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.577548Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.577150Z&quot;}}" data-execution_count="4">
+<div id="tbl-adult-base" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.655370Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.655302Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.659448Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.659126Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adult-base-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Test set per sex (ours, mean over seeds): size, share earning &gt; $50K, and the accuracy of always predicting ≤ $50K.
@@ -594,8 +598,8 @@ Table&nbsp;2: Test set per sex (ours, mean over seeds): size, share earning &gt;
 </section>
 <section id="phase-2-dp-sgd" class="level2">
 <h2 class="anchored" data-anchor-id="phase-2-dp-sgd">Phase 2: DP-SGD</h2>
-<p>With DP-SGD (<span class="math inline">\(C = 0.5\)</span>, <span class="math inline">\(\sigma = 1\)</span>, <span class="math inline">\(\varepsilon \approx 3.41\)</span>), both groups lose accuracy, but men lose much more: about 11 points against about 4 for women.</p>
-<div id="cell-fig-adult-dpsgd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.578717Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.578612Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.658713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.658264Z&quot;}}" data-execution_count="5">
+<p>With DP-SGD (<span class="math inline">\(C = 0.5\)</span>, <span class="math inline">\(\sigma = 1\)</span>, <span class="math inline">\(\varepsilon \approx 3.41\)</span>), men lose much more accuracy than women: about 11 points against about 4.</p>
+<div id="cell-fig-adult-dpsgd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.660157Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.660090Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.718817Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.718334Z&quot;}}" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(acc[acc.method <span class="op">!=</span> <span class="st">"global_adapt"</span>], SEXES, <span class="st">"Test accuracy (%)"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -616,8 +620,8 @@ Figure&nbsp;1: Test accuracy by sex, non-private vs DP-SGD (ours; mean ± SE ove
 </section>
 <section id="phase-3-disparity-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="phase-3-disparity-evaluation">Phase 3: Disparity evaluation</h2>
-<p>The privacy cost is <span class="math inline">\(\pi_k = A_k(\text{non-private}) - A_k(\text{private})\)</span>, paired by seed. The disparity measure is the <strong>privacy-cost gap</strong> <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span>.</p>
-<div id="cell-fig-adult-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.660160Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.660050Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.730946Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.730600Z&quot;}}" data-execution_count="6">
+<p>As with MNIST, the privacy cost is <span class="math inline">\(\pi_k = A_k^{\text{non-private}} - A_k^{\text{private}}\)</span>, paired by seed, and the disparity measure is the privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span>.</p>
+<div id="cell-fig-adult-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.719901Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.719823Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.770796Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.770192Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(A.summarize(A.privacy_costs(df), <span class="st">"pi"</span>), SEXES, <span class="st">"Privacy cost π (pp)"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -629,7 +633,7 @@ Figure&nbsp;1: Test accuracy by sex, non-private vs DP-SGD (ours; mean ± SE ove
 <img src="02_adult_subgroup_disparity_files/figure-html/fig-adult-cost-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adult-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Privacy cost by sex (ours; percentage points lost relative to the non-private model).
+Figure&nbsp;2: Privacy cost by sex (percentage points lost relative to the lr-0.01 non-private model).
 </figcaption>
 </figure>
 </div>
@@ -637,8 +641,8 @@ Figure&nbsp;2: Privacy cost by sex (ours; percentage points lost relative to the
 </div>
 <section id="accuracy-hides-failure" class="level3">
 <h3 class="anchored" data-anchor-id="accuracy-hides-failure">Accuracy hides failure</h3>
-<p>Accuracy alone makes DP-SGD look tolerable for women (about 88.5%). The <strong>false-negative rate</strong> shows more: it is the share of real high earners the model labels “≤ $50K”. Under DP-SGD the model misses about 95% of high-earning men and 98% of high-earning women, so it almost always predicts “≤ $50K”. Its accuracy is close to that of the constant “always ≤ $50K” predictor in the table above: 88.4% for women and 68.5% for men.</p>
-<div id="cell-fig-adult-fnr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.732932Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.732819Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.819019Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.818500Z&quot;}}" data-execution_count="7">
+<p>Accuracy alone makes DP-SGD look tolerable for women (about 88.5%). However, the false-negative rate (the share of real high earners labelled “≤ $50K”), shows more: DP-SGD misses about 95% of high-earning men and 98% of high-earning women. It almost always predicts “≤ $50K”, and its accuracy is close to that constant predictor’s in the table above (88.4% for women, 68.5% for men).</p>
+<div id="cell-fig-adult-fnr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.772039Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.771939Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.830043Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.829851Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(A.summarize(df, <span class="st">"fnr"</span>), SEXES, <span class="st">"Missed high earners per 100"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -650,13 +654,13 @@ Figure&nbsp;2: Privacy cost by sex (ours; percentage points lost relative to the
 <img src="02_adult_subgroup_disparity_files/figure-html/fig-adult-fnr-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adult-fnr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: False-negative rate by sex: real high earners the model misses, per 100 (ours; mean ± SE over 5 seeds).
+Figure&nbsp;3: False-negative rate by sex: real high earners the model misses, per 100 (mean ± SE over 5 seeds).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>An observation of ours to examine further, not a published result.</strong> A model that falls back to the majority answer loses roughly the accuracy it had <em>above</em> that constant baseline:</p>
+<p>We observed that at lr 0.01, DP-SGD almost always predicts “≤ $50K”, so it loses roughly whatever the non-private model had learned beyond that guess. The privacy costs match:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -666,7 +670,7 @@ Figure&nbsp;3: False-negative rate by sex: real high earners the model misses, p
 <thead>
 <tr class="header">
 <th>Sex</th>
-<th>Non-private accuracy above the constant baseline</th>
+<th>Non-private accuracy above always guessing “≤ $50K”</th>
 <th>DP-SGD privacy cost</th>
 </tr>
 </thead>
@@ -679,17 +683,17 @@ Figure&nbsp;3: False-negative rate by sex: real high earners the model misses, p
 <tr class="even">
 <td>Women</td>
 <td>about 4 points</td>
-<td>about 3.7</td>
+<td>about 3.6</td>
 </tr>
 </tbody>
 </table>
-<p>So on Adult, the privacy-cost gap may partly reflect how much each group’s non-private model had learned beyond the base rate. That is in line with Demelius et al.&nbsp;(2025): conclusions depend on the metric chosen. It is a reason to report FNR and similar measures next to accuracy.</p>
+<p>Men pay more because there was more to lose. The fallback disappears at Global-Adapt’s learning rate <a href="#adult-lr">below</a>.</p>
 </section>
 </section>
 <section id="phase-4-dpsgd-global-adapt" class="level2">
 <h2 class="anchored" data-anchor-id="phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</h2>
-<p>Global-Adapt scales every gradient by the same factor <span class="math inline">\(C/Z\)</span> instead of clipping large gradients separately, and learns <span class="math inline">\(Z\)</span> privately. Its noisy count is charged to the privacy budget, giving <span class="math inline">\(\varepsilon \approx 3.42\)</span> instead of 3.41. It uses no group labels.</p>
-<div id="cell-fig-adult-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.820470Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.820358Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:48.897712Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:48.897040Z&quot;}}" data-execution_count="8">
+<p>As with MNIST, Global-Adapt scales every gradient by one shared factor <span class="math inline">\(C/Z\)</span> instead of clipping large gradients separately, learns <span class="math inline">\(Z\)</span> privately and uses no group labels to do so. Its noisy count raises <span class="math inline">\(\varepsilon\)</span> from 3.41 to about 3.42.</p>
+<div id="cell-fig-adult-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.831511Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.831419Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.885589Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.885140Z&quot;}}" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(acc, SEXES, <span class="st">"Test accuracy (%)"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -707,7 +711,7 @@ Figure&nbsp;4: Test accuracy by sex for all three methods (ours; mean ± SE over
 </div>
 </div>
 </div>
-<div id="cell-fig-adult-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.898747Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.898652Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.078424Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.078002Z&quot;}}" data-execution_count="9">
+<div id="cell-fig-adult-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.886525Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.886444Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.979455Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.979113Z&quot;}}" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>plots.gap_bars(A.gaps(df, <span class="st">"adult"</span>), <span class="st">"adult"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -725,24 +729,139 @@ Figure&nbsp;5: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Ma
 </div>
 </div>
 </div>
-<p>On balanced Adult, Global-Adapt recovers essentially all of the accuracy DP-SGD lost. Both groups end within about 0.1 points of the non-private model, and the privacy-cost gap falls from about 7 points to about 0.1 ± 0.2. The false-negative rates also fall back to about their non-private levels, so the model is actually identifying high earners again rather than falling back to the majority answer.</p>
-<p><strong>A caveat on the comparison:</strong> Global-Adapt is trained with a learning rate of 0.2 and DP-SGD with 0.01, following the paper. Part of the improvement may come from the larger step size rather than the scaling rule. A matched-learning-rate check is a planned next step.</p>
+<p>On balanced Adult, Global-Adapt recovers essentially all of the accuracy DP-SGD lost: both groups end within about 0.1 points of the non-private model, and the gap falls from about 7 points to about 0.1 ± 0.2. False-negative rates return to about their non-private levels too, so the model identifies high earners again. However, much like with MNIST, the next check shows that DP-SGD does the same at Global-Adapt’s learning rate.</p>
+<section id="adult-lr" class="level3">
+<h3 class="anchored" data-anchor-id="adult-lr">Is it the learning rate?</h3>
+<p>Following the paper, DP-SGD trains at 0.01 and Global-Adapt at 0.2, twenty times larger. As done with <a href="../notebooks/01_mnist_class_imbalance.html#mnist-lr">MNIST</a>, we reused Global-Adapt’s rate rather than tuning one, and retrained DP-SGD and the non-private model at 0.2 (5 seeds each, our results; <span class="math inline">\(\varepsilon\)</span> unchanged).</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.980455Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.980381Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:04.004248Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:04.004051Z&quot;}}" data-execution_count="10">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lr_rows(results, lr, methods, dataset, groups, gap_digits, fnr<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One row per method: accuracy (and FNR) per group and the privacy-cost gap against the non-private model</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">    trained at the same learning rate; mean ± SE over seeds."""</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> A.to_frame(results)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    acc, gap <span class="op">=</span> A.summarize(df, <span class="st">"accuracy"</span>).set_index([<span class="st">"method"</span>, <span class="st">"group"</span>]), A.gaps(df, dataset)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    fnr_s <span class="op">=</span> A.summarize(df, <span class="st">"fnr"</span>).set_index([<span class="st">"method"</span>, <span class="st">"group"</span>]) <span class="cf">if</span> fnr <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    fmt <span class="op">=</span> <span class="kw">lambda</span> m, s, d<span class="op">=</span><span class="dv">1</span>: <span class="ss">f"</span><span class="sc">{</span>m<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss"> ± </span><span class="sc">{</span>s<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> {}</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> methods:</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        row <span class="op">=</span> {<span class="ss">f"Acc </span><span class="sc">{</span>g<span class="sc">}</span><span class="ss">"</span>: fmt(<span class="op">*</span>acc.loc[(m, g), [<span class="st">"mean"</span>, <span class="st">"se"</span>]]) <span class="cf">for</span> g <span class="kw">in</span> groups}</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> fnr:</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>            row <span class="op">|=</span> {<span class="ss">f"FNR </span><span class="sc">{</span>g<span class="sc">}</span><span class="ss">"</span>: fmt(<span class="op">*</span>fnr_s.loc[(m, g), [<span class="st">"mean"</span>, <span class="st">"se"</span>]]) <span class="cf">for</span> g <span class="kw">in</span> groups}</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        row[<span class="st">"gap"</span>] <span class="op">=</span> fmt(gap.loc[m, <span class="st">"gap"</span>], gap.loc[m, <span class="st">"se"</span>], gap_digits) <span class="cf">if</span> m <span class="kw">in</span> gap.index <span class="cf">else</span> <span class="st">"–"</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        rows[(A.METHOD_LABELS[m], lr)] <span class="op">=</span> row</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rows</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(lr_rows(runner.load(<span class="st">"adult"</span>, <span class="st">"rerun"</span>), <span class="fl">0.01</span>, [<span class="st">"nonprivate"</span>, <span class="st">"dpsgd"</span>], <span class="st">"adult"</span>, SEXES, <span class="dv">2</span>, fnr<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">|</span> lr_rows(runner.load(<span class="st">"adult"</span>, <span class="st">"rerun"</span>, lr<span class="op">=</span><span class="fl">0.2</span>), <span class="fl">0.2</span>, [<span class="st">"nonprivate"</span>, <span class="st">"dpsgd"</span>, <span class="st">"global_adapt"</span>], <span class="st">"adult"</span>, SEXES, <span class="dv">2</span>, fnr<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>             ).T.rename_axis([<span class="st">"method"</span>, <span class="st">"lr"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-adult-lr" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.980455Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.980381Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:04.004248Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:04.004051Z&quot;}}">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adult-lr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: DP-SGD and the non-private model at the paper’s learning rate (0.01) and at Global-Adapt’s (0.2); each gap is against the non-private model at the same rate (ours, this repository’s reruns; mean ± SE over 5 seeds).
+</figcaption>
+<div aria-describedby="tbl-adult-lr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Acc Male</th>
+<th data-quarto-table-cell-role="th">Acc Female</th>
+<th data-quarto-table-cell-role="th">FNR Male</th>
+<th data-quarto-table-cell-role="th">FNR Female</th>
+<th data-quarto-table-cell-role="th">gap</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">method</th>
+<th data-quarto-table-cell-role="th">lr</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Non-private</th>
+<th data-quarto-table-cell-role="th">0.01</th>
+<td>80.6 ± 0.4</td>
+<td>92.2 ± 0.1</td>
+<td>38.7 ± 1.3</td>
+<td>52.6 ± 0.9</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">DP-SGD</th>
+<th data-quarto-table-cell-role="th">0.01</th>
+<td>69.9 ± 0.3</td>
+<td>88.5 ± 0.1</td>
+<td>94.8 ± 0.6</td>
+<td>98.4 ± 0.4</td>
+<td>7.05 ± 0.25</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Non-private</th>
+<th data-quarto-table-cell-role="th">0.20</th>
+<td>81.1 ± 0.4</td>
+<td>92.5 ± 0.0</td>
+<td>42.4 ± 2.0</td>
+<td>49.5 ± 0.8</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">DP-SGD</th>
+<th data-quarto-table-cell-role="th">0.20</th>
+<td>80.6 ± 0.4</td>
+<td>92.3 ± 0.1</td>
+<td>40.5 ± 1.3</td>
+<td>50.4 ± 0.8</td>
+<td>0.23 ± 0.27</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Global-Adapt</th>
+<th data-quarto-table-cell-role="th">0.20</th>
+<td>80.7 ± 0.3</td>
+<td>92.3 ± 0.1</td>
+<td>37.8 ± 0.9</td>
+<td>47.9 ± 0.6</td>
+<td>0.21 ± 0.19</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Again we find that DP-SGD at Global-Adapt’s learning rate matches it. At 0.2, DP-SGD reaches 80.6% for men and 92.3% for women, within about half a point of the non-private model at the same rate. Its gap falls from 7.05 to 0.23 ± 0.27, against Global-Adapt’s 0.21 ± 0.19 (ours). The fallback disappears too: it misses 40.5% of high-earning men and 50.4% of women, close to the non-private model’s 42.4% and 49.5%, instead of 95–98%.</p>
+<p>So on Adult, DP-SGD’s disparity at the paper’s learning rate is consistent with undertraining: its small clipped steps never take it far past the majority answer. Unlike on MNIST, nothing is left over at the larger rate. As on MNIST, the paper’s DP-SGD vs Global-Adapt comparison is confounded by learning rate in the settings we tested. The <a href="../notebooks/01_mnist_class_imbalance.html#mnist-lr">MNIST page</a> relates this to the paper and to what is mentioned in Demelius et al.&nbsp;(2025).</p>
+</section>
 </section>
 <section id="comparison-with-the-paper" class="level2">
 <h2 class="anchored" data-anchor-id="comparison-with-the-paper">Comparison with the paper</h2>
-<p>Every value below is mean ± standard error over 5 seeds, in percentage points. “Ours” rows are our runs. The other rows are Esipova et al.’s published numbers.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:49.079939Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:49.079842Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.103330Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.102930Z&quot;}}" data-execution_count="10">
+<p>Values are mean ± standard error over 5 seeds, in percentage points. “Ours” rows are our runs; the others are Esipova et al.’s published numbers.</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:04.005253Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:04.005126Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:04.021239Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:04.021000Z&quot;}}" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>A.comparison_table(results, <span class="st">"adult"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>A.comparison_table(results, <span class="st">"adult"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-adult-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:49.079939Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:49.079842Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.103330Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.102930Z&quot;}}" data-execution_count="10">
+<div id="tbl-adult-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="11" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:04.005253Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:04.005126Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:04.021239Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:04.021000Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adult-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Ours vs Esipova et al.&nbsp;(2023), Table 4. Mean ± SE over 5 seeds.
+Table&nbsp;4: Ours vs Esipova et al.&nbsp;(2023), Table 4. Mean ± SE over 5 seeds.
 </figcaption>
 <div aria-describedby="tbl-adult-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="11">
 <div>
 
 
@@ -836,186 +955,22 @@ Table&nbsp;3: Ours vs Esipova et al.&nbsp;(2023), Table 4. Mean ± SE over 5 see
 </figure>
 </div>
 </div>
-<p>Our results <strong>closely track</strong> the paper:</p>
+<p>Our results closely track the paper: every accuracy is within about 0.1 points, the DP-SGD gap is 7.1 ± 0.3 vs 6.9 ± 0.3, and Global-Adapt’s is 0.1 ± 0.2 vs 0.0 ± 0.1.</p>
+<p>What would help to verify against the paper’s code (<code>fair-dp@c61a163</code>):</p>
 <ul>
-<li>every accuracy is within about 0.1 points;</li>
-<li>the DP-SGD gap is 7.1 ± 0.3 vs 6.9 ± 0.3;</li>
-<li>the Global-Adapt gap is 0.1 ± 0.2 vs 0.0 ± 0.1.</li>
+<li>Sex balancing: whether their loader balances the same way (ours keeps every woman and samples men).</li>
+<li>Sex as an input: whether sex is an input feature; the paper’s parameter count suggests it is.</li>
+<li>Global-Adapt’s count: whether it is normalized by the realized or the expected batch size.</li>
+<li>Global-Adapt’s <span class="math inline">\(\varepsilon\)</span>: the paper reports it matches DP-SGD’s to three significant digits; ours is 3.42 vs 3.41.</li>
 </ul>
-<p><strong>Points still to verify against the authors’ code</strong> (<code>fair-dp@c61a163</code>):</p>
-<ul>
-<li><strong>Sex balancing:</strong> whether their loader balances the same way (ours keeps every woman and samples men).</li>
-<li><strong>Sex as an input:</strong> whether sex is an input feature. The paper’s parameter count suggests it is.</li>
-<li><strong>Global-Adapt’s count:</strong> whether it is normalized by the realized or the expected batch size.</li>
-<li><strong>Global-Adapt’s <span class="math inline">\(\varepsilon\)</span>:</strong> the paper reports that it matches DP-SGD to three significant digits. Ours is 3.42 vs 3.41.</li>
-</ul>
-</section>
-<section id="reproducibility-check-rerunning-in-this-repository" class="level2">
-<h2 class="anchored" data-anchor-id="reproducibility-check-rerunning-in-this-repository">Reproducibility check: rerunning in this repository</h2>
-<p>The numbers above come from the original <code>dp-testing</code> runs. All of Adult was retrained here with this repository’s ported pipeline (<code>uv run python scripts/sweep.py --dataset adult</code>), on CPU and with newer library versions. Exact agreement is not expected, because GPU vs CPU and different library versions change the random noise draws. Close agreement shows the port behaves the same.</p>
-<p>On <span class="math inline">\(\varepsilon\)</span>: for seeds 1 and 2 the balanced training set gives 93 batches per epoch, so the sampling rate is <span class="math inline">\(q = 1/93\)</span>. Opacus then takes 92 steps per epoch, which gives <span class="math inline">\(\varepsilon \approx 3.37\)</span> for those seeds in the rerun. The dp-testing files report 3.41 for every seed, which matches <span class="math inline">\(q = 1/92\)</span>. The legacy figure is therefore slightly conservative for two seeds.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:49.104648Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:49.104534Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.131077Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.130677Z&quot;}}" data-execution_count="11">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"dp-testing"</span>: A.headline(runner.load(<span class="st">"adult"</span>, <span class="st">"legacy"</span>), <span class="st">"adult"</span>),</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"this repo (rerun)"</span>: A.headline(runner.load(<span class="st">"adult"</span>, <span class="st">"rerun"</span>), <span class="st">"adult"</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-adult-rerun" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:49.104648Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:49.104534Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.131077Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.130677Z&quot;}}" data-execution_count="11">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adult-rerun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Key numbers (means over 5 seeds): original dp-testing runs vs this repository’s rerun.
-</figcaption>
-<div aria-describedby="tbl-adult-rerun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="11">
-<div>
-
-
-<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">dp-testing</th>
-<th data-quarto-table-cell-role="th">this repo (rerun)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Non-private: Acc Male</th>
-<td>80.57</td>
-<td>80.59</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Non-private: Acc Female</th>
-<td>92.18</td>
-<td>92.18</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">DP-SGD: Acc Male</th>
-<td>69.86</td>
-<td>69.90</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">DP-SGD: Acc Female</th>
-<td>88.54</td>
-<td>88.54</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Global-Adapt: Acc Male</th>
-<td>80.57</td>
-<td>80.68</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Global-Adapt: Acc Female</th>
-<td>92.29</td>
-<td>92.30</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">DP-SGD: gap</th>
-<td>7.07</td>
-<td>7.05</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Global-Adapt: gap</th>
-<td>0.10</td>
-<td>0.04</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">DP-SGD: ε</th>
-<td>3.41</td>
-<td>3.39</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Global-Adapt: ε</th>
-<td>3.42</td>
-<td>3.40</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</section>
-<section id="run-details" class="level2">
-<h2 class="anchored" data-anchor-id="run-details">Run details</h2>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:49.132366Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:49.132266Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.139474Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.139146Z&quot;}}" data-execution_count="12">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>A.run_info(results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-adult-runs" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:49.132366Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:49.132266Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.139474Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.139146Z&quot;}}" data-execution_count="12">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adult-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Achieved privacy (RDP accountant) and final <span class="math inline">\(Z\)</span>, means over seeds.
-</figcaption>
-<div aria-describedby="tbl-adult-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="12">
-<div>
-
-
-<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">seeds</th>
-<th data-quarto-table-cell-role="th">epsilon</th>
-<th data-quarto-table-cell-role="th">delta</th>
-<th data-quarto-table-cell-role="th">final_Z</th>
-<th data-quarto-table-cell-role="th">source</th>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">method</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Non-private</th>
-<td>5</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td>dp-testing</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">DP-SGD</th>
-<td>5</td>
-<td>3.408</td>
-<td>1e-06</td>
-<td>–</td>
-<td>dp-testing</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Global-Adapt</th>
-<td>5</td>
-<td>3.415</td>
-<td>1e-06</td>
-<td>6.98</td>
-<td>dp-testing</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
 </section>
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
 <ul>
-<li><strong>The harder group pays more, even at equal size.</strong> With balanced groups, DP-SGD costs men about 11 points of accuracy and women about 4. The disparity comes from difficulty, not underrepresentation.</li>
-<li><strong>Accuracy understates the damage.</strong> DP-SGD misses about 95–98% of real high earners in both groups. Women’s accuracy stays high mostly because of their low base rate.</li>
-<li><strong>Global-Adapt nearly closes the gap here</strong> (about 0.1 ± 0.2 points), unlike on MNIST, where it only shrinks it. The learning-rate difference between the methods is a caveat still to check.</li>
+<li>At the paper’s learning rate, the harder group pays more, even at equal size. At lr 0.01, DP-SGD costs men about 11 points of accuracy and women about 4: the disparity comes from difficulty, not underrepresentation.</li>
+<li>Accuracy understates the damage. At lr 0.01, DP-SGD misses about 95–98% of real high earners in both groups; women’s accuracy stays high mostly because of their low base rate.</li>
+<li>Global-Adapt nearly closes the gap here (about 0.1 ± 0.2 points), unlike on MNIST.</li>
+<li>DP-SGD at Global-Adapt’s learning rate matches it (0.23 ± 0.27, ours) and stops falling back to “≤ $50K”. In our runs, the disparity is <em>consistent with</em> DP-SGD being undertrained at lr 0.01.</li>
 </ul>
 
 

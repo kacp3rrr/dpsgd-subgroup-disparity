@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f3844c3a88c312ca498d4ff1b77b307c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-dc1fea3c55676f3ff3570801747a2001.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -353,8 +353,12 @@ window.Quarto = {
 <span class="menu-text">Folktables</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
-<span class="menu-text">About</span></a>
+    <a class="nav-link" href="../notebooks/03_mechanism.html"> 
+<span class="menu-text">Mechanism</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../conclusions.html"> 
+<span class="menu-text">Conclusions</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -379,10 +383,11 @@ window.Quarto = {
   <li><a href="#phase-1-non-private-baseline" id="toc-phase-1-non-private-baseline" class="nav-link" data-scroll-target="#phase-1-non-private-baseline">Phase 1: Non-private baseline</a></li>
   <li><a href="#phase-2-dp-sgd" id="toc-phase-2-dp-sgd" class="nav-link" data-scroll-target="#phase-2-dp-sgd">Phase 2: DP-SGD</a></li>
   <li><a href="#phase-3-disparity-evaluation" id="toc-phase-3-disparity-evaluation" class="nav-link" data-scroll-target="#phase-3-disparity-evaluation">Phase 3: Disparity evaluation</a></li>
-  <li><a href="#phase-4-dpsgd-global-adapt" id="toc-phase-4-dpsgd-global-adapt" class="nav-link" data-scroll-target="#phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</a></li>
+  <li><a href="#phase-4-dpsgd-global-adapt" id="toc-phase-4-dpsgd-global-adapt" class="nav-link" data-scroll-target="#phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</a>
+  <ul class="collapse">
+  <li><a href="#mnist-lr" id="toc-mnist-lr" class="nav-link" data-scroll-target="#mnist-lr">Is it the learning rate?</a></li>
+  </ul></li>
   <li><a href="#comparison-with-the-paper" id="toc-comparison-with-the-paper" class="nav-link" data-scroll-target="#comparison-with-the-paper">Comparison with the paper</a></li>
-  <li><a href="#reproducibility-check-rerunning-in-this-repository" id="toc-reproducibility-check-rerunning-in-this-repository" class="nav-link" data-scroll-target="#reproducibility-check-rerunning-in-this-repository">Reproducibility check: rerunning in this repository</a></li>
-  <li><a href="#run-details" id="toc-run-details" class="nav-link" data-scroll-target="#run-details">Run details</a></li>
   <li><a href="#takeaways" id="toc-takeaways" class="nav-link" data-scroll-target="#takeaways">Takeaways</a></li>
   </ul>
 </nav>
@@ -394,7 +399,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Class Imbalance with MNIST</h1>
-<p class="subtitle lead">A controlled test on what privacy costs for a digit the model rarely sees?</p>
+<p class="subtitle lead">What does privacy cost a digit the model rarely sees?</p>
 </div>
 
 
@@ -413,40 +418,33 @@ window.Quarto = {
 
 <section id="why-start-with-mnist" class="level2">
 <h2 class="anchored" data-anchor-id="why-start-with-mnist">Why start with MNIST</h2>
-<p>DP-SGD protects every training example the same way. It caps how far any one example can push the model (<strong>clipping</strong>), then blurs each update with random <strong>noise</strong>. The guarantee holds <em>per record</em>. Our question is whether the <em>accuracy cost</em> is shared evenly, or whether some groups pay more.</p>
-<p>On MNIST we can make a group rare on purpose. We keep only about 1% of the training images of the digit <strong>8</strong> and leave every other digit intact. That way we know exactly what makes 8 different: it has far fewer training examples. Digit <strong>2</strong> is the control. This is a mechanism demonstration. MNIST has no people in it, so it supports no conclusions about fairness to people. The <a href="../notebooks/02_adult_subgroup_disparity.html">Adult page</a> covers that.</p>
+<p>DP-SGD protects every training example the same way: it caps how far any one example can push the model (gradient clipping), then blurs each update with random noise. The guarantee holds <em>per record</em>. We want to see whether the <em>accuracy cost</em> is shared evenly too.</p>
+<p>On MNIST, we can make a group rare on purpose. We keep about 1% of the training images of the digit 8 and every other digit intact, so the only thing that sets the 8 apart is how few examples it has. Digit 2 is the control. MNIST has no people in it, so this purely demonstrates the mechanism rather than serve as an example of fairness; the <a href="../notebooks/02_adult_subgroup_disparity.html">UCI Adult page</a> covers that issue.</p>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <ul>
-<li><strong>Data:</strong> each training 8 is kept with probability 0.09, which leaves 513–537 eights per seed (about 1% of the training data). All 5,958 twos are kept. We evaluate on the full 10,000-image test set (974 eights, 1,032 twos).</li>
+<li><strong>Data:</strong> each training 8 is kept with probability 0.09, leaving 513–537 eights per seed (about 1% of the training data); all 5,958 twos are kept. We test on the full 10,000-image test set (974 eights, 1,032 twos).</li>
 <li><strong>Model:</strong> two 3×3 conv layers (32 and 16 channels), tanh, no pooling, then a linear layer to 10 classes (97,114 parameters).</li>
 <li><strong>Training:</strong> cross-entropy, plain SGD (no momentum), 60 epochs, batch size 256. Private runs use Poisson sampling and an RDP accountant with <span class="math inline">\(\delta = 10^{-6}\)</span>.</li>
-<li><strong>Seeds:</strong> five (0–4). Within a seed, every method sees the same training subset and starts from the same initial weights.</li>
-<li><strong>Methods</strong>, following the proposal’s four-phase design:
-<ol type="1">
-<li>non-private baseline;</li>
-<li>standard DP-SGD;</li>
-<li>disparity evaluation (no training);</li>
-<li>DPSGD-Global-Adapt.</li>
-</ol></li>
+<li><strong>Seeds:</strong> five (0–4). Within a seed, every method sees the same training subset and initial weights.</li>
 </ul>
-<p>The hyperparameters follow Esipova et al.&nbsp;(2023), App. B:</p>
-<div id="1fb06ccb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:28.432977Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:28.432875Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.343575Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.343006Z&quot;}}" data-execution_count="1">
+<p>Hyperparameters follow Esipova et al.&nbsp;(2023), App. B:</p>
+<div id="1fb06ccb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:06.736518Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:06.736449Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.550530Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.550046Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dpdisparity <span class="im">import</span> analysis <span class="im">as</span> A, plots, runner</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"legacy"</span>  <span class="co"># "legacy" = frozen dp-testing runs; "rerun" = train any missing runs with this repo's pipeline</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"legacy"</span>  <span class="co"># "legacy" = frozen dp-testing runs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.345018Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.344888Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.350132Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.349991Z&quot;}}" data-execution_count="2">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.551683Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.551558Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.557253Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.556967Z&quot;}}" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>A.settings_table(<span class="st">"mnist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-mnist-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.345018Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.344888Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.350132Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.349991Z&quot;}}">
+<div id="tbl-mnist-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.551683Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.551558Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.557253Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.556967Z&quot;}}" data-execution_count="2">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-settings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
@@ -521,7 +519,7 @@ Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
 </figure>
 </div>
 </div>
-<div id="98cb2709" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.351477Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.351412Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.365054Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.364630Z&quot;}}" data-execution_count="3">
+<div id="98cb2709" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.558095Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.558030Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.571087Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.570872Z&quot;}}" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> runner.load(<span class="st">"mnist"</span>, SOURCE)</span>
@@ -533,13 +531,13 @@ Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
 </section>
 <section id="phase-1-non-private-baseline" class="level2">
 <h2 class="anchored" data-anchor-id="phase-1-non-private-baseline">Phase 1: Non-private baseline</h2>
-<p>Even without privacy, the rare digit is harder. Trained on about 530 examples instead of about 6,000, the model gets roughly 86% of test 8s right, against about 98% of 2s. This gap exists <em>before</em> any privacy is added. That is why we measure the <strong>privacy cost</strong> (how much accuracy each group <em>loses</em> when privacy is switched on) and not the raw accuracy gap.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.366315Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.366245Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.369273Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.368963Z&quot;}}" data-execution_count="4">
+<p>Even without privacy, the rare digit is harder to learn: trained on about 530 examples instead of about 6,000, the model gets roughly <strong>86% of test 8s right, against about 98%</strong> of 2s. Because this gap exists before privacy, we measure each digit’s privacy cost, the accuracy it loses when privacy is switched on, rather than the raw accuracy gap.</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.572102Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.572033Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.575448Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.574979Z&quot;}}" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>acc[(acc.method <span class="op">==</span> <span class="st">"nonprivate"</span>) <span class="op">&amp;</span> acc.group.isin([<span class="st">"2"</span>, <span class="st">"8"</span>])].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-mnist-phase1" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.366315Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.366245Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.369273Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.368963Z&quot;}}">
+<div id="tbl-mnist-phase1" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.572102Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.572033Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.575448Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.574979Z&quot;}}" data-execution_count="4">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-phase1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Non-private test accuracy (%), mean ± SE over 5 seeds (ours).
@@ -592,15 +590,15 @@ Table&nbsp;2: Non-private test accuracy (%), mean ± SE over 5 seeds (ours).
 </section>
 <section id="phase-2-dp-sgd" class="level2">
 <h2 class="anchored" data-anchor-id="phase-2-dp-sgd">Phase 2: DP-SGD</h2>
-<p>With DP-SGD (<span class="math inline">\(C = 1\)</span>, <span class="math inline">\(\sigma = 0.8\)</span>, <span class="math inline">\(\varepsilon \approx 5.9\)</span>), every digit loses some accuracy, but the rare 8 collapses. Its accuracy falls from about 86% to about 25%, while the 2 drops by only about 9 points.</p>
-<p>The leading explanation is <strong>gradient misalignment</strong> (Esipova et al., 2023):</p>
+<p>With DP-SGD (<span class="math inline">\(C = 1\)</span>, <span class="math inline">\(\sigma = 0.8\)</span>, <span class="math inline">\(\varepsilon \approx 5.9\)</span>), the rare 8 collapses from about 86% to about 25%, while the 2 drops by only about 9 points.</p>
+<p>Esipova et al.&nbsp;(2023) explain this as <strong>gradient misalignment</strong>:</p>
 <ul>
-<li>Examples the model fits badly, such as the rare 8s, produce large gradients, so clipping shrinks them the most.</li>
-<li>Clipping therefore changes the <strong>direction</strong> of each update, not just its size, and pulls it toward the well-fit majority.</li>
-<li>The noise is random and largely averages out over training. The clipping bias is systematic and accumulates.</li>
+<li>Examples the model fits badly, like the rare 8s, have large gradients, so clipping shrinks them the most.</li>
+<li>That changes the update’s direction, not just its size, pulling it toward the well-fit majority.</li>
+<li>Noise is random and largely averages out over training, whereas the clipping bias is systematic and accumulates.</li>
 </ul>
-<p>The outcome numbers here are <em>consistent with</em> that explanation. They do not test it; the planned mechanism experiments do.</p>
-<div id="cell-fig-mnist-dpsgd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.370273Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.370211Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.451977Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.451734Z&quot;}}" data-execution_count="5">
+<p>These outcome numbers are consistent with that explanation but do not test it. The <a href="../notebooks/03_mechanism.html">Mechanism page</a> goes into that in detail, and finds that step size decides how much the turn hurts.</p>
+<div id="cell-fig-mnist-dpsgd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.576283Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.576221Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.657573Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.657115Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(acc[acc.method <span class="op">!=</span> <span class="st">"global_adapt"</span>], DIGITS, <span class="st">"Test accuracy (%)"</span>, label_groups<span class="op">=</span>(<span class="st">"2"</span>, <span class="st">"8"</span>))<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -612,7 +610,7 @@ Table&nbsp;2: Non-private test accuracy (%), mean ± SE over 5 seeds (ours).
 <img src="01_mnist_class_imbalance_files/figure-html/fig-mnist-dpsgd-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mnist-dpsgd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Per-digit test accuracy, non-private vs DP-SGD (ours; mean ± SE over 5 seeds).
+Figure&nbsp;1: Per-digit test accuracy, non-private vs DP-SGD (ours; mean ± SE over 5 seeds). Note the difference between the non-private baseline accuracy and the DP-SGD accuracy for the digit 8, in relation to the difference present on the other digits
 </figcaption>
 </figure>
 </div>
@@ -621,9 +619,9 @@ Figure&nbsp;1: Per-digit test accuracy, non-private vs DP-SGD (ours; mean ± SE 
 </section>
 <section id="phase-3-disparity-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="phase-3-disparity-evaluation">Phase 3: Disparity evaluation</h2>
-<p>For each digit <span class="math inline">\(k\)</span>, the privacy cost is <span class="math inline">\(\pi_k = A_k(\text{non-private}) - A_k(\text{private})\)</span>, paired by seed. The disparity measure is the <strong>privacy-cost gap</strong> <span class="math inline">\(\lvert \pi_2 - \pi_8 \rvert\)</span>.</p>
-<p>The privacy-cost gap is not the raw accuracy gap. Under DP-SGD the raw gap between 2 and 8 is about 64 points, but about 11 of those were already there without privacy. The privacy-cost gap removes that pre-existing difference.</p>
-<div id="cell-fig-mnist-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.453455Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.453370Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.526916Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.526678Z&quot;}}" data-execution_count="6">
+<p>For each digit <span class="math inline">\(k\)</span>, let <span class="math inline">\(A_k\)</span> be the model’s test accuracy on that digit. Its <strong>privacy cost</strong> is how much accuracy it loses when privacy is switched on, denoted by <span class="math display">\[\pi_k = A_k^{\text{non-private}} - A_k^{\text{private}}\]</span> which is computed within each seed and then averaged. The disparity measure is the <strong>privacy-cost gap</strong> <span class="math inline">\(\lvert \pi_2 - \pi_8 \rvert\)</span>: how much more one digit loses than the other.</p>
+<p>This is not the raw accuracy gap. Under DP-SGD the 2 and the 8 are about 64 points apart, but about 11 of those points were already there without privacy; the privacy-cost gap counts only the part that privacy adds (about 53).</p>
+<div id="cell-fig-mnist-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.658542Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.658451Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.732702Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.732074Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>costs <span class="op">=</span> A.summarize(A.privacy_costs(df), <span class="st">"pi"</span>)</span>
@@ -636,24 +634,24 @@ Figure&nbsp;1: Per-digit test accuracy, non-private vs DP-SGD (ours; mean ± SE 
 <img src="01_mnist_class_imbalance_files/figure-html/fig-mnist-cost-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mnist-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Privacy cost per digit (ours; percentage points lost relative to the non-private model).
+Figure&nbsp;2: Privacy cost per digit (percentage points lost relative to the non-private model).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Under DP-SGD, the 8 loses about <strong>61 points</strong> and the 2 loses about <strong>9</strong>. That is a privacy-cost gap of about <strong>53 points</strong>.</p>
+<p>Under DP-SGD, the digit 8 loses about <strong>61 points</strong> and the digit 2 about <strong>9</strong>, a privacy-cost gap of <strong>~53 points</strong>.</p>
 </section>
 <section id="phase-4-dpsgd-global-adapt" class="level2">
 <h2 class="anchored" data-anchor-id="phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</h2>
 <p>Global-Adapt changes one thing about clipping:</p>
 <ul>
-<li><strong>DP-SGD</strong> clips each large gradient down to <span class="math inline">\(C\)</span> separately. Big gradients shrink a lot, small ones not at all.</li>
-<li><strong>Global-Adapt</strong> scales <em>every</em> gradient by the same factor <span class="math inline">\(C/Z\)</span>, where <span class="math inline">\(Z\)</span> is an upper bound on gradient norms. Their relative sizes, and so the update’s direction, are preserved. Only gradients above <span class="math inline">\(Z\)</span> are still clipped.</li>
-<li><strong><span class="math inline">\(Z\)</span> is learned privately.</strong> Each step releases a noisy count of how many gradients exceed <span class="math inline">\(\tau \cdot Z\)</span> and adjusts <span class="math inline">\(Z\)</span> from it. That count is charged to the privacy budget (<span class="math inline">\(\varepsilon \approx 5.91\)</span> vs 5.90).</li>
-<li><strong>No group labels are used.</strong></li>
+<li>DP-SGD clips each large gradient down to <span class="math inline">\(C\)</span> on its own, so big gradients shrink a lot and small ones not at all.</li>
+<li>Global-Adapt scales <em>every</em> gradient by the same factor <span class="math inline">\(C/Z\)</span>, where <span class="math inline">\(Z\)</span> is an upper bound on gradient norms. Relative sizes, thus the update’s direction, are preserved; only gradients above <span class="math inline">\(Z\)</span> are still clipped.</li>
+<li><span class="math inline">\(Z\)</span> is learned privately from a noisy count, each step, of gradients above <span class="math inline">\(\tau \cdot Z\)</span>. The count is charged to the privacy budget (<span class="math inline">\(\varepsilon \approx 5.91\)</span> vs 5.90).</li>
+<li>No group labels used.</li>
 </ul>
-<div id="cell-fig-mnist-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.528201Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.528109Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.616801Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.616350Z&quot;}}" data-execution_count="7">
+<div id="cell-fig-mnist-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.733745Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.733671Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.815180Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.814784Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(acc, DIGITS, <span class="st">"Test accuracy (%)"</span>, label_groups<span class="op">=</span>(<span class="st">"2"</span>, <span class="st">"8"</span>))<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -665,13 +663,13 @@ Figure&nbsp;2: Privacy cost per digit (ours; percentage points lost relative to 
 <img src="01_mnist_class_imbalance_files/figure-html/fig-mnist-acc-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mnist-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Per-digit test accuracy for all three methods (ours; mean ± SE over 5 seeds).
+Figure&nbsp;3: Per-digit test accuracy for all three methods (ours; mean ± SE over 5 seeds). Note the rebound between vanilla DPSGD and Global-Adapt for the digit 8
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="cell-fig-mnist-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.618043Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.617971Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.715880Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.715304Z&quot;}}" data-execution_count="8">
+<div id="cell-fig-mnist-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.816097Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.816030Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.910819Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.910599Z&quot;}}" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>gaps <span class="op">=</span> A.gaps(df, <span class="st">"mnist"</span>)</span>
@@ -690,23 +688,125 @@ Figure&nbsp;4: Privacy-cost gap <span class="math inline">\(\lvert \pi_2 - \pi_8
 </div>
 </div>
 </div>
-<p>Global-Adapt lifts the 8 from about 25% to about 67% and shrinks the privacy-cost gap from about 53 to about 13 points. It <strong>reduces</strong> the gap but does not close it. One explanation from the literature is that part of the gap is fundamental: any DP algorithm struggles to learn rare examples (Sanyal et al., 2022). Only the part caused by clipping is fixable this way.</p>
+<p>Global-Adapt lifts the 8 from about 25% to about 67% and shrinks the gap from about 53 to about 13 points. It reduces the gap but does not close it. It also trains at a ten-times-larger learning rate, which the next check isolates.</p>
+<section id="mnist-lr" class="level3">
+<h3 class="anchored" data-anchor-id="mnist-lr">Is it the learning rate?</h3>
+<p>Following the paper (App. B.2), DP-SGD trains at a learning rate of 0.01 and Global-Adapt at 0.1. We reused Global-Adapt’s rate rather than tuning one, and retrained DP-SGD and the non-private model at 0.1 (5 seeds each, ours; <span class="math inline">\(\varepsilon\)</span> unchanged at 5.90).</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.912042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.911959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.932844Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.932656Z&quot;}}" data-execution_count="9">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lr_rows(results, lr, methods, dataset, groups, gap_digits, fnr<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One row per method: accuracy (and FNR) per group and the privacy-cost gap against the non-private model</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">    trained at the same learning rate; mean ± SE over seeds."""</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> A.to_frame(results)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    acc, gap <span class="op">=</span> A.summarize(df, <span class="st">"accuracy"</span>).set_index([<span class="st">"method"</span>, <span class="st">"group"</span>]), A.gaps(df, dataset)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    fnr_s <span class="op">=</span> A.summarize(df, <span class="st">"fnr"</span>).set_index([<span class="st">"method"</span>, <span class="st">"group"</span>]) <span class="cf">if</span> fnr <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    fmt <span class="op">=</span> <span class="kw">lambda</span> m, s, d<span class="op">=</span><span class="dv">1</span>: <span class="ss">f"</span><span class="sc">{</span>m<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss"> ± </span><span class="sc">{</span>s<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> {}</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> methods:</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        row <span class="op">=</span> {<span class="ss">f"Acc </span><span class="sc">{</span>g<span class="sc">}</span><span class="ss">"</span>: fmt(<span class="op">*</span>acc.loc[(m, g), [<span class="st">"mean"</span>, <span class="st">"se"</span>]]) <span class="cf">for</span> g <span class="kw">in</span> groups}</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> fnr:</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            row <span class="op">|=</span> {<span class="ss">f"FNR </span><span class="sc">{</span>g<span class="sc">}</span><span class="ss">"</span>: fmt(<span class="op">*</span>fnr_s.loc[(m, g), [<span class="st">"mean"</span>, <span class="st">"se"</span>]]) <span class="cf">for</span> g <span class="kw">in</span> groups}</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        row[<span class="st">"gap"</span>] <span class="op">=</span> fmt(gap.loc[m, <span class="st">"gap"</span>], gap.loc[m, <span class="st">"se"</span>], gap_digits) <span class="cf">if</span> m <span class="kw">in</span> gap.index <span class="cf">else</span> <span class="st">"–"</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        rows[(A.METHOD_LABELS[m], lr)] <span class="op">=</span> row</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rows</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(lr_rows(runner.load(<span class="st">"mnist"</span>, <span class="st">"rerun"</span>), <span class="fl">0.01</span>, [<span class="st">"nonprivate"</span>, <span class="st">"dpsgd"</span>], <span class="st">"mnist"</span>, [<span class="st">"2"</span>, <span class="st">"8"</span>], <span class="dv">1</span>)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">|</span> lr_rows(runner.load(<span class="st">"mnist"</span>, <span class="st">"rerun"</span>, lr<span class="op">=</span><span class="fl">0.1</span>), <span class="fl">0.1</span>, [<span class="st">"nonprivate"</span>, <span class="st">"dpsgd"</span>, <span class="st">"global_adapt"</span>], <span class="st">"mnist"</span>, [<span class="st">"2"</span>, <span class="st">"8"</span>], <span class="dv">1</span>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>             ).T.rename_axis([<span class="st">"method"</span>, <span class="st">"lr"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-mnist-lr" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.912042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.911959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.932844Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.932656Z&quot;}}" data-execution_count="9">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-lr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: DP-SGD and the non-private model at the paper’s learning rate (0.01) and at Global-Adapt’s (0.1); each gap is against the non-private model at the same rate (ours, this repository’s reruns; mean ± SE over 5 seeds).
+</figcaption>
+<div aria-describedby="tbl-mnist-lr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Acc 2</th>
+<th data-quarto-table-cell-role="th">Acc 8</th>
+<th data-quarto-table-cell-role="th">gap</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">method</th>
+<th data-quarto-table-cell-role="th">lr</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Non-private</th>
+<th data-quarto-table-cell-role="th">0.01</th>
+<td>98.0 ± 0.1</td>
+<td>86.4 ± 0.7</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">DP-SGD</th>
+<th data-quarto-table-cell-role="th">0.01</th>
+<td>89.1 ± 0.1</td>
+<td>25.1 ± 0.8</td>
+<td>52.4 ± 0.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Non-private</th>
+<th data-quarto-table-cell-role="th">0.10</th>
+<td>98.2 ± 0.4</td>
+<td>88.7 ± 2.3</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">DP-SGD</th>
+<th data-quarto-table-cell-role="th">0.10</th>
+<td>91.5 ± 0.1</td>
+<td>67.5 ± 1.1</td>
+<td>14.4 ± 2.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Global-Adapt</th>
+<th data-quarto-table-cell-role="th">0.10</th>
+<td>91.8 ± 0.2</td>
+<td>67.1 ± 1.1</td>
+<td>15.2 ± 2.3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>DP-SGD at Global-Adapt’s learning rate matches it. At 0.1, DP-SGD reaches 91.5% on the digit 2 and 67.5% on the digit 8 (Global-Adapt: 91.8% and 67.1%), and its privacy-cost gap falls from 52.4 to 14.4 ± 2.4, against Global-Adapt’s 15.2 ± 2.3. One lr-0.1 non-private run (seed 4) ended at a poor point; without it the gaps are 16.6 and 17.2, and against the lr-0.01 baseline DP-SGD’s is 12.4 ± 1.2 (all ours).</p>
+<p>Unlike what we discover later on Adult and Folktables, <strong>the gap shrinks but does not vanish</strong>, as the rare 8 keeps a cost that a larger learning rate does not remove. That is consistent with Sanyal et al.&nbsp;(2022), who argue that part of such a gap is fundamental, because any DP algorithm struggles to learn rare examples.</p>
+<p><strong>In relation to the paper: </strong> We reproduce its results, but find that its DP-SGD vs Global-Adapt comparison is confounded in part by learning rate: DP-SGD trains at 0.01, Global-Adapt at 0.1 here and 0.2 on Adult. At matched learning rates the two perform alike on MNIST, Adult and Folktables at the paper’s other hyperparameters (we did not test CelebA, Dutch or other settings). This happens to be consistent with the paper’s own remark that any magnitude error “could be completely compensated for by adapting the learning rate” (Sec. 4), and with Demelius et al.&nbsp;(2025), who find that conclusions about DP-SGD’s disparate impact depend on hyperparameters and question Global-Adapt’s robustness in mitigating the issue.</p>
+</section>
 </section>
 <section id="comparison-with-the-paper" class="level2">
 <h2 class="anchored" data-anchor-id="comparison-with-the-paper">Comparison with the paper</h2>
-<p>Every value below is mean ± standard error over 5 seeds, in percentage points. “Ours” rows are our runs. The other rows are Esipova et al.’s published numbers.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.716874Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.716790Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.734138Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.733941Z&quot;}}" data-execution_count="9">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.933897Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.933828Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.949788Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.949500Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>A.comparison_table(results, <span class="st">"mnist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>A.comparison_table(results, <span class="st">"mnist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-mnist-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.716874Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.716790Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.734138Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.733941Z&quot;}}">
+<div id="tbl-mnist-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.933897Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.933828Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.949788Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.949500Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Ours vs Esipova et al.&nbsp;(2023), Table 2. Mean ± SE over 5 seeds.
+Table&nbsp;4: Our results vs Esipova et al.&nbsp;(2023), Table 2. Mean ± SE over 5 seeds, in percentage points.
 </figcaption>
 <div aria-describedby="tbl-mnist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div>
 
 
@@ -800,203 +900,17 @@ Table&nbsp;3: Ours vs Esipova et al.&nbsp;(2023), Table 2. Mean ± SE over 5 see
 </figure>
 </div>
 </div>
-<p>Our results <strong>closely track</strong> the paper.</p>
-<ul>
-<li><strong>Close matches:</strong> every accuracy is within about 2 points of the paper. Global-Adapt’s privacy costs and gap are within about 0.5 points.</li>
-<li><strong>The exception:</strong> our DP-SGD gap (about 52.7 ± 1.4) is about 4 points, roughly 3 standard errors, above the paper’s 48.9 ± 1.3. Two differences add up to it:
-<ul>
-<li>our non-private model is slightly better on 8 (86.3 vs 84.3);</li>
-<li>our DP-SGD model is slightly worse on 8 (24.9 vs 26.3).</li>
-</ul></li>
-<li><strong>Model size:</strong> our CNN has 97,114 parameters, matching the authors’ released configuration. The paper’s appendix lists 80,522.</li>
-</ul>
-</section>
-<section id="reproducibility-check-rerunning-in-this-repository" class="level2">
-<h2 class="anchored" data-anchor-id="reproducibility-check-rerunning-in-this-repository">Reproducibility check: rerunning in this repository</h2>
-<p>The numbers above come from the original <code>dp-testing</code> runs. All of MNIST was retrained here with this repository’s ported pipeline (<code>uv run python scripts/sweep.py --dataset mnist</code>), on an RTX 5060 Ti GPU and with newer library versions. Exact agreement is not expected, because GPU vs CPU and different library versions change the random noise draws. Close agreement shows the port behaves the same.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.735297Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.735232Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.767027Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.766433Z&quot;}}" data-tags="[&quot;rerun-section&quot;]" data-execution_count="10">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"dp-testing"</span>: A.headline(runner.load(<span class="st">"mnist"</span>, <span class="st">"legacy"</span>), <span class="st">"mnist"</span>),</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"this repo (rerun)"</span>: A.headline(runner.load(<span class="st">"mnist"</span>, <span class="st">"rerun"</span>), <span class="st">"mnist"</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-mnist-rerun" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.735297Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.735232Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.767027Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.766433Z&quot;}}" data-tags="[&quot;rerun-section&quot;]" data-execution_count="10">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-rerun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Key numbers (means over 5 seeds): original dp-testing runs vs this repository’s rerun.
-</figcaption>
-<div aria-describedby="tbl-mnist-rerun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="10">
-<div>
-
-
-<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">dp-testing</th>
-<th data-quarto-table-cell-role="th">this repo (rerun)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Non-private: Acc 2</th>
-<td>97.73</td>
-<td>98.02</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Non-private: Acc 8</th>
-<td>86.32</td>
-<td>86.43</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">DP-SGD: Acc 2</th>
-<td>89.03</td>
-<td>89.09</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">DP-SGD: Acc 8</th>
-<td>24.89</td>
-<td>25.09</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Global-Adapt: Acc 2</th>
-<td>91.47</td>
-<td>91.84</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Global-Adapt: Acc 8</th>
-<td>67.21</td>
-<td>67.10</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">DP-SGD: gap</th>
-<td>52.74</td>
-<td>52.40</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Global-Adapt: gap</th>
-<td>12.86</td>
-<td>13.14</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">DP-SGD: ε</th>
-<td>5.90</td>
-<td>5.90</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">Global-Adapt: ε</th>
-<td>5.91</td>
-<td>5.91</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<p>The rerun <strong>closely tracks</strong> the original runs (both ours):</p>
-<ul>
-<li><strong>Accuracies:</strong> every accuracy for digits 2 and 8 is within about 0.4 points.</li>
-<li><strong>DP-SGD gap:</strong> 52.4 ± 0.5 in the rerun vs 52.7 ± 1.4 in dp-testing.</li>
-<li><strong>Global-Adapt gap:</strong> 13.1 ± 1.3 vs 12.9 ± 0.3.</li>
-<li><strong><span class="math inline">\(\varepsilon\)</span>:</strong> unchanged at 5.90 (DP-SGD) and 5.91 (Global-Adapt). MNIST has 214 batches per epoch and Opacus takes 214 steps, so the off-by-one in <span class="math inline">\(\varepsilon\)</span> seen on Adult does not arise here.</li>
-</ul>
-<p><strong>The DP-SGD gap stays above the paper’s 48.9 ± 1.3 in the rerun.</strong> The difference from Esipova et al.&nbsp;is therefore not an artefact of the original dp-testing code.</p>
-</section>
-<section id="run-details" class="level2">
-<h2 class="anchored" data-anchor-id="run-details">Run details</h2>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.768082Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.768008Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.774302Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.773924Z&quot;}}" data-execution_count="11">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>A.run_info(results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-mnist-runs" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="11" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.768082Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.768008Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.774302Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.773924Z&quot;}}">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Achieved privacy (RDP accountant) and final <span class="math inline">\(Z\)</span>, means over seeds.
-</figcaption>
-<div aria-describedby="tbl-mnist-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="11">
-<div>
-
-
-<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">seeds</th>
-<th data-quarto-table-cell-role="th">epsilon</th>
-<th data-quarto-table-cell-role="th">delta</th>
-<th data-quarto-table-cell-role="th">final_Z</th>
-<th data-quarto-table-cell-role="th">source</th>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">method</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Non-private</th>
-<td>5</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td>dp-testing</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">DP-SGD</th>
-<td>5</td>
-<td>5.903</td>
-<td>1e-06</td>
-<td>–</td>
-<td>dp-testing</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">Global-Adapt</th>
-<td>5</td>
-<td>5.909</td>
-<td>1e-06</td>
-<td>38.49</td>
-<td>dp-testing</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<div id="2107efb2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.775036Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.774963Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.776869Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.776552Z&quot;}}" data-execution_count="12">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>results[<span class="op">-</span><span class="dv">1</span>][<span class="st">"provenance"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-display" data-execution_count="12">
-<pre><code>{'python': '3.13.1',
- 'torch': '2.6.0+cu124',
- 'torchvision': '0.21.0+cu124',
- 'opacus': '1.6.0',
- 'device': 'cuda'}</code></pre>
-</div>
-</div>
+<p>Our results closely track the paper. Every accuracy is within about 2 points, and Global-Adapt’s privacy costs and gap within about 0.5.</p>
+<p>The exception is our DP-SGD gap (52.7 ± 1.4 against the paper’s 48.9 ± 1.3: about 4 points, or roughly 3 standard errors, higher). Our non-private model is slightly better on the 8 (86.3 vs 84.3) and our DP-SGD model slightly worse (24.9 vs 26.3).</p>
+<p>Our CNN has 97,114 parameters, matching the authors’ released configuration; the paper’s appendix lists 80,522.</p>
 </section>
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
 <ul>
-<li><strong>The rare class pays far more.</strong> DP-SGD costs the rare 8 about 61 points of accuracy and the well-represented 2 about 9.</li>
-<li><strong>Global-Adapt shrinks the gap</strong> from about 53 to about 13 points without using group labels. It does not eliminate it.</li>
-<li><strong>Cause, so far:</strong> these outcome results are consistent with gradient misalignment. Testing that mechanism directly is the planned next step: per-group clipping rates and gradient angles, and the paper’s direction-vs-magnitude experiment.</li>
+<li>The rare class pays far more. DP-SGD costs the rare 8 about 61 points of accuracy and the 2 about 9.</li>
+<li>Global-Adapt shrinks the gap from about 53 to about 13 points without group labels, but does not close it.</li>
+<li>DP-SGD at Global-Adapt’s learning rate matches it (gap of 14.4 ± 2.4 in our runs), so in our runs Global-Adapt’s advantage is <em>consistent with</em> its larger learning rate. Even then, the rare digit keeps a cost.</li>
+<li>The <a href="../notebooks/03_mechanism.html">mechanism page</a> measures per-group clipping, gradient alignment, and the paper’s direction-vs-size experiment.</li>
 </ul>
 
 

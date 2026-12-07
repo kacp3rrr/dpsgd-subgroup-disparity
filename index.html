@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f3844c3a88c312ca498d4ff1b77b307c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-dc1fea3c55676f3ff3570801747a2001.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -319,8 +319,12 @@ window.Quarto = {
 <span class="menu-text">Folktables</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./about.html"> 
-<span class="menu-text">About</span></a>
+    <a class="nav-link" href="./notebooks/03_mechanism.html"> 
+<span class="menu-text">Mechanism</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./conclusions.html"> 
+<span class="menu-text">Conclusions</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -340,10 +344,11 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-we-measure-it" id="toc-how-we-measure-it" class="nav-link active" data-scroll-target="#how-we-measure-it">How we measure it</a></li>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#how-we-measure-it" id="toc-how-we-measure-it" class="nav-link" data-scroll-target="#how-we-measure-it">How we measure it</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#why-it-happens" id="toc-why-it-happens" class="nav-link" data-scroll-target="#why-it-happens">Why it Happens</a></li>
-  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next Steps</a></li>
+  <li><a href="#main-finding" id="toc-main-finding" class="nav-link" data-scroll-target="#main-finding">Main finding</a></li>
+  <li><a href="#understanding-the-mechanism-behind-disparity" id="toc-understanding-the-mechanism-behind-disparity" class="nav-link" data-scroll-target="#understanding-the-mechanism-behind-disparity">Understanding the mechanism behind disparity</a></li>
   </ul>
 </nav>
     </div>
@@ -377,15 +382,18 @@ window.Quarto = {
 </header>
 
 
-<p>Training a model with <strong>differential privacy</strong> (DP) guarantees that no single person’s record changes the model much. The standard method, <strong>DP-SGD</strong>, does this by capping each example’s influence (<em>clipping</em>) and adding random <em>noise</em>. The guarantee is defined <strong>per record</strong>, but the cost in accuracy is felt <strong>per group</strong>. Overall accuracy can hide that a few groups pay most of it.</p>
-<p>This project reproduces and analyses Esipova et al., <em>Disparate Impact in Differential Privacy from Gradient Misalignment</em> (ICLR 2023). We ask two questions:</p>
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
+<p>Training a model with <strong>differential privacy</strong> (DP) guarantees that no single person’s record changes the model much. The standard method, <strong>DP-SGD</strong>, caps each example’s influence (<em>clipping</em>) and adds random <em>noise</em>. The guarantee holds <strong>per record</strong>, but the accuracy cost is felt <strong>per group</strong>, and overall accuracy can hide that a few groups pay most of it.</p>
+<p>This project reproduces and extends Esipova et al., <em>Disparate Impact in Differential Privacy from Gradient Misalignment</em> (ICLR 2023). We ask two questions:</p>
 <ol type="1">
-<li>Does DP-SGD’s accuracy cost fall unevenly when a group is <strong>rare</strong> (MNIST) and when it is just <strong>harder to learn</strong> (Adult)? And how does that change on larger, modern census data as the training set grows (Folktables, our extension)?</li>
-<li>Does the paper’s mitigation, <strong>DPSGD-Global-Adapt</strong>, reduce that unevenness?</li>
+<li>Does DP-SGD’s accuracy cost fall unevenly when a group is <strong>rare</strong> (MNIST) or just <strong>harder to learn</strong> (Adult)? And how does that change on larger, modern census data as the training set grows (Folktables)?</li>
+<li>Does the paper’s suggested mitigation strategy, <strong>DPSGD-Global-Adapt</strong>, reduce that unevenness?</li>
 </ol>
+</section>
 <section id="how-we-measure-it" class="level2">
 <h2 class="anchored" data-anchor-id="how-we-measure-it">How we measure it</h2>
-<p>For each group <span class="math inline">\(k\)</span>, the <strong>privacy cost</strong> is <span class="math inline">\(\pi_k\)</span> = accuracy without privacy − accuracy with privacy, in percentage points. The <strong>privacy-cost gap</strong> <span class="math inline">\(\lvert \pi_a - \pi_b \rvert\)</span> is how much more one group pays than the other. The gap is not the plain accuracy difference, because groups can differ in accuracy before any privacy is added.</p>
+<p>For each group <span class="math inline">\(k\)</span>, the <strong>privacy cost</strong> <span class="math inline">\(\pi_k\)</span> is its accuracy without privacy minus its accuracy with privacy, in percentage points. The <strong>privacy-cost gap</strong> <span class="math inline">\(\lvert \pi_a - \pi_b \rvert\)</span> is how much more one group pays than the other. Unlike the plain accuracy difference, it ignores gaps that exist before privacy is added.</p>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
@@ -393,7 +401,7 @@ window.Quarto = {
 <section id="mnist-class-imbalance" class="level3 g-col-12 g-col-md-6">
 <h3 class="anchored" data-anchor-id="mnist-class-imbalance"><a href="notebooks/01_mnist_class_imbalance.html">MNIST: Class Imbalance</a></h3>
 <div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/01_mnist_class_imbalance.ipynb" data-notebook-title="Class Imbalance with MNIST" data-notebook-cellid="cell-fig-mnist-gap">
-<div id="cell-fig-mnist-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-12T10:59:30.618043Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-12T10:59:30.617971Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-12T10:59:30.715880Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-12T10:59:30.715304Z&quot;}}" data-execution_count="8">
+<div id="cell-fig-mnist-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.816097Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.816030Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.910819Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.910599Z&quot;}}" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div id="fig-mnist-gap" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -410,14 +418,15 @@ Figure&nbsp;1: Privacy-cost gap <span class="math inline">\(\lvert \pi_2 - \pi_8
 </div>
 <p>The digit 8 is made rare on purpose (~1% of training data).</p>
 <ul>
-<li><strong>DP-SGD:</strong> the 8 loses about <strong>61 points</strong> of accuracy, the 2 about <strong>9</strong>.</li>
-<li><strong>Global-Adapt:</strong> <strong>shrinks</strong> the gap from about 53 to about 13 points, but does not close it.</li>
+<li><strong>DP-SGD (lr 0.01):</strong> the 8 loses about <strong>61 points</strong> of accuracy, the 2 about <strong>9</strong>.</li>
+<li><strong>Global-Adapt (lr 0.1):</strong> <strong>shrinks</strong> the gap from about 53 to about 13 points, but does not close it.</li>
+<li><strong>DP-SGD at lr 0.1:</strong> matches Global-Adapt, with a gap of <strong>14.4 ± 2.4</strong> (ours), but the rare digit keeps a cost.</li>
 </ul>
 </section>
 <section id="adult-subgroup-disparity" class="level3 g-col-12 g-col-md-6">
 <h3 class="anchored" data-anchor-id="adult-subgroup-disparity"><a href="notebooks/02_adult_subgroup_disparity.html">Adult: Subgroup Disparity</a></h3>
 <div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/02_adult_subgroup_disparity.ipynb" data-notebook-title="Subgroup Disparity with the UCI Adult Dataset" data-notebook-cellid="cell-fig-adult-gap">
-<div id="cell-fig-adult-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-07T07:27:48.898747Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-07T07:27:48.898652Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-07T07:27:49.078424Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-07T07:27:49.078002Z&quot;}}" data-execution_count="9">
+<div id="cell-fig-adult-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.886525Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.886444Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.979455Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.979113Z&quot;}}" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div id="fig-adult-gap" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -434,14 +443,15 @@ Figure&nbsp;2: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Ma
 </div>
 <p>Census income prediction, with men and women balanced to equal size.</p>
 <ul>
-<li><strong>DP-SGD:</strong> costs the harder group (men) about <strong>11 points</strong>, women about <strong>4</strong>.</li>
-<li><strong>Global-Adapt:</strong> <strong>nearly closes</strong> the gap (about 0.1 ± 0.2 points).</li>
+<li><strong>DP-SGD (lr 0.01):</strong> costs the harder group (men) about <strong>11 points</strong>, women about <strong>4</strong>.</li>
+<li><strong>Global-Adapt (lr 0.2):</strong> <strong>nearly closes</strong> the gap (about 0.1 ± 0.2 points).</li>
+<li><strong>DP-SGD at lr 0.2:</strong> also nearly closes it (<strong>0.23 ± 0.27</strong>, ours), and stops falling back to “≤ $50K”.</li>
 </ul>
 </section>
 <section id="folktables-census-scale-subgroup-disparity" class="level3 g-col-12 g-col-md-6 g-start-md-4">
 <h3 class="anchored" data-anchor-id="folktables-census-scale-subgroup-disparity"><a href="notebooks/05_folktables.html">Folktables: Census-Scale Subgroup Disparity</a></h3>
 <div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/05_folktables.ipynb" data-notebook-title="Subgroup Disparity at the Census Scale with Folktables" data-notebook-cellid="cell-fig-folk-sweep">
-<div id="cell-fig-folk-sweep" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.400536Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.400446Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.516662Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.516307Z&quot;}}" data-execution_count="11">
+<div id="cell-fig-folk-sweep" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.087196Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.087112Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.198859Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.198439Z&quot;}}">
 <div class="cell-output cell-output-display">
 <div id="fig-folk-sweep" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -449,7 +459,7 @@ Figure&nbsp;2: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Ma
 <img src="index_files/figure-html/notebooks-05_folktables-fig-folk-sweep-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-sweep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span> vs training-set size, CA natural ratio, <span class="math inline">\(\varepsilon = 3.41\)</span>, same test set at every <span class="math inline">\(n\)</span> (ours; mean ± SE).
+Figure&nbsp;3: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span> vs training-set size, CA natural ratio, <span class="math inline">\(\varepsilon = 3.41\)</span>, same test set at every <span class="math inline">\(n\)</span> (mean ± SE).
 </figcaption>
 </figure>
 </div>
@@ -458,30 +468,28 @@ Figure&nbsp;3: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Ma
 </div>
 <p>2018 California census data (195,665 people) at a fixed <span class="math inline">\(\varepsilon = 3.41\)</span>, varying training-set size.</p>
 <ul>
-<li><strong>DP-SGD:</strong> costs men about <strong>10 points</strong> more than women at 5–10k examples, under <strong>1 point</strong> from 50k on.</li>
-<li><strong>Global-Adapt:</strong> keeps the gap at or below about <strong>0.6 points</strong> at every size.</li>
+<li><strong>DP-SGD (lr 0.01):</strong> costs men about <strong>10 points</strong> more than women at 5–10k examples, under <strong>1 point</strong> from 50k on.</li>
+<li><strong>Global-Adapt (lr 0.2):</strong> keeps the gap at or below about <strong>0.6 points</strong> at every size.</li>
+<li><strong>DP-SGD at lr 0.2:</strong> keeps it at or below <strong>0.25</strong> at 5k, 25k and full size; the size effect disappears.</li>
 </ul>
 </section>
 </div>
-<p>MNIST and Adult <strong>closely track</strong> the paper’s published numbers (hatched bars: Esipova et al.; solid: ours). Folktables has no published DP-SGD target: all its numbers are ours, and it is an extension, not a reproduction.</p>
+<p>MNIST and Adult closely track the paper’s published numbers. Folktables has no published DP-SGD target as it’s our own extension. The learning rates in parentheses are the paper’s; the matched DP-SGD runs reuse Global-Adapt’s rather than a tuned one.</p>
 </section>
-<section id="why-it-happens" class="level2">
-<h2 class="anchored" data-anchor-id="why-it-happens">Why it Happens</h2>
-<ul>
-<li><strong>Large gradients get clipped most.</strong> Examples the model fits poorly produce large gradients, and clipping shrinks those the most.</li>
-<li><strong>Clipping changes direction, not just size.</strong> That tilts each update toward the well-fit majority. Esipova et al.&nbsp;call this <strong>gradient misalignment</strong>.</li>
-<li><strong>The bias accumulates.</strong> The noise is random and largely averages out over training; the clipping bias is systematic.</li>
-<li><strong>Global-Adapt’s fix:</strong> it scales <em>all</em> gradients by one shared factor, which preserves their relative sizes and the update’s direction. It never uses group labels.</li>
-</ul>
-<p>Our results so far are <em>consistent with</em> this explanation. Testing it directly is the next step. On Folktables, the large gaps appear when DP-SGD falls back to the majority answer, which happens with small training sets. There, the cost comes almost entirely from clipping rather than noise: the gap barely changes between <span class="math inline">\(\varepsilon = 0.5\)</span> and 8. Because every run trains for 20 epochs, data size and training length also grow together in that sweep.</p>
+<section id="main-finding" class="level2">
+<h2 class="anchored" data-anchor-id="main-finding">Main finding</h2>
+<p><strong>At the paper’s learning rate, DP-SGD’s disparity is <em>consistent with</em> being largely an undertraining effect.</strong> At lr 0.01 its clipped steps are small, so the model gets little past the majority answer, and the group with the most left to learn pays the most. At Global-Adapt’s larger learning rate, DP-SGD’s gap disappears on Adult (0.23 ± 0.27) and Folktables (at most 0.25) and shrinks on MNIST (14.4 ± 2.4), matching Global-Adapt each time. The rare MNIST digit keeps a cost that the larger learning rate does not remove, <em>consistent with</em> Sanyal et al.&nbsp;(2022), who argue that part of such a gap is fundamental.</p>
+<p><strong>In relation to the literature:</strong> we reproduce the paper’s results, but its DP-SGD vs Global-Adapt comparison is confounded by learning rate in the settings we tested (MNIST, Adult and Folktables at the paper’s other hyperparameters). That is <em>consistent with</em> the paper’s own remark that magnitude error can be compensated by the learning rate, and with Demelius et al.&nbsp;(2025).</p>
+<p>More details about our findings are in the <a href="./conclusions.html">conclusions page</a>.</p>
 </section>
-<section id="next-steps" class="level2">
-<h2 class="anchored" data-anchor-id="next-steps">Next Steps</h2>
-<ul>
-<li>Mechanism experiments with per-group clipping and gradient angles.</li>
-<li>Smaller checks: Adult at its natural sex ratio, and a matched-learning-rate check of Global-Adapt vs DP-SGD. On Folktables, the non-private baseline has already been checked at Global-Adapt’s learning rate; the gap conclusions hold.</li>
-<li>Folktables follow-up, with a size sweep at a fixed number of training steps, to separate data size from training length.</li>
-</ul>
+<section id="understanding-the-mechanism-behind-disparity" class="level2">
+<h2 class="anchored" data-anchor-id="understanding-the-mechanism-behind-disparity">Understanding the mechanism behind disparity</h2>
+<p><strong>The hard-to-train group gets clipped the most.</strong> Examples the model fits poorly have large gradients, and clipping cuts those the most. Clipping shrinks and turns the update, tilting it toward the well-fit majority (what Esipova et al.&nbsp;call gradient misalignment). The step size decides how much that hurts. At lr 0.01 the clipped steps are too small for the model to learn its way out, whereas at a larger learning rate, most of that gap disappears.</p>
+<p>One of the main points made in Esipova et al.&nbsp;is that <strong>the added noise isn’t the problem</strong>. It averages out over training, whereas the cost comes from clipping (on MNIST, clipping without noise matches full DP-SGD; on Folktables, the gap barely changes between <span class="math inline">\(\varepsilon = 0.5\)</span> and 8). This is where DPSGD-Global-Adapt helps, as it scales all gradients by one shared factor, retaining the update’s overall direction. In our runs, DP-SGD at the same learning rate performed just as well.</p>
+<p>More details about the mechanism behind subgroup disparity in DPSGD are in the <a href="notebooks/03_mechanism.html">mechanism page</a> .</p>
+<!-- ## Next Steps
+- A smaller check: Adult at its natural sex ratio.
+- The planned fixed-steps Folktables size sweep is superseded: at lr 0.2, DP-SGD's gap shows no size effect to separate. -->
 
 
 </section>

@@ -2,22 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/notebooks/05_folktables.html</loc>
-    <lastmod>2026-11-14T00:12:00.266Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/notebooks/01_mnist_class_imbalance.html</loc>
-    <lastmod>2026-11-14T00:12:00.262Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/index.html</loc>
-    <lastmod>2026-11-14T00:12:00.262Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/about.html</loc>
-    <lastmod>2026-11-14T00:12:00.262Z</lastmod>
+    <lastmod>2026-12-07T00:02:14.153Z</lastmod>
   </url>
   <url>
     <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/notebooks/02_adult_subgroup_disparity.html</loc>
-    <lastmod>2026-11-14T00:12:00.264Z</lastmod>
+    <lastmod>2026-12-07T00:02:14.146Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/conclusions.html</loc>
+    <lastmod>2026-12-07T00:02:14.143Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/index.html</loc>
+    <lastmod>2026-12-07T00:02:14.144Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/about.html</loc>
+    <lastmod>2026-12-07T00:02:14.143Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/notebooks/01_mnist_class_imbalance.html</loc>
+    <lastmod>2026-12-07T00:02:14.145Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kacp3rrr.github.io/dpsgd-subgroup-disparity/notebooks/03_mechanism.html</loc>
+    <lastmod>2026-12-07T00:02:14.149Z</lastmod>
   </url>
 </urlset>

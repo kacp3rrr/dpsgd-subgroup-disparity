@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Conclusions – DPSGD Subgroup Disparity</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d73632b6edfcf2cb5865c4f049755b27.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-dc1fea3c55676f3ff3570801747a2001.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">DPSGD Subgroup Disparity</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notebooks/01_mnist_class_imbalance.html"> 
+<span class="menu-text">MNIST</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notebooks/02_adult_subgroup_disparity.html"> 
+<span class="menu-text">Adult</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notebooks/05_folktables.html"> 
+<span class="menu-text">Folktables</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notebooks/03_mechanism.html"> 
+<span class="menu-text">Mechanism</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./conclusions.html" aria-current="page"> 
+<span class="menu-text">Conclusions</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#is-the-cost-of-privacy-shared-fairly" id="toc-is-the-cost-of-privacy-shared-fairly" class="nav-link active" data-scroll-target="#is-the-cost-of-privacy-shared-fairly">Is the cost of privacy shared fairly?</a></li>
+  <li><a href="#reproduction-of-paper-results" id="toc-reproduction-of-paper-results" class="nav-link" data-scroll-target="#reproduction-of-paper-results">Reproduction of paper results</a></li>
+  <li><a href="#dp-sgds-gap-reflects-undertraining-with-the-papers-hyperparameters" id="toc-dp-sgds-gap-reflects-undertraining-with-the-papers-hyperparameters" class="nav-link" data-scroll-target="#dp-sgds-gap-reflects-undertraining-with-the-papers-hyperparameters">DP-SGD’s gap reflects undertraining with the paper’s hyperparameters</a></li>
+  <li><a href="#understanding-the-mechanism" id="toc-understanding-the-mechanism" class="nav-link" data-scroll-target="#understanding-the-mechanism">Understanding the mechanism</a></li>
+  <li><a href="#what-folktables-adds" id="toc-what-folktables-adds" class="nav-link" data-scroll-target="#what-folktables-adds">What Folktables adds</a></li>
+  <li><a href="#rarity-vs.-difficulty" id="toc-rarity-vs.-difficulty" class="nav-link" data-scroll-target="#rarity-vs.-difficulty">Rarity vs.&nbsp;difficulty</a></li>
+  <li><a href="#real-world-implications-from-our-findings" id="toc-real-world-implications-from-our-findings" class="nav-link" data-scroll-target="#real-world-implications-from-our-findings">Real world implications from our findings</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Conclusions</h1>
+<p class="subtitle lead">Who pays for privacy? Why? What changes it?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="is-the-cost-of-privacy-shared-fairly" class="level2">
+<h2 class="anchored" data-anchor-id="is-the-cost-of-privacy-shared-fairly">Is the cost of privacy shared fairly?</h2>
+<p>DP-SGD, the standard method for training models with differential privacy, bounds each training example’s influence on the model (clipping) and adds random noise to every update. Its privacy guarantee is identical for every individual, but its cost in accuracy need not be. Esipova et al.&nbsp;(ICLR 2023) attribute this unequal cost to clipping and propose a remedy, DPSGD-Global-Adapt. We reproduce their results and extend the study to recent census data.</p>
+<p>We define a group’s privacy cost as the accuracy it loses when private training replaces non-private training, and the privacy-cost gap as the difference between two groups’ costs. All models were trained by us with the paper’s settings and five seeds; private training uses the Opacus library (Yousefpour et al., 2021).</p>
+</section>
+<section id="reproduction-of-paper-results" class="level2">
+<h2 class="anchored" data-anchor-id="reproduction-of-paper-results">Reproduction of paper results</h2>
+<ul>
+<li><strong>MNIST</strong> with digit 8 intentionally made rare and compared with digit 2 at normal frequency, following Xu et al.&nbsp;(2021): DP-SGD’s gap is 52.7 ± 1.4 points against the paper’s 48.9 ± 1.3 (Esipova et al., Table 2), and Global-Adapt’s is 12.9 ± 0.3 against 12.8 ± 0.8. Our DP-SGD gap, about three standard errors above the published value, is the only notable discrepancy and persists in a rerun (<a href="./notebooks/01_mnist_class_imbalance.html#tbl-mnist-compare">comparison</a>).</li>
+<li><strong>UCI Adult</strong>, men versus women in a sex-balanced sample, following Xu et al.&nbsp;(2021): DP-SGD’s gap is 7.1 ± 0.3 against 6.9 ± 0.3 (Table 4), and Global-Adapt’s is 0.1 ± 0.2 against 0.0 ± 0.1 (<a href="./notebooks/02_adult_subgroup_disparity.html#tbl-adult-compare">comparison</a>).</li>
+</ul>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-embed-nb-cell quarto-layout-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/01_mnist_class_imbalance.ipynb" data-notebook-title="Class Imbalance with MNIST" data-notebook-cellid="cell-fig-mnist-gap" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="cell-fig-mnist-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.816097Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.816030Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.910819Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.910599Z&quot;}}" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div id="fig-mnist-gap" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mnist-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="conclusions_files/figure-html/notebooks-01_mnist_class_imbalance-fig-mnist-gap-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mnist-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Privacy-cost gap <span class="math inline">\(\lvert \pi_2 - \pi_8 \rvert\)</span>: ours vs Esipova et al.&nbsp;(2023), Table 2. Mean ± SE over 5 seeds.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell quarto-layout-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/02_adult_subgroup_disparity.ipynb" data-notebook-title="Subgroup Disparity with the UCI Adult Dataset" data-notebook-cellid="cell-fig-adult-gap" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="cell-fig-adult-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:03.886525Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:03.886444Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:03.979455Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:03.979113Z&quot;}}" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div id="fig-adult-gap" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-adult-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="conclusions_files/figure-html/notebooks-02_adult_subgroup_disparity-fig-adult-gap-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adult-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span>: ours vs Esipova et al.&nbsp;(2023), Table 4. Mean ± SE over 5 seeds.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>As the paper reports, DP-SGD costs the rare digit, and the harder group on Adult (men), substantially more, and Global-Adapt narrows the gap.</p>
+</section>
+<section id="dp-sgds-gap-reflects-undertraining-with-the-papers-hyperparameters" class="level2">
+<h2 class="anchored" data-anchor-id="dp-sgds-gap-reflects-undertraining-with-the-papers-hyperparameters">DP-SGD’s gap reflects undertraining with the paper’s hyperparameters</h2>
+<p>The paper trains DP-SGD at a learning rate of 0.01 and Global-Adapt at 0.1 (MNIST) or 0.2 (Adult). We retrained DP-SGD and the non-private model at Global-Adapt’s learning rate, reusing it rather than tuning a new one (five seeds; <span class="math inline">\(\varepsilon\)</span> is unchanged). We subsequently find that <strong>at a matched learning rate, DP-SGD performs as well as Global-Adapt</strong>:</p>
+<ul>
+<li><strong>MNIST:</strong> the gap falls from 52.4 to 14.4 ± 2.4, against 15.2 ± 2.3 for Global-Adapt. It narrows but does not close (<a href="./notebooks/01_mnist_class_imbalance.html#mnist-lr">details</a>).</li>
+<li><strong>Adult:</strong> the gap falls from 7.05 to 0.23 ± 0.27, against 0.21 ± 0.19. DP-SGD no longer predicts “≤ $50K” for nearly everyone: instead it misses 40.5% of high-earning men and 50.4% of women, close to the non-private model’s 42.4% and 49.5%, rather than 95–98% (<a href="./notebooks/02_adult_subgroup_disparity.html#adult-lr">details</a>).</li>
+<li><strong>Folktables:</strong> the gap is 0.25 ± 0.15, 0.10 ± 0.17 and 0.20 ± 0.18 at 5,000, 25,000 and all 157,000 training examples, against 0.13 ± 0.15, 0.09 ± 0.19 and 0.36 ± 0.19 (<a href="./notebooks/05_folktables.html#tbl-folk-baseline">details</a>).</li>
+</ul>
+<p>At a learning rate of 0.01, DP-SGD’s clipped updates are small, so within the training budget the model learns little beyond the majority answer, and the group with the most left to learn bears the largest cost. Larger steps remove the gap on Adult and Folktables and reduce it on MNIST. In our runs, Global-Adapt’s advantage is therefore consistent with its larger learning rate rather than its scaling rule.</p>
+<p><strong>In relation to the literature:</strong> Esipova et al’s comparison of DP-SGD and Global-Adapt is confounded by learning rate. The paper itself notes that magnitude error “could be completely compensated for by adapting the learning rate” (Sec. 4), and raises Global-Adapt’s learning rate for that reason (App. B.7), but keeps DP-SGD at 0.01. Our result is also consistent with Demelius et al.&nbsp;(2025), who find that conclusions about DP-SGD’s disparate impact depend on hyperparameters.</p>
+</section>
+<section id="understanding-the-mechanism" class="level2">
+<h2 class="anchored" data-anchor-id="understanding-the-mechanism">Understanding the mechanism</h2>
+<p>Our work in the <a href="./notebooks/03_mechanism.html">mechanism page</a> measures this inside of training:</p>
+<div id="fig-mech-idea" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram of gradient arrows inside circles of radius C0 and Z, showing that per-example clipping turns the averaged update away from the group with the larger gradient, while shared scaling keeps its direction.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mech-idea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/dpsgd-diagram.png" class="img-fluid figure-img" alt="Diagram of gradient arrows inside circles of radius C0 and Z, showing that per-example clipping turns the averaged update away from the group with the larger gradient, while shared scaling keeps its direction.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mech-idea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Esipova et al.&nbsp;(2023), Figure 2. Red and blue are gradients from two groups; black (<span class="math inline">\(g_B\)</span>) is their average, purple (<span class="math inline">\(\tilde g_B\)</span>) the private update. Clipping shortens the long blue gradient most, turning the update away from group <span class="math inline">\(b\)</span>; global scaling preserves its direction. In our runs, DP-SGD at the same learning rate performed as well, so the preserved direction alone does not account for Global-Adapt’s smaller gap. The paper’s <span class="math inline">\(C_0\)</span> is <span class="math inline">\(C\)</span> on this site.
+</figcaption>
+</figure>
+</div>
+<p>The main idea behind the mechanism that causes subgroup disparity with DPSGD is that the hard-to-learn group is clipped most. With MNIST, every training 8 is clipped, against about a quarter of the 2s (<a href="./notebooks/03_mechanism.html#fig-mech-clip">figure</a>), whereas with Adult about 40% of men are clipped against 13% of women (<a href="./notebooks/03_mechanism.html#fig-mech-adult">figure</a>).</p>
+<ul>
+<li>Clipping both shrinks and turns the update. After clipping, the update’s alignment with the 8s falls from 0.38 to 0.02 (<a href="./notebooks/03_mechanism.html#fig-mech-align">figure</a>). In noiseless training with one error at a time, the turn alone leaves the 8 at 84.9% accuracy and the shrink alone at 63.0%; together they reduce it to 24.9% (<a href="./notebooks/03_mechanism.html#tbl-mech-ablation">table</a>). At a tenfold larger learning rate, DP-SGD reaches 67.5% on the 8.</li>
+<li>Importantly, noise contributes little to the disparity at these hyperparameter settings. Clipping without noise matches full DP-SGD on MNIST (24.9% vs 25.1% on the 8), and on Folktables the gap stays at 2.9–3.0 points as <span class="math inline">\(\varepsilon\)</span> ranges from 0.5 to 8 (<a href="./notebooks/05_folktables.html#fig-folk-eps">figure</a>).</li>
+<li>On Adult, alignment does not distinguish the groups. Clipping turns the update away from both (men 0.97 to 0.13, women 0.89 to −0.05), so the clipping rate is the only group-specific evidence there.</li>
+</ul>
+<p>These measurements over five seeds on two datasets are consistent with the paper’s account of gradient misalignment, albeit not directly proving the phenomenon.</p>
+</section>
+<section id="what-folktables-adds" class="level2">
+<h2 class="anchored" data-anchor-id="what-folktables-adds">What Folktables adds</h2>
+<p>To extend beyond what the paper does, we decide to try the methodologies with the larger Folktables datasets. Folktables comprises 2018 American Community Survey data on 195,665 Californians, with <span class="math inline">\(\varepsilon\)</span> fixed at Adult’s 3.41.</p>
+<ul>
+<li>At a learning rate of 0.01, the gap depends strongly on dataset size. We find the gap to be about 10 points at 5,000–10,000 training examples and 0.1 on all of California, where DP-SGD no longer falls back to the majority answer. At 0.2, no gap appears at any size we tested, so again the size effect is consistent with undertraining rather than simply with the amount of data.</li>
+</ul>
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/05_folktables.ipynb" data-notebook-title="Subgroup Disparity at the Census Scale with Folktables" data-notebook-cellid="cell-fig-folk-sweep">
+<div id="cell-fig-folk-sweep" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.087196Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.087112Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.198859Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.198439Z&quot;}}">
+<div class="cell-output cell-output-display">
+<div id="fig-folk-sweep" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-folk-sweep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="conclusions_files/figure-html/notebooks-05_folktables-fig-folk-sweep-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-sweep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span> vs training-set size, CA natural ratio, <span class="math inline">\(\varepsilon = 3.41\)</span>, same test set at every <span class="math inline">\(n\)</span> (mean ± SE).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/05_folktables.ipynb" data-notebook-title="Subgroup Disparity at the Census Scale with Folktables" data-notebook-cellid="cell-fig-folk-baseline-pi">
+<div id="cell-fig-folk-baseline-pi" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.981817Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.981740Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:09.163367Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:09.162954Z&quot;}}" data-execution_count="25">
+<div class="cell-output cell-output-display">
+<div id="fig-folk-baseline-pi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-folk-baseline-pi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="conclusions_files/figure-html/notebooks-05_folktables-fig-folk-baseline-pi-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-baseline-pi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Privacy cost per sex vs training-set size, against the lr-0.2 non-private baseline (ours; mean ± SE); the size-sweep figure above uses the lr-0.01 baseline. Solid: men; dashed: women. Hollow orange markers: DP-SGD also trained at lr 0.2.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>Equal accuracy loss can conceal unequal harm. On all of California, DP-SGD costs both sexes a little under 4 points of accuracy, yet misses about 7 more high-earning women per 100 than the non-private model (34 vs 27) and about 3 more men (22 vs 20).</li>
+</ul>
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/dpsgd-subgroup-disparity/dpsgd-subgroup-disparity/notebooks/05_folktables.ipynb" data-notebook-title="Subgroup Disparity at the Census Scale with Folktables" data-notebook-cellid="cell-fig-folk-fnr">
+<div id="cell-fig-folk-fnr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.868180Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.868099Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.927964Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.927639Z&quot;}}" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-folk-fnr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-folk-fnr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="conclusions_files/figure-html/notebooks-05_folktables-fig-folk-fnr-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-fnr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: False-negative rate by sex, CA balanced: high earners missed per 100 (ours; mean ± SE).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>Race: white and black Californians bear nearly equal costs at full size (gap 0.4 ± 0.2; <a href="./notebooks/05_folktables.html#fig-folk-race-gap">figure</a>), although DP-SGD shifts errors for black Californians toward false positives.</li>
+</ul>
+</section>
+<section id="rarity-vs.-difficulty" class="level2">
+<h2 class="anchored" data-anchor-id="rarity-vs.-difficulty">Rarity vs.&nbsp;difficulty</h2>
+<p>In our runs, <strong>only rarity left a noticeable gap.</strong></p>
+<ul>
+<li>On Adult and Folktables, the groups are of similar size. At a learning rate of 0.01, the group that pays more is the one about which the non-private model had learned more beyond the majority answer (men on Adult, the harder group). These gaps disappear at the larger learning rate.</li>
+<li>However, with MNIST, the digit 8 is made to be much rarer than the other digits in the dataset, and its gap narrows but persists. This is consistent with Sanyal et al.&nbsp;(2022), who argue that part of such a gap is fundamental, since any private learner struggles with rare examples.</li>
+</ul>
+<p>A larger learning rate thus removed the part of the gap attributable to slow training, but not the part attributable to rarity. How rare a group must be remains an open question: black Californians are both smaller (6.6% of that subset) and harder to predict, yet show no meaningful gap at full size.</p>
+</section>
+<section id="real-world-implications-from-our-findings" class="level2">
+<h2 class="anchored" data-anchor-id="real-world-implications-from-our-findings">Real world implications from our findings</h2>
+<ul>
+<li>Be sure to report accuracy and error rates per group. On Adult at lr 0.01, women’s accuracy remains about 88.5% while DP-SGD misses about 98% of high-earning women.</li>
+<li>Measure each group’s privacy cost against a stated non-private baseline. On Folktables, a better-trained baseline turned Global-Adapt’s apparent gains (−6.1 / −5.5 at 5,000 examples) into costs (+2.7 / +2.6) (<a href="./notebooks/05_folktables.html#tbl-folk-baseline">see our baseline check for Folktables</a>).</li>
+<li>Examine DP-SGD’s learning rate before adopting a fairness intervention. In our runs, a larger learning rate achieved largely similar results as what Global-Adapt achieved.</li>
+<li>Don’t treat a small gap as sufficient. Equal accuracy loss on Folktables concealed unequal false negatives, and Sanyal et al.&nbsp;(2022) predict that under very strict privacy a gap may shrink only because every group performs poorly.</li>
+</ul>
+<!-- 
+LIMITATIONS, REPRODUCIBLITY SECTIONS - REVISE MORE WHEN DONE AND INCLUDE IN FINAL PAGE AT THE END
+
+## Limitations
+
+**Design**
+
+- Five seeds per setting and the paper's hyperparameters only; nothing was tuned, and the matched runs reuse Global-Adapt's learning rate.
+- A matched learning rate is not a matched step size: DP-SGD clips each large gradient to $C$, whereas Global-Adapt scales every gradient by $C/Z$.
+- Some non-private runs at the larger learning rates end at a poor solution: one MNIST seed (gaps of 16.6 and 17.2 without it) and 3 of 40 Folktables runs.
+- On Folktables, DP-SGD at lr 0.2 was run only at 5,000, 25,000 and all of California (natural sex ratio). A fixed-steps size sweep was not run, as at lr 0.2 there is no size effect to separate from training length.
+
+**Data**
+
+- MNIST, Adult and Folktables only; no CelebA or Dutch. MNIST contains no people and supports no conclusions about fairness to people.
+- Folktables covers California in 2018 only. A larger share of its population earns over \$50K than in Adult, which makes the "≤ \$50K" fallback more costly, and its training length grows with dataset size (400 steps at 5,000 examples, 12,240 on all of California).
+
+**Mechanism**
+
+- Measurements use training examples (probe sets), not test examples, and show consistency with gradient misalignment rather than proof. Alignment for the 2s is noisy once they are learned.
+- The paper does not specify its ablation setup, so ours (DP-SGD's MNIST settings without noise) is an assumption. The paper's shrink-only row (99.0% and 93.5%) is difficult to reconcile with its reported losses (0.002 and 0.005); ours gives 63.0% on the 8.
+- The Folktables clipping-only check uses one seed.
+
+**Reproduction**
+
+- Our MNIST DP-SGD gap exceeds the paper's by about 4 points (about three standard errors). Our CNN has 97,114 parameters, matching the authors' released configuration, whereas the paper's appendix lists 80,522.
+- On Adult, the rerun's $\varepsilon$ is 3.37 for two seeds, so the original 3.41 is slightly conservative there.
+- Not yet checked against the authors' code (`fair-dp@c61a163`): how the sexes are balanced (we keep every woman and sample men); whether sex is an input feature (the paper's parameter count suggests it is); whether Global-Adapt's count is normalized by the realized or expected batch size; and why our Global-Adapt $\varepsilon$ is 3.42 when the paper reports it matches DP-SGD's 3.41. 
+
+## Reproducibility
+
+- **Code:** all logic lives in the `dpdisparity` Python package; the notebooks behind each page only call it. Setup described in the repository README.
+- **Sources of results:** MNIST and Adult numbers come from our [original paper reproduction repository](https://github.com/YunzheOVE/dp-subgroup-disparity), Folktables results were trained in this repository after the fact (`results/folktables/`).
+- **Hyperparameters:** Esipova et al. (2023), App. B: learning rate 0.01 for DP-SGD and the non-private model, and 0.1 (MNIST) or 0.2 (Adult, Folktables) for Global-Adapt.
+- **Privacy:** Poisson sampling, an RDP accountant and $\delta = 10^{-6}$, with Global-Adapt's private count included in $\varepsilon$. On Folktables, $\varepsilon$ is fixed at 3.41 and the noise multiplier $\sigma$ is solved per run with Opacus's `get_noise_multiplier`, so runs of different sizes receive the same guarantee; the solved $\sigma$ is stored with each result.
+- **Statistics:** means over 5 seeds ± standard error ($\text{SE} = \text{SD}/\sqrt{5}$), matching the paper. The gap is $\lvert \operatorname{mean}(\pi_a - \pi_b) \rvert$ over seeds, not the raw accuracy gap.
+- **Folktables data:** the US Census Bureau's 2018 1-Year American Community Survey Public Use Microdata Sample, California person file. The `folktables` package downloads it from census.gov into `data/folktables/` (about 255 MB); its SHA-256 is pinned in the loader.
+- **Hardware:** the MNIST rerun and all Folktables runs used an NVIDIA RTX 5060 Ti (CUDA 12.8, PyTorch 2.11, Opacus 1.6); exact versions are stored in every result file.
+- **Retraining** (a GPU is recommended for MNIST and Folktables; runs at a non-preset learning rate are stored separately, e.g. `lr0.1/`, `..._lr0.2/`):
+
+```bash
+uv run python scripts/sweep.py --dataset mnist              # or: adult
+uv run python scripts/sweep.py --dataset folktables_sex     # natural sex ratio; add --balance for balanced
+uv run python scripts/sweep.py --dataset folktables_sex --n-train 5000 10000 25000 50000 100000   # size sweep
+uv run python scripts/sweep.py --dataset folktables_race
+uv run python scripts/sweep.py --dataset folktables_sex --n-train 25000 --methods dpsgd global_adapt --target-epsilon 0.5 1 2 8   # ε sweep
+# matched learning rate (for Folktables, add the same --n-train / --balance options)
+uv run python scripts/sweep.py --dataset mnist --methods nonprivate dpsgd --lr 0.1
+uv run python scripts/sweep.py --dataset adult --methods nonprivate dpsgd --lr 0.2
+uv run python scripts/sweep.py --dataset folktables_sex --methods nonprivate dpsgd --lr 0.2 
+```-->
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p><strong>Main paper</strong></p>
+<ul>
+<li>Esipova, M. S., Ashari Ghomi, A., Luo, Y., &amp; Cresswell, J. C. (2023). <em>Disparate Impact in Differential Privacy from Gradient Misalignment</em>. ICLR 2023. <a href="https://openreview.net/forum?id=qLOaeRvteqbx">OpenReview</a> · <a href="https://arxiv.org/abs/2206.07737">arXiv:2206.07737</a> · code: <a href="https://github.com/layer6ai-labs/fair-dp/tree/c61a163">layer6ai-labs/fair-dp, commit c61a163</a></li>
+</ul>
+<p><strong>Related work</strong></p>
+<ul>
+<li>Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., &amp; Zhang, L. (2016). <em>Deep Learning with Differential Privacy</em>. ACM CCS 2016. <a href="https://arxiv.org/abs/1607.00133">arXiv:1607.00133</a> Introduces DP-SGD.</li>
+<li>Bagdasaryan, E., Poursaeed, O., &amp; Shmatikov, V. (2019). <em>Differential Privacy Has Disparate Impact on Model Accuracy</em>. NeurIPS 2019. <a href="https://arxiv.org/abs/1905.12101">arXiv:1905.12101</a> First observed that DP-SGD hurts underrepresented groups more.</li>
+<li>Farrand, T., Mireshghallah, F., Singh, S., &amp; Trask, A. (2020). <em>Neither Private Nor Fair: Impact of Data Imbalance on Utility and Fairness in Differential Privacy</em>. PPMLP 2020 (Workshop on Privacy-Preserving Machine Learning in Practice). <a href="https://arxiv.org/abs/2009.06389">arXiv:2009.06389</a> Even modest imbalance produces measurable disparity.</li>
+<li>Xu, D., Du, W., &amp; Wu, X. (2021). <em>Removing Disparate Impact on Model Accuracy in Differentially Private Stochastic Gradient Descent</em>. KDD 2021. <a href="https://arxiv.org/abs/2003.03699">arXiv:2003.03699</a> (the preprint’s title differs slightly). Esipova et al.&nbsp;follow this paper for both the MNIST comparison of digit 8 with digit 2 and the sex-balanced Adult sample (App. B.1).</li>
+<li>Sanyal, A., Hu, Y., &amp; Yang, F. (2022). <em>How Unfair is Private Learning?</em> UAI 2022. <a href="https://arxiv.org/abs/2206.03985">arXiv:2206.03985</a> Argue that part of the gap is fundamental, because DP limits learning rare examples.</li>
+<li>Mangold, P., Perrot, M., Bellet, A., &amp; Tommasi, M. (2023). <em>Differential Privacy has Bounded Impact on Fairness in Classification</em>. ICML 2023. <a href="https://arxiv.org/abs/2210.16242">arXiv:2210.16242</a> The fairness gap from privacy is bounded and shrinks with more data; our comparison point for the Folktables size sweep.</li>
+<li>Yao, K., &amp; Juarez, M. (2025). <em>SoK: What Makes Private Learning Unfair?</em> IEEE SaTML 2025. <a href="https://arxiv.org/abs/2501.14414">arXiv:2501.14414</a> Survey of proposed causes of disparate impact.</li>
+<li>Demelius, L., Kowald, D., Kopeinik, S., Kern, R., &amp; Trügler, A. (2025). <em>Private and Fair Machine Learning: Revisiting the Disparate Impact of Differentially Private SGD</em>. TMLR 2025. <a href="https://arxiv.org/abs/2510.01744">arXiv:2510.01744</a> Conclusions depend on the metric and hyperparameters; questions Global-Adapt’s robustness.</li>
+</ul>
+<p><strong>Datasets, Software</strong></p>
+<ul>
+<li>Becker, B., &amp; Kohavi, R. (1996). <em>Adult</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5XW20">doi:10.24432/C5XW20</a></li>
+<li>LeCun, Y., Cortes, C., &amp; Burges, C. J. C. <em>The MNIST Database of Handwritten Digits</em>. <a href="https://web.archive.org/web/20191230150738/http://yann.lecun.com/exdb/mnist/">Archived project page</a></li>
+<li>Le Quy, T., Roy, A., Iosifidis, V., Zhang, W., &amp; Ntoutsi, E. (2022). <em>A Survey on Datasets for Fairness-Aware Machine Learning</em>. WIREs Data Mining and Knowledge Discovery, e1452. <a href="https://arxiv.org/abs/2110.00530">arXiv:2110.00530</a>. Esipova et al.&nbsp;preprocess Adult as in this survey.</li>
+<li>Ding, F., Hardt, M., Miller, J., &amp; Schmidt, L. (2021). <em>Retiring Adult: New Datasets for Fair Machine Learning</em>. NeurIPS 2021. <a href="https://arxiv.org/abs/2108.04884">arXiv:2108.04884</a> · package: <a href="https://github.com/socialfoundations/folktables">socialfoundations/folktables</a></li>
+<li>Yousefpour, A., Shilov, I., Sablayrolles, A., Testuggine, D., Prasad, K., Malek, M., Nguyen, J., Ghosh, S., Bharadwaj, A., Zhao, J., Cormode, G., &amp; Mironov, I. (2021). <em>Opacus: User-Friendly Differential Privacy Library in PyTorch</em>. PriML Workshop, NeurIPS 2021. <a href="https://arxiv.org/abs/2109.12298">arXiv:2109.12298</a> · code: <a href="https://github.com/pytorch/opacus">pytorch/opacus</a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kacp3rrr\.github\.io\/dpsgd-subgroup-disparity\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Reproduction and Expansion of Esipova et al.&nbsp;(ICLR 2023) · By Kacper Lisowicz, Yunzhe Zheng, and Daniel Lin</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

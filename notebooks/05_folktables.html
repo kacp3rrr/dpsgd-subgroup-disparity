@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-f3844c3a88c312ca498d4ff1b77b307c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4c4db7503122e6cface8f2e9b38c952b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-dc1fea3c55676f3ff3570801747a2001.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -353,8 +353,12 @@ window.Quarto = {
 <span class="menu-text">Folktables</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../about.html"> 
-<span class="menu-text">About</span></a>
+    <a class="nav-link" href="../notebooks/03_mechanism.html"> 
+<span class="menu-text">Mechanism</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../conclusions.html"> 
+<span class="menu-text">Conclusions</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -384,14 +388,14 @@ window.Quarto = {
   </ul></li>
   <li><a href="#phase-4-dpsgd-global-adapt" id="toc-phase-4-dpsgd-global-adapt" class="nav-link" data-scroll-target="#phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</a></li>
   <li><a href="#comparison-with-adult" id="toc-comparison-with-adult" class="nav-link" data-scroll-target="#comparison-with-adult">Comparison with Adult</a></li>
-  <li><a href="#size-sweep-does-more-data-make-privacys-cost-fairer" id="toc-size-sweep-does-more-data-make-privacys-cost-fairer" class="nav-link" data-scroll-target="#size-sweep-does-more-data-make-privacys-cost-fairer">Size sweep: does more data make privacy’s cost fairer?</a></li>
-  <li><a href="#race-when-the-harder-group-is-also-the-smaller-one" id="toc-race-when-the-harder-group-is-also-the-smaller-one" class="nav-link" data-scroll-target="#race-when-the-harder-group-is-also-the-smaller-one">Race: when the harder group is also the smaller one</a></li>
-  <li><a href="#testing-our-adult-observation-does-dp-sgd-fall-back-to-always-50k" id="toc-testing-our-adult-observation-does-dp-sgd-fall-back-to-always-50k" class="nav-link" data-scroll-target="#testing-our-adult-observation-does-dp-sgd-fall-back-to-always-50k">Testing our Adult observation: does DP-SGD fall back to “always ≤ $50K”?</a></li>
-  <li><a href="#privacy-budget-sweep-does-stronger-privacy-widen-the-gap" id="toc-privacy-budget-sweep-does-stronger-privacy-widen-the-gap" class="nav-link" data-scroll-target="#privacy-budget-sweep-does-stronger-privacy-widen-the-gap">Privacy budget sweep: does stronger privacy widen the gap?</a></li>
-  <li><a href="#checking-the-baseline-non-private-at-global-adapts-learning-rate" id="toc-checking-the-baseline-non-private-at-global-adapts-learning-rate" class="nav-link" data-scroll-target="#checking-the-baseline-non-private-at-global-adapts-learning-rate">Checking the baseline: non-private at Global-Adapt’s learning rate</a></li>
+  <li><a href="#does-more-data-make-privacys-cost-fairer" id="toc-does-more-data-make-privacys-cost-fairer" class="nav-link" data-scroll-target="#does-more-data-make-privacys-cost-fairer">Does more data make privacy’s cost fairer?</a></li>
+  <li><a href="#race-a-hard-to-train-and-smaller-group" id="toc-race-a-hard-to-train-and-smaller-group" class="nav-link" data-scroll-target="#race-a-hard-to-train-and-smaller-group">Race: A hard-to-train and smaller group</a></li>
+  <li><a href="#trying-our-adult-observation-does-dp-sgd-fall-back-to-always-50k" id="toc-trying-our-adult-observation-does-dp-sgd-fall-back-to-always-50k" class="nav-link" data-scroll-target="#trying-our-adult-observation-does-dp-sgd-fall-back-to-always-50k">Trying our Adult observation: does DP-SGD fall back to “always ≤ $50K”?</a></li>
+  <li><a href="#does-stronger-privacy-widen-the-gap" id="toc-does-stronger-privacy-widen-the-gap" class="nav-link" data-scroll-target="#does-stronger-privacy-widen-the-gap">Does stronger privacy widen the gap?</a></li>
+  <li><a href="#is-it-the-learning-rate" id="toc-is-it-the-learning-rate" class="nav-link" data-scroll-target="#is-it-the-learning-rate">Is it the learning rate?</a></li>
   <li><a href="#run-details" id="toc-run-details" class="nav-link" data-scroll-target="#run-details">Run details</a></li>
   <li><a href="#takeaways" id="toc-takeaways" class="nav-link" data-scroll-target="#takeaways">Takeaways</a></li>
-  <li><a href="#caveats" id="toc-caveats" class="nav-link" data-scroll-target="#caveats">Caveats</a></li>
+  <li><a href="#some-caveats" id="toc-some-caveats" class="nav-link" data-scroll-target="#some-caveats">Some Caveats</a></li>
   </ul>
 </nav>
     </div>
@@ -402,7 +406,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Subgroup Disparity at the Census Scale with Folktables</h1>
-<p class="subtitle lead">Do the patterns seen on the UCI Adult dataset hold on 195,000 Californians, and does more data make privacy’s cost fairer?</p>
+<p class="subtitle lead">Do Adult’s patterns hold for 195,000 Californians, and does more data impact privacy cost?</p>
 </div>
 
 
@@ -423,55 +427,49 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="why-folktables">Why Folktables</h2>
 <p>Our MNIST and Adult runs showed three patterns:</p>
 <ol type="1">
-<li><strong>The harder group pays more for privacy.</strong> On balanced Adult, DP-SGD cost men about 11 points of accuracy and women about 4.</li>
-<li><strong>Accuracy hides failure.</strong> DP-SGD missed 95–98% of Adult’s high earners, barely better than always answering “≤ $50K”.</li>
-<li><strong>Global-Adapt shrinks the gap</strong>: 53 → 13 points on MNIST, 7 → 0.1 on Adult.</li>
+<li><strong>The harder group pays more for privacy:</strong> on balanced Adult, DP-SGD cost men about 11 points of accuracy and women about 4.</li>
+<li><strong>Accuracy hides failure:</strong> DP-SGD missed 95–98% of Adult’s high earners, barely better than always answering “≤ $50K”.</li>
+<li><strong>Global-Adapt shrinks the gap</strong> (53 → 13 points on MNIST, 7 → 0.1 on Adult), and DP-SGD trained at Global-Adapt’s learning rate does about as well.</li>
 </ol>
-<p>Adult is small (about 29,000 people) and from 1994. Do these patterns hold on <strong>larger, modern data</strong>, and how do they change as the training set grows? Esipova et al.&nbsp;did not run Folktables, so this is an <strong>extension, not a reproduction</strong>. Our comparison points are our Adult results and Mangold et al.&nbsp;(2023), who prove that privacy’s effect on fairness shrinks with more data, for output perturbation rather than DP-SGD.</p>
-<p><strong>Why it matters:</strong> the US Census Bureau now uses DP to protect the 2020 Census. That is for publishing statistics, not DP-SGD, but it protects the same people as this data. If a privately trained model on such data targeted loans or job ads, a privacy-cost gap would mean one group’s errors rise more, even though every record had the same guarantee. A higher false-negative rate means more of that group’s qualified people are passed over.</p>
+<p>However, the UCI Adult dataset is relatively small (about 29,000 people), and from 1994. We want to see if these patterns hold on larger, modern data, and how they change as the training set grows. Esipova et al.&nbsp;did not run Folktables, so this serves as our extension on the work done in that paper. Our comparison points are our Adult results and Mangold et al.&nbsp;(2023), who prove in part that privacy’s effect on fairness shrinks with more data, for output perturbation rather than DP-SGD.</p>
+<p>An extension like this is relevant because the <strong>US Census Bureau now uses differential privacy to protect its census data</strong> (to publish statistics, not with DP-SGD), so this is data already covered by DP. If a privately trained model on such data targeted loans or job ads, a privacy-cost gap would mean one group’s errors rise more despite identical guarantees, and a higher false-negative rate means more of that group’s qualified people are passed over.</p>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <ul>
-<li><strong>Data:</strong> ACSIncome (Ding et al., 2021), the American Community Survey replacement for Adult. We use the California 2018 1-Year person file: 195,665 employed adults after Adult’s filter (age &gt; 16, income &gt; $100, hours &gt; 0).
+<li><strong>Data:</strong> ACSIncome (Ding et al., 2021), the American Community Survey replacement for Adult, from the California 2018 1-Year person file: 195,665 employed adults after Adult’s filter (age &gt; 16, income &gt; $100, hours &gt; 0).
 <ul>
 <li><strong>Label:</strong> income &gt; $50K, not inflation-adjusted. 47% of men and 35% of women clear it, against 32% and 12% on Adult.</li>
-<li><strong>Features:</strong> 10: age, class of worker, education, marital status, occupation, birthplace, relationship, hours, sex and race.</li>
+<li><strong>Features:</strong> age, class of worker, education, marital status, occupation, birthplace, relationship, hours, sex and race.</li>
 </ul></li>
-<li><strong>Preprocessing, as on Adult:</strong> standardize age and hours, one-hot encode the rest (815 inputs), keep sex as an input, and split 80/20 with a seeded shuffle.</li>
-<li><strong>Experiments</strong> (SPEC §10):
+<li><strong>Preprocessing:</strong> As done with Adult, standardize age and hours, one-hot encode the rest (815 inputs; education is one-hot only, as ACSIncome has no <code>education_num</code>), keep sex as an input, and split 80/20 with a seeded shuffle.</li>
+<li><strong>Experiments:</strong>
 <ul>
-<li><strong>F1, sex on all of California:</strong> balanced like Adult (about 74k per sex in training) and at the natural ratio (53% men).</li>
-<li><strong>F2, size sweep:</strong> <span class="math inline">\(n\)</span> = 5k, 10k, 25k, 50k, 100k and all 156,532, at the natural ratio. Subsamples are stratified by sex and drawn from the training split, so the test set is fixed across <span class="math inline">\(n\)</span>.</li>
-<li><strong>F3, race:</strong> white vs Black, natural ratio. Black Californians are 6.6% of this subset, and other races are excluded.</li>
+<li><strong>F1, sex on all of California:</strong> balanced like Adult (about 74k per sex in training) and at natural ratio (53% men).</li>
+<li><strong>F2, size sweep:</strong> <span class="math inline">\(n\)</span> = 5k, 10k, 25k, 50k, 100k, and all 156,532, at the natural ratio, which is near-balanced (F1 shows the two ratios agree).</li>
+<li><strong>F3, race:</strong> White vs Black, natural ratio. Black Californians are 6.6% of this subset.</li>
 <li><strong>F4, <span class="math inline">\(\varepsilon\)</span> sweep:</strong> <span class="math inline">\(\varepsilon\)</span> from 0.5 to 8 at <span class="math inline">\(n\)</span> = 25k.</li>
 </ul></li>
-<li><strong>Model and training: Adult’s presets.</strong> An MLP with two hidden layers of 256 and tanh, 20 epochs, Poisson batches of 256, <span class="math inline">\(\delta = 10^{-6}\)</span>. The learning rates, <span class="math inline">\(C\)</span> and the Global-Adapt settings are Adult’s.</li>
-<li><strong>One change: <span class="math inline">\(\varepsilon\)</span> is fixed at 3.41 (Adult’s) and <span class="math inline">\(\sigma\)</span> is solved per run</strong> with Opacus’s <code>get_noise_multiplier</code>. <span class="math inline">\(\sigma\)</span> ranges from 1.71 at 5k to 0.70 on all of California. A fixed <span class="math inline">\(\sigma\)</span> would give a smaller <span class="math inline">\(\varepsilon\)</span> on more data, making sizes incomparable. Global-Adapt uses the same <span class="math inline">\(\sigma\)</span>; its private count adds a little <span class="math inline">\(\varepsilon\)</span>.</li>
-<li><strong>Baseline check:</strong> the non-private model is also trained at Global-Adapt’s lr 0.2 in every setting, to test how much the privacy costs depend on the baseline.</li>
-<li><strong>Seeds:</strong> 0–4. Within a seed, all methods share the split and the initial weights, and the subsamples are nested (5k ⊂ 10k ⊂ …).</li>
+<li><strong>Model and training: Adult’s presets.</strong> An MLP with two hidden layers of 256 and tanh, 20 epochs, Poisson batches of 256, <span class="math inline">\(\delta = 10^{-6}\)</span>, and Adult’s learning rates, <span class="math inline">\(C\)</span> and Global-Adapt settings.</li>
+<li><strong>One change: <span class="math inline">\(\varepsilon\)</span> is fixed at 3.41 (Adult’s) and <span class="math inline">\(\sigma\)</span> is solved per run</strong> with Opacus’s <code>get_noise_multiplier</code>, from 1.71 at 5k to 0.70 on all of California. A fixed <span class="math inline">\(\sigma\)</span> would give a smaller <span class="math inline">\(\varepsilon\)</span> on more data, making sizes incomparable. Global-Adapt uses the same <span class="math inline">\(\sigma\)</span>; its private count adds a little <span class="math inline">\(\varepsilon\)</span>.</li>
+<li><strong>Baseline check:</strong> the non-private model is also trained at Global-Adapt’s lr 0.2 in every setting, and DP-SGD at lr 0.2 at three sizes.</li>
+<li><strong>Seeds:</strong> 0–4. Within a seed, all methods share the split and initial weights, and subsamples are nested (5k ⊂ 10k ⊂ …).</li>
 </ul>
-<p><strong>Choices where the plan left room</strong> (closest to Adult):</p>
-<ul>
-<li>F2 uses the natural ratio, so its top point is all of California. That is near-balanced (53/47), and F1 shows the two ratios agree.</li>
-<li>Education is one-hot only, as ACSIncome has no <code>education_num</code>.</li>
-<li>One-hot encoding runs before balancing, so every variant has the same inputs.</li>
-</ul>
-<div id="481ed7d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:45.995382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:45.995275Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:48.964052Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:48.963543Z&quot;}}" data-execution_count="1">
+<div id="481ed7d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:05.926947Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:05.926861Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.705827Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.705242Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dpdisparity <span class="im">import</span> analysis <span class="im">as</span> A, plots, runner</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"rerun"</span>  <span class="co"># Folktables has no dp-testing runs: this loads this repo's results (and trains any that are missing)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"rerun"</span>  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:48.965266Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:48.965136Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:48.971324Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:48.971026Z&quot;}}" data-execution_count="2">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.707294Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.707167Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.712792Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.712656Z&quot;}}" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>A.settings_table(<span class="st">"folktables_sex"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:48.965266Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:48.965136Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:48.971324Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:48.971026Z&quot;}}" data-execution_count="2">
+<div id="tbl-folk-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.707294Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.707167Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.712792Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.712656Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-settings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Hyperparameters: Adult presets (Esipova et al., App. B), with <span class="math inline">\(\varepsilon\)</span> fixed at 3.41 and <span class="math inline">\(\sigma\)</span> solved per run.
@@ -550,7 +548,7 @@ Table&nbsp;1: Hyperparameters: Adult presets (Esipova et al., App. B), with <spa
 </figure>
 </div>
 </div>
-<div id="a9dd7222" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:48.972406Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:48.972331Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:48.987485Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:48.986843Z&quot;}}" data-execution_count="3">
+<div id="a9dd7222" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.714112Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.714047Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.726891Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.726735Z&quot;}}" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bal <span class="op">=</span> runner.load(<span class="st">"folktables_sex"</span>, SOURCE, balance<span class="op">=</span><span class="va">True</span>)  <span class="co"># F1: sexes balanced, as on Adult</span></span>
@@ -567,15 +565,15 @@ Table&nbsp;1: Hyperparameters: Adult presets (Esipova et al., App. B), with <spa
 </section>
 <section id="phase-1-non-private-baseline" class="level2">
 <h2 class="anchored" data-anchor-id="phase-1-non-private-baseline">Phase 1: Non-private baseline</h2>
-<p>Without privacy, accuracy is about 81% for men and 82% for women, against 81% and 92% on Adult, where “≤ $50K” was almost always right for women. <strong>Men are only about 1.5 points harder here, against 11.6 on Adult.</strong></p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:48.989466Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:48.989304Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.010548Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.009469Z&quot;}}" data-execution_count="4">
+<p>Without privacy, accuracy is about 81% for men and 82% for women, against 81% and 92% on Adult, where “≤ $50K” was almost always right for women. Men are only about 1.5 points harder here, against 11.6 on Adult.</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.728466Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.728400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.742237Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.742060Z&quot;}}" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"share positive"</span>, <span class="st">"constant accuracy"</span>, <span class="st">"non-private accuracy"</span>]</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>pd.concat({<span class="st">"Adult (balanced)"</span>: A.base_rates(adult, <span class="st">"adult"</span>), <span class="st">"CA balanced"</span>: A.base_rates(bal, <span class="st">"folktables_sex"</span>),</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>           <span class="st">"CA natural ratio"</span>: A.base_rates(nat, <span class="st">"folktables_sex"</span>)})[cols]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-base" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:48.989466Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:48.989304Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.010548Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.009469Z&quot;}}" data-execution_count="4">
+<div id="tbl-folk-base" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.728466Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.728400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.742237Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.742060Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-base-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Test set per sex (ours, %, mean over 5 seeds; Adult = our dp-testing runs): share &gt; $50K, accuracy of always predicting ≤ $50K, non-private accuracy.
@@ -648,7 +646,7 @@ Table&nbsp;2: Test set per sex (ours, %, mean over 5 seeds; Adult = our dp-testi
 <section id="phase-2-dp-sgd" class="level2">
 <h2 class="anchored" data-anchor-id="phase-2-dp-sgd">Phase 2: DP-SGD</h2>
 <p>On all of California (balanced, <span class="math inline">\(\sigma \approx 0.70\)</span>), DP-SGD costs both sexes about the same, a little under 4 points each.</p>
-<div id="cell-fig-folk-dpsgd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.012136Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.012027Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.105681Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.105218Z&quot;}}" data-execution_count="5">
+<div id="cell-fig-folk-dpsgd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.743744Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.743679Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.809026Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.808683Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(acc_bal[acc_bal.method <span class="op">!=</span> <span class="st">"global_adapt"</span>], SEXES, <span class="st">"Test accuracy (%)"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -660,7 +658,7 @@ Table&nbsp;2: Test set per sex (ours, %, mean over 5 seeds; Adult = our dp-testi
 <img src="05_folktables_files/figure-html/fig-folk-dpsgd-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-dpsgd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Test accuracy by sex, CA balanced: non-private vs DP-SGD (ours; mean ± SE).
+Figure&nbsp;1: Test accuracy by sex, CA balanced: non-private vs DP-SGD (our result; mean ± SE).
 </figcaption>
 </figure>
 </div>
@@ -669,8 +667,8 @@ Figure&nbsp;1: Test accuracy by sex, CA balanced: non-private vs DP-SGD (ours; m
 </section>
 <section id="phase-3-disparity-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="phase-3-disparity-evaluation">Phase 3: Disparity evaluation</h2>
-<p>The privacy cost is <span class="math inline">\(\pi_k = A_k(\text{non-private}) - A_k(\text{private})\)</span>, paired by seed. The disparity measure is the <strong>privacy-cost gap</strong> <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span>.</p>
-<div id="cell-fig-folk-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.107011Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.106925Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.167506Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.167064Z&quot;}}" data-execution_count="6">
+<p>As on Adult, the privacy cost is <span class="math inline">\(\pi_k = A_k^{\text{non-private}} - A_k^{\text{private}}\)</span>, paired by seed, and the disparity measure is the privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span>.</p>
+<div id="cell-fig-folk-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.810666Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.810591Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.866897Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.866541Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(A.summarize(A.privacy_costs(df_bal), <span class="st">"pi"</span>), SEXES, <span class="st">"Privacy cost π (pp)"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -682,7 +680,7 @@ Figure&nbsp;1: Test accuracy by sex, CA balanced: non-private vs DP-SGD (ours; m
 <img src="05_folktables_files/figure-html/fig-folk-cost-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Privacy cost by sex, CA balanced (ours; pp lost vs non-private, mean ± SE).
+Figure&nbsp;2: Privacy cost by sex, CA balanced (our result; pp lost vs non-private, mean ± SE).
 </figcaption>
 </figure>
 </div>
@@ -690,8 +688,8 @@ Figure&nbsp;2: Privacy cost by sex, CA balanced (ours; pp lost vs non-private, m
 </div>
 <section id="accuracy-still-hides-something" class="level3">
 <h3 class="anchored" data-anchor-id="accuracy-still-hides-something">Accuracy still hides something</h3>
-<p>At this size DP-SGD does <strong>not</strong> fall back to “always ≤ $50K”. Its false-negative rate stays far from 100. But the rise is uneven: DP-SGD misses about 7 more high-earning women per 100 than the non-private model (34 vs 27), and about 3 more men (22 vs 20). Against the stronger lr-0.2 baseline, the figures are about 11 and 4. The accuracy cost is equal, but the extra missed high earners fall more on women.</p>
-<div id="cell-fig-folk-fnr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.168703Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.168621Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.231791Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.231621Z&quot;}}" data-execution_count="7">
+<p>At this size DP-SGD does not fall back to “always ≤ $50K”, but its errors rise unevenly. It misses about 7 more high-earning women per 100 than the non-private model (34 vs 27), and about 3 more men (22 vs 20); against the stronger lr-0.2 baseline, about 11 and 4. The accuracy cost is equal, but the extra missed high earners fall more on women.</p>
+<div id="cell-fig-folk-fnr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.868180Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.868099Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.927964Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.927639Z&quot;}}" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(A.summarize(df_bal, <span class="st">"fnr"</span>), SEXES, <span class="st">"Missed high earners per 100"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -713,8 +711,8 @@ Figure&nbsp;3: False-negative rate by sex, CA balanced: high earners missed per 
 </section>
 <section id="phase-4-dpsgd-global-adapt" class="level2">
 <h2 class="anchored" data-anchor-id="phase-4-dpsgd-global-adapt">Phase 4: DPSGD-Global-Adapt</h2>
-<p>Global-Adapt scales every gradient by the same factor <span class="math inline">\(C/Z\)</span> instead of clipping large ones separately, and learns <span class="math inline">\(Z\)</span> privately. It uses no group labels.</p>
-<div id="cell-fig-folk-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.233481Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.233405Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.294784Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.294620Z&quot;}}" data-execution_count="8">
+<p>Global-Adapt works as on Adult: one shared scaling factor <span class="math inline">\(C/Z\)</span> instead of clipping large gradients separately, with <span class="math inline">\(Z\)</span> learned privately and no group labels.</p>
+<div id="cell-fig-folk-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.928864Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.928792Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:07.988186Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:07.987833Z&quot;}}" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(acc_bal, SEXES, <span class="st">"Test accuracy (%)"</span>, label_groups<span class="op">=</span>SEXES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -732,7 +730,7 @@ Figure&nbsp;4: Test accuracy by sex, CA balanced, all three methods (ours; mean 
 </div>
 </div>
 </div>
-<div id="cell-fig-folk-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.296473Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.296392Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.369823Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.369610Z&quot;}}" data-execution_count="9">
+<div id="cell-fig-folk-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:07.988946Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:07.988878Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.058714Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.058328Z&quot;}}" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>gap_settings <span class="op">=</span> A.gaps_by_setting({<span class="st">"Adult (balanced)"</span>: (adult, <span class="st">"adult"</span>), <span class="st">"CA balanced"</span>: (bal, <span class="st">"folktables_sex"</span>),</span>
@@ -754,18 +752,18 @@ Figure&nbsp;5: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Ma
 </div>
 </div>
 <p>Global-Adapt brings both sexes back to within about 0.1 points of the non-private accuracy, and their false-negative rates to within about 1.5 points. Against a non-private model at Global-Adapt’s own lr 0.2, it falls about 0.5–0.8 points short on all of California (natural ratio; see the baseline check).</p>
-<p><strong>There is no gap left to reduce:</strong> DP-SGD’s gap is already 0.05 ± 0.16 (balanced) and 0.14 ± 0.06 (natural), and Global-Adapt’s is 0.08 ± 0.05 and 0.13 ± 0.12. On Adult it shrank 7 points to 0.1. As on Adult, Global-Adapt uses lr 0.2 against DP-SGD’s 0.01.</p>
+<p>Imporantly, here there is no gap left to reduce. DP-SGD’s gap is already 0.05 ± 0.16 (balanced) and 0.14 ± 0.06 (natural), and Global-Adapt’s is 0.08 ± 0.05 and 0.13 ± 0.12; on Adult, Global-Adapt shrank 7 points to 0.1. As on Adult, DP-SGD at Global-Adapt’s lr 0.2 does as well (baseline check).</p>
 </section>
 <section id="comparison-with-adult" class="level2">
 <h2 class="anchored" data-anchor-id="comparison-with-adult">Comparison with Adult</h2>
-<p>With no published Folktables target, we compare with <strong>our</strong> Adult runs (the dp-testing runs on the <a href="../notebooks/02_adult_subgroup_disparity.html">Adult page</a>). <span class="math inline">\(\varepsilon\)</span> is about 3.41 throughout, so gap sizes are comparable, unlike between MNIST and Adult.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.371205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.371116Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.399351Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.399166Z&quot;}}" data-execution_count="10">
+<p>With no published Folktables target, we compare with our Adult runs. <span class="math inline">\(\varepsilon\)</span> is about 3.41 in both, so gap sizes are comparable.</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.059836Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.059737Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.085978Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.085841Z&quot;}}" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Adult (balanced)"</span>: A.headline(adult, <span class="st">"adult"</span>), <span class="st">"CA balanced"</span>: A.headline(bal, <span class="st">"folktables_sex"</span>),</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"CA natural ratio"</span>: A.headline(nat, <span class="st">"folktables_sex"</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-vs-adult" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.371205Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.371116Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.399351Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.399166Z&quot;}}" data-execution_count="10">
+<div id="tbl-folk-vs-adult" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.059836Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.059737Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.085978Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.085841Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-vs-adult-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: Key numbers (ours, mean over 5 seeds, %): Adult vs CA balanced vs CA natural ratio.
@@ -854,12 +852,12 @@ Table&nbsp;3: Key numbers (ours, mean over 5 seeds, %): Adult vs CA balanced vs 
 </figure>
 </div>
 </div>
-<p><strong>Adult’s result does not carry over to all of California:</strong> the gap is 7 points there and about 0.1 here, at the same <span class="math inline">\(\varepsilon\)</span>. California has about 6× more training data and barely-harder men; the size sweep separates the two.</p>
+<p>Adult’s result does not carry over to all of California. The gap is 7 points there and about 0.1 here, both at the same <span class="math inline">\(\varepsilon\)</span>. California has about 6x more training data and barely-harder men. The size sweep separates the two.</p>
 </section>
-<section id="size-sweep-does-more-data-make-privacys-cost-fairer" class="level2">
-<h2 class="anchored" data-anchor-id="size-sweep-does-more-data-make-privacys-cost-fairer">Size sweep: does more data make privacy’s cost fairer?</h2>
-<p>The centrepiece: only the training-set size changes. 25k is about Adult’s training size.</p>
-<div id="cell-fig-folk-sweep" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.400536Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.400446Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.516662Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.516307Z&quot;}}" data-execution_count="11">
+<section id="does-more-data-make-privacys-cost-fairer" class="level2">
+<h2 class="anchored" data-anchor-id="does-more-data-make-privacys-cost-fairer">Does more data make privacy’s cost fairer?</h2>
+<p>Only the training-set size changes. For comparison, Adult’s training size is around 25k.</p>
+<div id="cell-fig-folk-sweep" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.087196Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.087112Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.198859Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.198439Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sw <span class="op">=</span> A.size_sweep(sweep, <span class="st">"folktables_sex"</span>)</span>
@@ -872,13 +870,13 @@ Table&nbsp;3: Key numbers (ours, mean over 5 seeds, %): Adult vs CA balanced vs 
 <img src="05_folktables_files/figure-html/fig-folk-sweep-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-sweep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span> vs training-set size, CA natural ratio, <span class="math inline">\(\varepsilon = 3.41\)</span>, same test set at every <span class="math inline">\(n\)</span> (ours; mean ± SE).
+Figure&nbsp;6: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Male}} - \pi_{\text{Female}} \rvert\)</span> vs training-set size, CA natural ratio, <span class="math inline">\(\varepsilon = 3.41\)</span>, same test set at every <span class="math inline">\(n\)</span> (mean ± SE).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="cell-fig-folk-sweep-pi" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.518600Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.518506Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.596603Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.596282Z&quot;}}" data-execution_count="12">
+<div id="cell-fig-folk-sweep-pi" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.199771Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.199697Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.272950Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.272579Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>plots.vs_n(sw[<span class="st">"pi"</span>], <span class="st">"Privacy cost π (pp)"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -890,13 +888,13 @@ Figure&nbsp;6: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{Ma
 <img src="05_folktables_files/figure-html/fig-folk-sweep-pi-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-sweep-pi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Privacy cost per sex vs training-set size, against the lr-0.01 non-private baseline (ours; mean ± SE). Solid: men; dashed: women. For Global-Adapt’s negative values, see the baseline check.
+Figure&nbsp;7: Privacy cost per sex vs training-set size, against the lr-0.01 non-private baseline (mean ± SE). Solid: men; dashed: women. For Global-Adapt’s negative values, see the baseline check.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.597988Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.597915Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.622967Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.622798Z&quot;}}" data-execution_count="13">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.274019Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.273949Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.298419Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.298260Z&quot;}}" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>info_n <span class="op">=</span> pd.concat({n: A.run_info(r) <span class="cf">for</span> n, r <span class="kw">in</span> sweep.items()}, names<span class="op">=</span>[<span class="st">"n_train"</span>, <span class="st">"method"</span>])</span>
@@ -904,7 +902,7 @@ Figure&nbsp;7: Privacy cost per sex vs training-set size, against the lr-0.01 no
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> gap_n[[<span class="st">"mean"</span>, <span class="st">"se"</span>]].<span class="bu">round</span>(<span class="dv">2</span>).join(info_n[[<span class="st">"sigma"</span>, <span class="st">"epsilon"</span>]])</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>out.rename(columns<span class="op">=</span>{<span class="st">"mean"</span>: <span class="st">"gap"</span>, <span class="st">"se"</span>: <span class="st">"SE"</span>, <span class="st">"sigma"</span>: <span class="st">"σ (solved)"</span>, <span class="st">"epsilon"</span>: <span class="st">"ε (achieved)"</span>}).rename_axis([<span class="st">"n"</span>, <span class="st">"Method"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-sweep" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.597988Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.597915Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.622967Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.622798Z&quot;}}" data-execution_count="13">
+<div id="tbl-folk-sweep" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="13" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.274019Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.273949Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.298419Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.298260Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-sweep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;4: Size sweep (ours, mean ± SE, pp): gap per method, solved <span class="math inline">\(\sigma\)</span> and achieved <span class="math inline">\(\varepsilon\)</span>.
@@ -1033,29 +1031,24 @@ Table&nbsp;4: Size sweep (ours, mean ± SE, pp): gap per method, solved <span cl
 </figure>
 </div>
 </div>
-<p><strong>DP-SGD’s gap shrinks sharply with <span class="math inline">\(n\)</span>, as a threshold rather than a smooth decline.</strong> It is about 10 points up to 10k, falls about 20-fold by 50k, and stays under 1 beyond that.</p>
-<p>That fits Mangold et al.’s result that the gap shrinks with <span class="math inline">\(n\)</span>, a bound for a different method. The shape, though, follows when DP-SGD stops falling back to the constant answer (next section), not a gradual <span class="math inline">\(\sqrt{p}/n\)</span> decay.</p>
-<p><strong>Size and training length move together.</strong> At 20 epochs, <span class="math inline">\(n\)</span> = 5k gets 400 steps and all of California 12,240. DP-SGD’s cost here is almost all clipping (<span class="math inline">\(\varepsilon\)</span> sweep below), and small clipped steps need many steps. So part of the decline may be “more steps”, not “more data”.</p>
+<p>At lr 0.01, DP-SGD’s gap drops sharply with <span class="math inline">\(n\)</span>: about 10 points up to 10k, thenunder 1 from 50k on. That is more a threshold than the gradual decline Mangoldet al.’s bound describes (for a different method); it tracks where DP-SGD stops falling back to the majority answer (next section).</p>
+<p>However, size and training length move together (400 steps at 5k, 12,240 on all of California), and at lr 0.2 the threshold disappears: the gap is 0.25, 0.10 and 0.20 at 5k, 25k and all of California (ours; baseline check). So the lr-0.01 trend is consistent with too few clipped steps, not just with data size.</p>
 <ul>
-<li><strong>At Adult’s size (25k):</strong> the gap is 3.0 ± 0.6 against Adult’s 7.1 ± 0.3. Men pay more on both. We read the difference as men being far harder than women on Adult.</li>
-<li><strong>At large <span class="math inline">\(n\)</span>:</strong> from 50k on, women pay slightly more, by 0.1–0.5 points of accuracy and more in false negatives.</li>
-<li><strong>Global-Adapt: at most 0.6 points at every <span class="math inline">\(n\)</span>.</strong> At small <span class="math inline">\(n\)</span> it reduces DP-SGD’s 10-point gap to under 1.
-<ul>
-<li>Its <span class="math inline">\(\pi\)</span> is negative there: it beats the non-private model by up to 6 points at 5k.</li>
-<li>That is not privacy helping. The non-private model (400 steps, lr 0.01) is undertrained, and Global-Adapt’s steps are 20× larger. Against a non-private model at lr 0.2, Global-Adapt’s <span class="math inline">\(\pi\)</span> is +2.7 / +2.6 at 5k (baseline check below).</li>
-</ul></li>
+<li><strong>At Adult’s size (25k):</strong> 3.0 ± 0.6 against Adult’s 7.1 ± 0.3; men pay more on both, and men are much harder than women on Adult.</li>
+<li><strong>From 50k on:</strong> women pay slightly more (0.1–0.5 points, more in false negatives).</li>
+<li><strong>Global-Adapt:</strong> at most 0.6 at every <span class="math inline">\(n\)</span>. Its negative <span class="math inline">\(\pi\)</span> at small <span class="math inline">\(n\)</span> comes from an undertrained lr-0.01 baseline, not from privacy helping</li>
 </ul>
 </section>
-<section id="race-when-the-harder-group-is-also-the-smaller-one" class="level2">
-<h2 class="anchored" data-anchor-id="race-when-the-harder-group-is-also-the-smaller-one">Race: when the harder group is also the smaller one</h2>
-<p>Black Californians are the smaller group (about 6,900 in training) and the harder one (about 2 points lower non-private accuracy). On MNIST, where the hard group was rare, Global-Adapt only partly closed the gap. How much does it recover here?</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.624107Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.624037Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.630443Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.630130Z&quot;}}" data-execution_count="14">
+<section id="race-a-hard-to-train-and-smaller-group" class="level2">
+<h2 class="anchored" data-anchor-id="race-a-hard-to-train-and-smaller-group">Race: A hard-to-train and smaller group</h2>
+<p>Black Californians are the smaller group (about 6,900 in training) and the harder one (about 2 points lower non-private accuracy). On MNIST, where the hard group was rare, Global-Adapt only partly closed the gap. We want to see how much it recovers here</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.299570Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.299502Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.305479Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.305347Z&quot;}}" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"train"</span>: race[<span class="dv">0</span>][<span class="st">"train_counts"</span>], <span class="st">"test"</span>: [race[<span class="dv">0</span>][<span class="st">"evaluation"</span>][<span class="st">"groups"</span>][g][<span class="st">"n"</span>] <span class="cf">for</span> g <span class="kw">in</span> RACES],</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"share &gt; $50K (%)"</span>: A.base_rates(race, <span class="st">"folktables_race"</span>)[<span class="st">"share positive"</span>].to_list()}, index<span class="op">=</span>RACES)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-race-counts" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.624107Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.624037Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.630443Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.630130Z&quot;}}" data-execution_count="14">
+<div id="tbl-folk-race-counts" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="14" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.299570Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.299502Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.305479Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.305347Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-race-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;5: White and Black Californians (seed 0 counts; share &gt; $50K is the 5-seed test mean).
@@ -1096,7 +1089,7 @@ Table&nbsp;5: White and Black Californians (seed 0 counts; share &gt; $50K is th
 </figure>
 </div>
 </div>
-<div id="cell-fig-folk-race-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.631187Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.631123Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.692725Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.692528Z&quot;}}" data-execution_count="15">
+<div id="cell-fig-folk-race-acc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.306620Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.306557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.367097Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.366848Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(A.summarize(df_race, <span class="st">"accuracy"</span>), RACES, <span class="st">"Test accuracy (%)"</span>, label_groups<span class="op">=</span>RACES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1108,13 +1101,13 @@ Table&nbsp;5: White and Black Californians (seed 0 counts; share &gt; $50K is th
 <img src="05_folktables_files/figure-html/fig-folk-race-acc-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-race-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Test accuracy, white vs Black, all three methods (ours; mean ± SE).
+Figure&nbsp;8: Test accuracy, white vs Black, all three methods (mean ± SE).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="cell-fig-folk-race-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.693676Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.693604Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.741824Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.741626Z&quot;}}" data-execution_count="16">
+<div id="cell-fig-folk-race-cost" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.368447Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.368365Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.416287Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.415867Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>plots.group_bars(A.summarize(A.privacy_costs(df_race), <span class="st">"pi"</span>), RACES, <span class="st">"Privacy cost π (pp)"</span>, label_groups<span class="op">=</span>RACES)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1126,13 +1119,13 @@ Figure&nbsp;8: Test accuracy, white vs Black, all three methods (ours; mean ± S
 <img src="05_folktables_files/figure-html/fig-folk-race-cost-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-race-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Privacy cost, white vs Black (ours; mean ± SE).
+Figure&nbsp;9: Privacy cost, white vs Black (mean ± SE).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="cell-fig-folk-race-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.742832Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.742760Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.827716Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.827275Z&quot;}}" data-execution_count="17">
+<div id="cell-fig-folk-race-gap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.417158Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.417076Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.498729Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.498376Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plots.gap_bars(A.gaps(df_race, <span class="st">"folktables_race"</span>), <span class="st">"folktables_race"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1144,33 +1137,33 @@ Figure&nbsp;9: Privacy cost, white vs Black (ours; mean ± SE).
 <img src="05_folktables_files/figure-html/fig-folk-race-gap-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-race-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{White}} - \pi_{\text{Black}} \rvert\)</span> (ours; mean ± SE; no published target).
+Figure&nbsp;10: Privacy-cost gap <span class="math inline">\(\lvert \pi_{\text{White}} - \pi_{\text{Black}} \rvert\)</span> (mean ± SE).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>At full size both groups pay about the same:</strong> about 4.2 points for white and 3.8 for Black Californians. The gap is 0.4 ± 0.2 (0.5 ± 0.2 against the lr-0.2 baseline), and in each case one seed in five has the opposite sign. Global-Adapt brings both groups back to the lr-0.01 non-private accuracy (gap 0.1 ± 0.1). Against the lr-0.2 baseline, both groups are about 0.9 points short.</p>
-<p>So there is no meaningful gap to recover at this size, and the open question stays open. The test set has only about 1,700 Black Californians, so a few tenths of a point is within noise.</p>
-<p><strong>The error type does shift.</strong> Under DP-SGD:</p>
+<p>At full size, both groups pay about the same: about 4.2 points for white and 3.8 for Black Californians. The gap is 0.4 ± 0.2 (0.5 ± 0.2 against the lr-0.2 baseline), and in each case one seed in five has the opposite sign. Global-Adapt brings both groups back to the lr-0.01 non-private accuracy (gap 0.1 ± 0.1); against the lr-0.2 baseline, both are about 0.9 points short.</p>
+<p>The test set has only about 1,700 Black Californians, so a few tenths of a point is within noise: there is no meaningful gap to recover at this size, and the open question stays open.</p>
+<p>The error type does shift. Under DP-SGD:</p>
 <ul>
-<li>The share of Black Californians predicted over $50K rises from 31% to 37%, toward the white rate of 45%.</li>
-<li>Their false-positive rate rises 13 → 21, against 17 → 22 for white Californians.</li>
-<li>Their false-negative rate dips (36 → 32).</li>
+<li>the share of Black Californians predicted over $50K rises from 31% to 37%, toward the white rate of 45%;</li>
+<li>their false-positive rate rises 13 → 21, against 17 → 22 for white Californians;</li>
+<li>their false-negative rate dips (36 → 32).</li>
 </ul>
-<p>This is <em>consistent with</em> DP-SGD learning less group-specific signal for a small group (our observation).</p>
+<p>This is consistent with DP-SGD learning less group-specific signal for a small group (our observation).</p>
 </section>
-<section id="testing-our-adult-observation-does-dp-sgd-fall-back-to-always-50k" class="level2">
-<h2 class="anchored" data-anchor-id="testing-our-adult-observation-does-dp-sgd-fall-back-to-always-50k">Testing our Adult observation: does DP-SGD fall back to “always ≤ $50K”?</h2>
-<p>On Adult (ours, not published), DP-SGD’s accuracy was close to always predicting “≤ $50K”. Each group’s <span class="math inline">\(\pi\)</span> was close to its <strong>headroom</strong>, meaning how far its non-private model sat above that constant. If that holds, the gap is just the difference in headroom. Here the fallback is costlier, because the base rates are higher.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.828747Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.828653Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.864613Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.864392Z&quot;}}" data-execution_count="18">
+<section id="trying-our-adult-observation-does-dp-sgd-fall-back-to-always-50k" class="level2">
+<h2 class="anchored" data-anchor-id="trying-our-adult-observation-does-dp-sgd-fall-back-to-always-50k">Trying our Adult observation: does DP-SGD fall back to “always ≤ $50K”?</h2>
+<p>Our observation with Adult was that DP-SGD’s accuracy was close to always predicting “≤ $50K”, and each group’s <span class="math inline">\(\pi\)</span> was close to its headroom (how far its non-private model sat above that constant). If that holds, the gap is just the difference in headroom. The fallback is costlier here, because the base rates are higher.</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.499915Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.499830Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.534984Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.534550Z&quot;}}" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pd.concat({<span class="st">"Adult (balanced)"</span>: A.base_rates(adult, <span class="st">"adult"</span>),</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>           <span class="op">**</span>{<span class="ss">f"CA n = </span><span class="sc">{</span>n<span class="sc">:,}</span><span class="ss">"</span>: A.base_rates(r, <span class="st">"folktables_sex"</span>) <span class="cf">for</span> n, r <span class="kw">in</span> sweep.items()},</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>           <span class="st">"CA balanced"</span>: A.base_rates(bal, <span class="st">"folktables_sex"</span>), <span class="st">"CA race"</span>: A.base_rates(race, <span class="st">"folktables_race"</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-baserate" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.828747Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.828653Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.864613Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.864392Z&quot;}}" data-execution_count="18">
+<div id="tbl-folk-baserate" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="18" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.499915Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.499830Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.534984Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.534550Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-baserate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6: Does DP-SGD fall back to always predicting ≤ $50K? (ours, %, mean over 5 seeds). Headroom = non-private − constant accuracy. A fallback shows as FNR ≈ 100 and <span class="math inline">\(\pi\)</span> ≈ headroom.
@@ -1393,7 +1386,7 @@ Table&nbsp;6: Does DP-SGD fall back to always predicting ≤ $50K? (ours, %, mea
 </figure>
 </div>
 </div>
-<div id="cell-fig-folk-sweep-fnr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.865468Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.865400Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:49.954354Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:49.953951Z&quot;}}" data-execution_count="19">
+<div id="cell-fig-folk-sweep-fnr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.535706Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.535628Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.624262Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.624027Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>plots.vs_n(sw[<span class="st">"fnr"</span>], <span class="st">"Missed high earners per 100"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1411,7 +1404,7 @@ Figure&nbsp;11: False-negative rate per sex vs training-set size (ours; mean ± 
 </div>
 </div>
 </div>
-<p><strong>At 5k and 10k it holds almost exactly:</strong> DP-SGD misses 98–100% of high earners, and <span class="math inline">\(\pi\)</span> matches the headroom to within 0.6 points.</p>
+<p>At lr 0.01 and small <span class="math inline">\(n\)</span>, DP-SGD falls back to the majority answer. At 5k and 10k it misses 98–100% of high earners, and each group’s privacy cost equals its headroom (what the non-private model had learned beyond that answer) to within 0.6 points:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1438,19 +1431,14 @@ Figure&nbsp;11: False-negative rate per sex vs training-set size (ours; mean ± 
 </tr>
 </tbody>
 </table>
-<p>Once DP-SGD’s accuracy equals the constant’s, <span class="math inline">\(\pi\)</span> equals the headroom by definition, under any baseline: 25.8 / 25.7 for men at 5k against the lr-0.2 baseline. <strong>The finding is the fallback itself.</strong></p>
-<p><strong>From 25k on it breaks down.</strong></p>
-<ul>
-<li>At 25k, DP-SGD still misses 72% of high-earning men and 88% of women, but <span class="math inline">\(\pi\)</span> is below the headroom.</li>
-<li>From 50k on, its false-negative rates are 1–10 points above non-private, and <span class="math inline">\(\pi\)</span> is at most a fifth of the headroom.</li>
-<li>The size sweep’s gap collapses at the same <span class="math inline">\(n\)</span>.</li>
-</ul>
-<p>So the large gaps arise when DP-SGD learns nothing beyond the majority answer. The group whose non-private model had learned more loses more. The <span class="math inline">\(\varepsilon\)</span> sweep shows that clipping, not noise, drives this fallback, which fits Esipova et al.&nbsp;Whether clipping hurts through the update’s <em>direction</em> (their gradient misalignment) or its <em>size</em> needs the mechanism experiments.</p>
+<p>Once a model falls back completely, <span class="math inline">\(\pi\)</span> equals the headroom by definition, so the finding is the fallback itself: the group the model had learned more about loses more.</p>
+<p>From 25k on, the fallback fades. DP-SGD still misses most high earners at 25k (72% of men, 88% of women), but from 50k on its false-negative rates are only 1–10 points above non-private, and the size sweep’s gap collapses at the same point.</p>
+<p>At lr 0.2 there is no fallback, even at 5k: DP-SGD misses 22% of high-earning men and 35% of women, against 99.6% and 99.8% at lr 0.01 (ours; baseline check). The fallback is consistent with clipped steps that are too small. The <a href="../notebooks/03_mechanism.html">mechanism page</a> looks at why.</p>
 </section>
-<section id="privacy-budget-sweep-does-stronger-privacy-widen-the-gap" class="level2">
-<h2 class="anchored" data-anchor-id="privacy-budget-sweep-does-stronger-privacy-widen-the-gap">Privacy budget sweep: does stronger privacy widen the gap?</h2>
+<section id="does-stronger-privacy-widen-the-gap" class="level2">
+<h2 class="anchored" data-anchor-id="does-stronger-privacy-widen-the-gap">Does stronger privacy widen the gap?</h2>
 <p>Sanyal et al.&nbsp;(2022) predict that the gap grows as privacy tightens, then shrinks once everyone does badly. We vary <span class="math inline">\(\varepsilon\)</span> from 0.5 to 8 (<span class="math inline">\(\sigma \approx 4.1\)</span> to 0.7) at <span class="math inline">\(n\)</span> = 25k, where the size sweep changes fastest.</p>
-<div id="4c48b5b7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:49.955230Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:49.955156Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.011136Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.010643Z&quot;}}" data-execution_count="20">
+<div id="4c48b5b7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.625273Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.625203Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.679369Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.679132Z&quot;}}" data-execution_count="20">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>EPS <span class="op">=</span> [<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="fl">3.41</span>, <span class="dv">8</span>]</span>
@@ -1458,7 +1446,7 @@ Figure&nbsp;11: False-negative rate per sex vs training-set size (ours; mean ± 
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>es <span class="op">=</span> A.size_sweep(eps_runs, <span class="st">"folktables_sex"</span>, key<span class="op">=</span><span class="st">"epsilon"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="cell-fig-folk-eps" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.012460Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.012378Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.077382Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.077092Z&quot;}}" data-execution_count="21">
+<div id="cell-fig-folk-eps" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.680597Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.680513Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.744644Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.744496Z&quot;}}" data-execution_count="21">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>plots.vs_n(es[<span class="st">"gap"</span>], <span class="st">"Privacy-cost gap (pp)"</span>, x<span class="op">=</span><span class="st">"epsilon"</span>, xlabel<span class="op">=</span><span class="st">"Privacy budget ε (log scale; smaller = more private)"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1476,7 +1464,7 @@ Figure&nbsp;12: Privacy-cost gap vs <span class="math inline">\(\varepsilon\)</s
 </div>
 </div>
 </div>
-<div id="cell-fig-folk-eps-pi" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.078546Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.078466Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.157235Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.156972Z&quot;}}" data-execution_count="22">
+<div id="cell-fig-folk-eps-pi" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.745690Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.745616Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.824199Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.823891Z&quot;}}" data-execution_count="22">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>plots.vs_n(es[<span class="st">"pi"</span>], <span class="st">"Privacy cost π (pp)"</span>, x<span class="op">=</span><span class="st">"epsilon"</span>, xlabel<span class="op">=</span><span class="st">"Privacy budget ε (log scale; smaller = more private)"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1494,7 +1482,7 @@ Figure&nbsp;13: Privacy cost per sex vs <span class="math inline">\(\varepsilon\
 </div>
 </div>
 </div>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.158374Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.158297Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.180204Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.179954Z&quot;}}" data-execution_count="23">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.825242Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.825164Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.846349Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.846105Z&quot;}}" data-execution_count="23">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>info_e <span class="op">=</span> pd.concat({e: A.run_info(r) <span class="cf">for</span> e, r <span class="kw">in</span> eps_runs.items()}, names<span class="op">=</span>[<span class="st">"target ε"</span>, <span class="st">"method"</span>])</span>
@@ -1502,7 +1490,7 @@ Figure&nbsp;13: Privacy cost per sex vs <span class="math inline">\(\varepsilon\
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> gap_e.set_index([<span class="st">"target ε"</span>, <span class="st">"method"</span>])[[<span class="st">"mean"</span>, <span class="st">"se"</span>]].<span class="bu">round</span>(<span class="dv">2</span>).join(info_e[[<span class="st">"sigma"</span>, <span class="st">"epsilon"</span>]])</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>out.rename(columns<span class="op">=</span>{<span class="st">"mean"</span>: <span class="st">"gap"</span>, <span class="st">"se"</span>: <span class="st">"SE"</span>, <span class="st">"sigma"</span>: <span class="st">"σ (solved)"</span>, <span class="st">"epsilon"</span>: <span class="st">"ε (achieved)"</span>}).rename_axis([<span class="st">"target ε"</span>, <span class="st">"Method"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-eps" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.158374Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.158297Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.180204Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.179954Z&quot;}}" data-execution_count="23">
+<div id="tbl-folk-eps" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="23" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.825242Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.825164Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.846349Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.846105Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-eps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;7: <span class="math inline">\(\varepsilon\)</span> sweep at <span class="math inline">\(n\)</span> = 25,000 (ours, mean ± SE, pp): gap, solved <span class="math inline">\(\sigma\)</span> and achieved <span class="math inline">\(\varepsilon\)</span>.
@@ -1616,8 +1604,8 @@ Table&nbsp;7: <span class="math inline">\(\varepsilon\)</span> sweep at <span cl
 </figure>
 </div>
 </div>
-<p><strong>The gap does not move.</strong> DP-SGD’s gap is 2.9–3.0 at every <span class="math inline">\(\varepsilon\)</span>, and each sex’s <span class="math inline">\(\pi\)</span> changes by under 0.1, although <span class="math inline">\(\sigma\)</span> varies almost 6-fold. Global-Adapt stays at about 0.2. There is no two-phase pattern in this range; much stronger privacy would eventually let the noise dominate.</p>
-<p><strong>Diagnostic, seed 0 only, outside the stored sweep:</strong> DP-SGD with <span class="math inline">\(\sigma = 0\)</span>, which is clipping only with no privacy.</p>
+<p>The gap does not move with the privacy level. At lr 0.01, DP-SGD’s gap stays at 2.9–3.0 across every <span class="math inline">\(\varepsilon\)</span>, and each sex’s <span class="math inline">\(\pi\)</span> changes by under 0.1, even though the noise (<span class="math inline">\(\sigma\)</span>) varies almost 6-fold. Global-Adapt stays at about 0.2. (Much stronger privacy would eventually let noise dominate, but this range doesn’t reach that point.)</p>
+<p>Removing the noise entirely changes almost nothing (seed 0 only, outside the stored sweep; accuracy men / women, ours):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1627,8 +1615,8 @@ Table&nbsp;7: <span class="math inline">\(\varepsilon\)</span> sweep at <span cl
 </colgroup>
 <thead>
 <tr class="header">
-<th>Seed 0, ours, accuracy men / women</th>
-<th><span class="math inline">\(\sigma = 0\)</span> (clip only)</th>
+<th></th>
+<th>No noise (<span class="math inline">\(\sigma = 0\)</span>)</th>
 <th><span class="math inline">\(\sigma = 4.06\)</span> (<span class="math inline">\(\varepsilon \approx 0.5\)</span>)</th>
 <th><span class="math inline">\(\sigma = 20\)</span> (<span class="math inline">\(\varepsilon \approx 0.16\)</span>)</th>
 </tr>
@@ -1643,31 +1631,33 @@ Table&nbsp;7: <span class="math inline">\(\varepsilon\)</span> sweep at <span cl
 <tr class="even">
 <td>All of California</td>
 <td>77.04 / 78.23</td>
-<td>77.03 / 78.22 at <span class="math inline">\(\varepsilon = 3.41\)</span></td>
+<td>77.03 / 78.22 (at <span class="math inline">\(\varepsilon = 3.41\)</span>)</td>
 <td>–</td>
 </tr>
 </tbody>
 </table>
-<p><strong>So nearly all of DP-SGD’s cost and gap here comes from clipping, not noise.</strong> With <span class="math inline">\(C = 0.5\)</span> and lr 0.01, clipped steps are small, and 20 epochs get the model only partway. The noise averages out; the clipping is systematic.</p>
-<p>Global-Adapt’s <span class="math inline">\(\pi\)</span> sits just below 0 at every <span class="math inline">\(\varepsilon\)</span> for the same reason as at small <span class="math inline">\(n\)</span>. Against the lr-0.2 baseline it is about +1.3 to +1.8.</p>
-<p>This is <em>consistent with</em> Esipova et al., and a caution for reading the size sweep. Adult uses the same settings, so this may hold there too; we have not checked.</p>
+<p>So at these settings, DP-SGD’s cost and gap come from clipping, not noise: the noise averages out, while clipping’s effect is systematic. This is consistent with Esipova et al.</p>
+<p>Global-Adapt’s <span class="math inline">\(\pi\)</span> sits just below 0 at every <span class="math inline">\(\varepsilon\)</span>, for the same reason as at small <span class="math inline">\(n\)</span> (an undertrained lr-0.01 baseline); against the lr-0.2 baseline it is about +1.3 to +1.8.</p>
 </section>
-<section id="checking-the-baseline-non-private-at-global-adapts-learning-rate" class="level2">
-<h2 class="anchored" data-anchor-id="checking-the-baseline-non-private-at-global-adapts-learning-rate">Checking the baseline: non-private at Global-Adapt’s learning rate</h2>
-<p>Every privacy cost is measured against a non-private model. Ours uses Adult’s preset, lr 0.01, which is undertrained at small <span class="math inline">\(n\)</span>: at 5k it gets 400 steps. Global-Adapt, at lr 0.2, beats it, and that produces the negative <span class="math inline">\(\pi\)</span> in the size-sweep and <span class="math inline">\(\varepsilon\)</span> figures.</p>
-<p>To check how much the conclusions depend on this, we also trained the non-private model at Global-Adapt’s lr 0.2, for every setting (5 seeds each), and recomputed <span class="math inline">\(\pi\)</span> and the gaps against it. The lr-0.01 baseline stays primary on this page, for comparability with Adult and the paper.</p>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.181344Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.181265Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.304766Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.304524Z&quot;}}" data-execution_count="24">
+<section id="is-it-the-learning-rate" class="level2">
+<h2 class="anchored" data-anchor-id="is-it-the-learning-rate">Is it the learning rate?</h2>
+<p>Global-Adapt trains at lr 0.2; DP-SGD and the non-private model use the preset lr 0.01. To check whether that difference drives the results, we retrained the non-private model and DP-SGD at lr 0.2 at three sizes, so all three methods share a learning rate (5 seeds each).</p>
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.847299Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.847219Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.980719Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.980355Z&quot;}}" data-execution_count="24">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>CASES <span class="op">=</span> {<span class="op">**</span>{<span class="ss">f"n = </span><span class="sc">{</span>n<span class="sc">:,}</span><span class="ss">"</span>: (<span class="st">"folktables_sex"</span>, {<span class="st">"n_train"</span>: n}) <span class="cf">for</span> n <span class="kw">in</span> NS}, <span class="st">"all CA, natural"</span>: (<span class="st">"folktables_sex"</span>, {}),</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>         <span class="st">"all CA, balanced"</span>: (<span class="st">"folktables_sex"</span>, {<span class="st">"balance"</span>: <span class="va">True</span>}), <span class="st">"race"</span>: (<span class="st">"folktables_race"</span>, {})}</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>pd.concat({label: A.setting_summary({k: (runner.load(ds, SOURCE, baseline_lr<span class="op">=</span>lr, <span class="op">**</span>kw), ds) <span class="cf">for</span> k, (ds, kw) <span class="kw">in</span> CASES.items()})</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>           <span class="cf">for</span> label, lr <span class="kw">in</span> {<span class="st">"lr 0.01 (preset)"</span>: <span class="va">None</span>, <span class="st">"lr 0.2 (matched)"</span>: <span class="fl">0.2</span>}.items()}, names<span class="op">=</span>[<span class="st">"non-private baseline"</span>, <span class="st">"setting"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>blocks <span class="op">=</span> {label: A.setting_summary({k: (runner.load(ds, SOURCE, baseline_lr<span class="op">=</span>lr, <span class="op">**</span>kw), ds) <span class="cf">for</span> k, (ds, kw) <span class="kw">in</span> CASES.items()})</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>          <span class="cf">for</span> label, lr <span class="kw">in</span> {<span class="st">"non-private lr 0.01 (preset)"</span>: <span class="va">None</span>, <span class="st">"non-private lr 0.2"</span>: <span class="fl">0.2</span>}.items()}</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>MATCHED <span class="op">=</span> [<span class="st">"n = 5,000"</span>, <span class="st">"n = 25,000"</span>, <span class="st">"all CA, natural"</span>]  <span class="co"># DP-SGD at lr 0.2 too: all three methods share a learning rate</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>blocks[<span class="st">"non-private and DP-SGD lr 0.2"</span>] <span class="op">=</span> A.setting_summary(</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    {k: (runner.load(CASES[k][<span class="dv">0</span>], SOURCE, lr<span class="op">=</span><span class="fl">0.2</span>, <span class="op">**</span>CASES[k][<span class="dv">1</span>]), CASES[k][<span class="dv">0</span>]) <span class="cf">for</span> k <span class="kw">in</span> MATCHED})</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>blocks[<span class="st">"non-private and DP-SGD lr 0.2"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-baseline" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.181344Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.181265Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.304766Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.304524Z&quot;}}" data-execution_count="24">
+<div id="tbl-folk-baseline" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="24" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.847299Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.847219Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:08.980719Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:08.980355Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8: Privacy-cost gaps and Global-Adapt’s <span class="math inline">\(\pi\)</span> against two non-private baselines: lr 0.01 (preset, used elsewhere on this page) and lr 0.2 (Global-Adapt’s). Ours; mean ± SE over 5 seeds, pp; pairs are first / second group.
+Table&nbsp;8: Privacy-cost gaps and Global-Adapt’s <span class="math inline">\(\pi\)</span> against two non-private baselines, lr 0.01 (preset, used elsewhere on this page) and lr 0.2 (Global-Adapt’s), and with DP-SGD also at lr 0.2 (last block). Ours; mean ± SE over 5 seeds, pp; pairs are first / second group.
 </figcaption>
 <div aria-describedby="tbl-folk-baseline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="24">
@@ -1678,153 +1668,37 @@ Table&nbsp;8: Privacy-cost gaps and Global-Adapt’s <span class="math inline">\
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">groups</th>
 <th data-quarto-table-cell-role="th">non-private acc</th>
 <th data-quarto-table-cell-role="th">DP-SGD gap</th>
 <th data-quarto-table-cell-role="th">Global-Adapt gap</th>
 <th data-quarto-table-cell-role="th">Global-Adapt π</th>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">non-private baseline</th>
-<th data-quarto-table-cell-role="th">setting</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th rowspan="8" data-quarto-table-cell-role="th" data-valign="top">lr 0.01 (preset)</th>
-<th data-quarto-table-cell-role="th">n = 5,000</th>
-<td>Male / Female</td>
-<td>70.5 / 72.2</td>
-<td>9.50 ± 0.16</td>
-<td>0.59 ± 0.27</td>
-<td>-6.1 / -5.5</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">n = 10,000</th>
-<td>Male / Female</td>
-<td>75.2 / 76.1</td>
-<td>9.86 ± 0.37</td>
-<td>0.38 ± 0.17</td>
-<td>-2.6 / -2.9</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">n = 25,000</th>
-<td>Male / Female</td>
-<td>78.0 / 79.2</td>
-<td>2.95 ± 0.62</td>
-<td>0.18 ± 0.07</td>
-<td>-1.0 / -1.2</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">n = 50,000</th>
-<td>Male / Female</td>
-<td>79.5 / 80.8</td>
-<td>0.54 ± 0.09</td>
-<td>0.08 ± 0.07</td>
-<td>-0.5 / -0.6</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">n = 100,000</th>
-<td>Male / Female</td>
-<td>80.7 / 82.0</td>
-<td>0.28 ± 0.10</td>
-<td>0.06 ± 0.07</td>
-<td>-0.1 / -0.1</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">all CA, natural</th>
-<td>Male / Female</td>
-<td>81.1 / 82.5</td>
-<td>0.14 ± 0.06</td>
-<td>0.13 ± 0.12</td>
-<td>0.0 / 0.1</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">all CA, balanced</th>
-<td>Male / Female</td>
-<td>80.9 / 82.4</td>
-<td>0.05 ± 0.16</td>
-<td>0.08 ± 0.05</td>
-<td>0.0 / 0.1</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">race</th>
-<td>White / Black</td>
-<td>81.2 / 79.0</td>
-<td>0.37 ± 0.22</td>
-<td>0.13 ± 0.09</td>
-<td>-0.1 / 0.1</td>
-</tr>
-<tr class="odd">
-<th rowspan="8" data-quarto-table-cell-role="th" data-valign="top">lr 0.2 (matched)</th>
 <th data-quarto-table-cell-role="th">n = 5,000</th>
 <td>Male / Female</td>
 <td>79.4 / 80.3</td>
-<td>10.22 ± 0.32</td>
+<td>0.25 ± 0.15</td>
 <td>0.13 ± 0.15</td>
 <td>2.7 / 2.6</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">n = 10,000</th>
-<td>Male / Female</td>
-<td>77.7 / 78.4</td>
-<td>10.00 ± 0.26</td>
-<td>0.53 ± 0.33</td>
-<td>-0.1 / -0.7</td>
-</tr>
-<tr class="odd">
 <th data-quarto-table-cell-role="th">n = 25,000</th>
 <td>Male / Female</td>
 <td>80.5 / 81.8</td>
-<td>2.86 ± 0.64</td>
+<td>0.10 ± 0.17</td>
 <td>0.09 ± 0.19</td>
 <td>1.4 / 1.3</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">n = 50,000</th>
-<td>Male / Female</td>
-<td>80.6 / 81.6</td>
-<td>0.29 ± 0.42</td>
-<td>0.33 ± 0.42</td>
-<td>0.5 / 0.2</td>
-</tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">n = 100,000</th>
-<td>Male / Female</td>
-<td>81.7 / 83.1</td>
-<td>0.36 ± 0.18</td>
-<td>0.14 ± 0.17</td>
-<td>0.8 / 1.0</td>
-</tr>
-<tr class="even">
 <th data-quarto-table-cell-role="th">all CA, natural</th>
 <td>Male / Female</td>
 <td>81.6 / 83.2</td>
-<td>0.37 ± 0.10</td>
+<td>0.20 ± 0.18</td>
 <td>0.36 ± 0.19</td>
 <td>0.5 / 0.8</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">all CA, balanced</th>
-<td>Male / Female</td>
-<td>80.8 / 81.7</td>
-<td>0.59 ± 0.71</td>
-<td>0.56 ± 0.56</td>
-<td>-0.1 / -0.7</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">race</th>
-<td>White / Black</td>
-<td>82.1 / 79.8</td>
-<td>0.49 ± 0.19</td>
-<td>0.01 ± 0.33</td>
-<td>0.9 / 0.9</td>
 </tr>
 </tbody>
 </table>
@@ -1835,11 +1709,18 @@ Table&nbsp;8: Privacy-cost gaps and Global-Adapt’s <span class="math inline">\
 </figure>
 </div>
 </div>
-<div id="cell-fig-folk-baseline-pi" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.305836Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.305750Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.445616Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.445378Z&quot;}}" data-execution_count="25">
+<div id="cell-fig-folk-baseline-pi" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:08.981817Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:08.981740Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:09.163367Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:09.162954Z&quot;}}" data-execution_count="25">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>sweep_m <span class="op">=</span> {n: runner.load(<span class="st">"folktables_sex"</span>, SOURCE, n_train<span class="op">=</span>n, baseline_lr<span class="op">=</span><span class="fl">0.2</span>) <span class="cf">for</span> n <span class="kw">in</span> NS} <span class="op">|</span> {<span class="bu">max</span>(sweep): runner.load(<span class="st">"folktables_sex"</span>, SOURCE, baseline_lr<span class="op">=</span><span class="fl">0.2</span>)}</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>plots.vs_n(A.size_sweep(sweep_m, <span class="st">"folktables_sex"</span>)[<span class="st">"pi"</span>], <span class="st">"Privacy cost π (pp)"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> plots.vs_n(A.size_sweep(sweep_m, <span class="st">"folktables_sex"</span>)[<span class="st">"pi"</span>], <span class="st">"Privacy cost π (pp)"</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>dp_m <span class="op">=</span> {n: runner.load(<span class="st">"folktables_sex"</span>, SOURCE, lr<span class="op">=</span><span class="fl">0.2</span>, <span class="op">**</span>({} <span class="cf">if</span> n <span class="op">==</span> <span class="bu">max</span>(sweep) <span class="cf">else</span> {<span class="st">"n_train"</span>: n})) <span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">5_000</span>, <span class="dv">25_000</span>, <span class="bu">max</span>(sweep))}</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>pi_m <span class="op">=</span> A.size_sweep(dp_m, <span class="st">"folktables_sex"</span>)[<span class="st">"pi"</span>].query(<span class="st">"method == 'dpsgd'"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, marker <span class="kw">in</span> ((<span class="st">"Male"</span>, <span class="st">"o"</span>), (<span class="st">"Female"</span>, <span class="st">"s"</span>)):</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> pi_m[pi_m.group <span class="op">==</span> g]</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    ax.errorbar(t.n_train, t[<span class="st">"mean"</span>], yerr<span class="op">=</span>t.se, fmt<span class="op">=</span>marker, ms<span class="op">=</span><span class="dv">6</span>, mfc<span class="op">=</span><span class="st">"white"</span>, mec<span class="op">=</span>plots.COLORS[<span class="st">"dpsgd"</span>], mew<span class="op">=</span><span class="fl">1.5</span>,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>                ecolor<span class="op">=</span>plots.INK_2, elinewidth<span class="op">=</span><span class="dv">1</span>, capsize<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"DP-SGD at lr 0.2 · </span><span class="sc">{</span>g<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"best"</span>, fontsize<span class="op">=</span><span class="dv">8</span>, handlelength<span class="op">=</span><span class="fl">2.2</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-folk-baseline-pi" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1848,42 +1729,28 @@ Table&nbsp;8: Privacy-cost gaps and Global-Adapt’s <span class="math inline">\
 <img src="05_folktables_files/figure-html/fig-folk-baseline-pi-output-1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folk-baseline-pi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;14: Privacy cost per sex vs training-set size, measured against the lr-0.2 non-private baseline (ours; mean ± SE). Compare with the size-sweep figure above, which uses the lr-0.01 baseline. Solid: men; dashed: women.
+Figure&nbsp;14: Privacy cost per sex vs training-set size, against the lr-0.2 non-private baseline (ours; mean ± SE); the size-sweep figure above uses the lr-0.01 baseline. Solid: men; dashed: women. Hollow orange markers: DP-SGD also trained at lr 0.2.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>The gap conclusions hold under either baseline. Global-Adapt’s negative costs do not.</strong></p>
-<ul>
-<li><strong>lr 0.2 gives a stronger but noisier baseline.</strong>
-<ul>
-<li>It is about 9 points more accurate at 5k (79.4 / 80.3 vs 70.5 / 72.2), about 0.5–0.7 points more accurate on all of California (natural ratio), and always reaches a lower training loss.</li>
-<li>Without learning-rate decay, 3 of its 40 runs end at a poor point (10k seeds 0 and 3, balanced seed 4). That inflates those rows’ SEs.</li>
-</ul></li>
-<li><strong>DP-SGD’s gap keeps its shape.</strong> From 5k to all of California it is 10.2, 10.0, 2.9, 0.3, 0.4, 0.4 (against 9.5, 9.9, 3.0, 0.5, 0.3, 0.1). At full size it is 0.4 ± 0.1 rather than 0.1: still under 1 point, with women paying slightly more.</li>
-<li><strong>Global-Adapt’s gap stays at or below about 0.6</strong> under both baselines.</li>
-<li><strong>Global-Adapt’s <span class="math inline">\(\pi\)</span> turns positive.</strong> It is +2.7 / +2.6 at 5k (instead of −6.1 / −5.5), about +1.4 at 25k, and +0.5 / +0.8 on all of California.
-<ul>
-<li>So the negative costs came from the weak baseline. Global-Adapt recovers most, but not all, of a well-trained non-private model’s accuracy.</li>
-<li>At 10k and on balanced CA it stays slightly negative, because of the noisy baseline runs.</li>
-</ul></li>
-<li><strong>DP-SGD’s costs grow</strong> (25.7 / 15.4 at 5k, 4.3 / 4.6 on all of California). The false-negative finding gets stronger: on balanced CA, DP-SGD misses about 11 more high-earning women per 100 than the lr-0.2 model, and about 4 more men.</li>
-<li><strong>Race:</strong> DP-SGD’s gap is 0.5 ± 0.2 (one seed in five has the opposite sign), and Global-Adapt’s is 0.0 ± 0.3.</li>
-</ul>
-<p><strong>Still unresolved:</strong> DP-SGD (lr 0.01) and Global-Adapt (lr 0.2) still differ in learning rate, and the private models’ step count still grows with <span class="math inline">\(n\)</span>.</p>
+<p>At the same learning rate, DP-SGD matches Global-Adapt. DP-SGD’s gap falls from 9.50 ± 0.16 to 0.25 ± 0.15 at 5k, from 2.95 ± 0.62 to 0.10 ± 0.17 at 25k, and stays near zero on all of California (0.14 at lr 0.01, 0.20 at lr 0.2; lr-0.01 values from <a href="#tbl-folk-sweep" class="quarto-xref">Table&nbsp;4</a>). Global-Adapt’s gaps are 0.13, 0.09 and 0.36. DP-SGD also stops falling back to “≤ $50K”: even at 5k it misses 22% of high-earning men and 35% of women, against 99.6% and 99.8% at lr 0.01.</p>
+<p>Another key finding is that the size threshold disappears. Each sex’s cost still shrinks as <span class="math inline">\(n\)</span> grows, but both shrink alike, so the gap no longer depends on size.</p>
+<p>At small <span class="math inline">\(n\)</span> the lr-0.01 non-private model is undertrained (400 steps at 5k), so Global-Adapt at lr 0.2 beat it. Against the lr-0.2 non-private model, its cost is positive: +2.7 / +2.6 at 5k, falling to +0.5 / +0.8 on all of California.</p>
+<p>The size threshold and the fallback are consistent with DP-SGD being undertrained at lr 0.01, not necessarily with the gap depending on data size. As on MNIST and Adult, the paper’s DP-SGD vs Global-Adapt comparison is confounded by learning rate in the settings we tested, consistent with Demelius et al.&nbsp;(2025).</p>
 </section>
 <section id="run-details" class="level2">
 <h2 class="anchored" data-anchor-id="run-details">Run details</h2>
-<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.446959Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.446868Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.460692Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.460443Z&quot;}}" data-execution_count="26">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:09.164634Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:09.164566Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:09.177377Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:09.177209Z&quot;}}">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pd.concat({<span class="st">"CA balanced"</span>: A.run_info(bal), <span class="st">"CA natural ratio"</span>: A.run_info(nat), <span class="st">"CA race"</span>: A.run_info(race)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-folk-runs" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.446959Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.446868Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.460692Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.460443Z&quot;}}" data-execution_count="26">
+<div id="tbl-folk-runs" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:09.164634Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:09.164566Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:09.177377Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:09.177209Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-folk-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9: Achieved <span class="math inline">\(\varepsilon\)</span> (RDP, <span class="math inline">\(\delta = 10^{-6}\)</span>), solved <span class="math inline">\(\sigma\)</span> and final <span class="math inline">\(Z\)</span>, means over seeds (ours).
+Table&nbsp;9: Achieved <span class="math inline">\(\varepsilon\)</span> (RDP, <span class="math inline">\(\delta = 10^{-6}\)</span>), solved <span class="math inline">\(\sigma\)</span> and final <span class="math inline">\(Z\)</span>, means over seeds.
 </figcaption>
 <div aria-describedby="tbl-folk-runs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="26">
@@ -2007,7 +1874,7 @@ Table&nbsp;9: Achieved <span class="math inline">\(\varepsilon\)</span> (RDP, <s
 </figure>
 </div>
 </div>
-<div id="9c1c338f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-13T23:11:50.461558Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-13T23:11:50.461485Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-13T23:11:50.463210Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-13T23:11:50.462995Z&quot;}}" data-execution_count="27">
+<div id="9c1c338f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:52:09.178501Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:52:09.178436Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:52:09.179945Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:52:09.179808Z&quot;}}" data-execution_count="27">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>nat[<span class="op">-</span><span class="dv">1</span>][<span class="st">"provenance"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2027,31 +1894,25 @@ Table&nbsp;9: Achieved <span class="math inline">\(\varepsilon\)</span> (RDP, <s
 </section>
 <section id="takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
-<p>All numbers are ours, at <span class="math inline">\(\varepsilon = 3.41\)</span>.</p>
+<p>Results are ours, at <span class="math inline">\(\varepsilon = 3.41\)</span>.</p>
 <ul>
-<li><strong>The gap shrinks with size:</strong> about 10 points at 5–10k, under 1 from 50k on, and 0.1 on all of California (0.4 against a better-trained non-private baseline). This is <em>consistent with</em> Mangold et al., though training length also grows with <span class="math inline">\(n\)</span>.</li>
-<li><strong>Large gaps mean DP-SGD falls back to the majority answer</strong> at small <span class="math inline">\(n\)</span>, as our Adult observation suggested. <span class="math inline">\(\pi\)</span> then equals each group’s headroom, so the gap is the difference in headroom.</li>
-<li><strong>Clipping, not noise, carries the cost:</strong> the gap is flat for <span class="math inline">\(\varepsilon\)</span> from 0.5 to 8. This is <em>consistent with</em> Esipova et al.</li>
-<li><strong>Adult’s 7-point gap does not carry over at full size:</strong> it is 3.0 at Adult’s size here, where men are barely harder.</li>
-<li><strong>Global-Adapt keeps the gap at 0.6 or less at every <span class="math inline">\(n\)</span>,</strong> under both baselines, and recovers most of both groups’ accuracy. Its negative costs at small <span class="math inline">\(n\)</span> came from the undertrained lr-0.01 baseline.</li>
-<li><strong>Race:</strong> at full size both groups pay about the same, but Black Californians get more false positives.</li>
-<li><strong>Accuracy hides the error type:</strong> DP-SGD misses about 7 more high-earning women per 100 against 3 more men.</li>
+<li>At lr 0.01, the gap shrinks with size: about 10 points at 5–10k, under 1 from 50k on, and 0.1 on all of California (0.4 against a better-trained non-private baseline).</li>
+<li>At lr 0.2, the gap shows no size effect: 0.25 at 5k, 0.10 at 25k and 0.20 on all of California, matching Global-Adapt. The lr-0.01 trend is consistent with undertraining rather than data size.</li>
+<li>At lr 0.01, large gaps mean DP-SGD falls back to the majority answer at small <span class="math inline">\(n\)</span>, as our Adult observation suggested; <span class="math inline">\(\pi\)</span> then equals each group’s headroom. At lr 0.2 there is no fallback, even at 5k.</li>
+<li>Clipping, not noise, carries the cost. At lr 0.01 the gap is flat for <span class="math inline">\(\varepsilon\)</span> from 0.5 to 8, <em>consistent with</em> Esipova et al.</li>
+<li>Adult’s 7-point gap does not carry over: at Adult’s size it is 3.0 here (both at lr 0.01), where men are barely harder.</li>
+<li>Global-Adapt keeps the gap at 0.6 or less at every <span class="math inline">\(n\)</span> under both baselines; its negative costs at small <span class="math inline">\(n\)</span> came from the undertrained lr-0.01 baseline.</li>
+<li>Again, accuracy hides the error type. At lr 0.01, DP-SGD misses about 7 more high-earning women per 100, against 3 more men; and by race, both groups pay about the same at full size, but Black Californians get more false positives.</li>
 </ul>
 </section>
-<section id="caveats" class="level2">
-<h2 class="anchored" data-anchor-id="caveats">Caveats</h2>
+<section id="some-caveats" class="level2">
+<h2 class="anchored" data-anchor-id="some-caveats">Some Caveats</h2>
 <ul>
-<li><strong>Extension, not a reproduction:</strong> there is no published target, and every number is ours.</li>
-<li><strong>Training length is tied to <span class="math inline">\(n\)</span></strong> (400 steps at 5k, 12,240 on all of California).
-<ul>
-<li>The preset (lr 0.01) non-private baseline is undertrained at small <span class="math inline">\(n\)</span>, with false-negative rates of 43% (men) and 60% (women) at 5k. A matched lr-0.2 baseline leaves the gap conclusions unchanged (baseline check), but it is itself noisy in 3 of 40 runs.</li>
-<li>Because the cost is clipping-driven, part of the size trend may be training length. A fixed-steps sweep would separate them.</li>
-</ul></li>
-<li><strong>The private methods’ learning rates still differ</strong> (Global-Adapt 0.2, DP-SGD 0.01), and that alone could explain much of Global-Adapt’s advantage over DP-SGD. The baseline check matches only the non-private model.</li>
-<li><strong>The clipping-only diagnostic is one seed.</strong> The <span class="math inline">\(\varepsilon\)</span> sweep is five.</li>
-<li><strong>Global-Adapt’s count adds <span class="math inline">\(\varepsilon\)</span>:</strong> 3.45 at 5k, 0.535 at target 0.5, and under +0.01 on all of California.</li>
-<li><strong>One state and year</strong> (CA 2018). The <strong>$50K threshold</strong> makes the “≤ $50K” fallback costlier than on Adult.</li>
-<li><strong>These outcome metrics are consistent with gradient misalignment but do not test it.</strong></li>
+<li>As mentioned, this is our extension and not a reproduction. The paper didn’t use Folktables, so there’s no published number to compare against.</li>
+<li>Untuned learning rates: we used the paper’s (DP-SGD 0.01, Global-Adapt 0.2) and ran DP-SGD at 0.2 only at 5k, 25k and all of California.</li>
+<li>Data size and training length move together (400 steps at 5k, 12,240 on all of California). We didn’t separate them, since at lr 0.2 there is no size effect to explain.</li>
+<li>California, 2018 only. More Californians earn over $50K than in Adult, so falling back to “≤ $50K” costs more here.</li>
+<li>Some small details: the no-noise check is one seed, and Global-Adapt’s extra privacy step slightly raises its <span class="math inline">\(\varepsilon\)</span> (3.45 vs 3.41 at 5k).</li>
 </ul>
 
 
