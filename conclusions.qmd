@@ -1,0 +1,158 @@
+---
+title: "Conclusions"
+subtitle: "Who pays for privacy? Why? What changes it?"
+---
+
+## Is the cost of privacy shared fairly?
+
+DP-SGD, the standard method for training models with differential privacy, bounds each training example's influence on the model (clipping) and adds random noise to every update. Its privacy guarantee is identical for every individual, but its cost in accuracy need not be. Esipova et al. (ICLR 2023) attribute this unequal cost to clipping and propose a remedy, DPSGD-Global-Adapt. We reproduce their results and extend the study to recent census data.
+
+We define a group's privacy cost as the accuracy it loses when private training replaces non-private training, and the privacy-cost gap as the difference between two groups' costs. All models were trained by us with the paper's settings and five seeds; private training uses the Opacus library (Yousefpour et al., 2021).
+
+## Reproduction of paper results
+
+- **MNIST** with digit 8 intentionally made rare and compared with digit 2 at normal frequency, following Xu et al. (2021): DP-SGD's gap is 52.7 ± 1.4 points against the paper's 48.9 ± 1.3 (Esipova et al., Table 2), and Global-Adapt's is 12.9 ± 0.3 against 12.8 ± 0.8. Our DP-SGD gap, about three standard errors above the published value, is the only notable discrepancy and persists in a rerun ([comparison](notebooks/01_mnist_class_imbalance.ipynb#tbl-mnist-compare)).
+- **UCI Adult**, men versus women in a sex-balanced sample, following Xu et al. (2021): DP-SGD's gap is 7.1 ± 0.3 against 6.9 ± 0.3 (Table 4), and Global-Adapt's is 0.1 ± 0.2 against 0.0 ± 0.1 ([comparison](notebooks/02_adult_subgroup_disparity.ipynb#tbl-adult-compare)).
+
+::: {layout-ncol=2}
+{{< embed notebooks/01_mnist_class_imbalance.ipynb#fig-mnist-gap >}}
+
+{{< embed notebooks/02_adult_subgroup_disparity.ipynb#fig-adult-gap >}}
+:::
+
+As the paper reports, DP-SGD costs the rare digit, and the harder group on Adult (men), substantially more, and Global-Adapt narrows the gap.
+
+## DP-SGD's gap reflects undertraining with the paper's hyperparameters
+
+The paper trains DP-SGD at a learning rate of 0.01 and Global-Adapt at 0.1 (MNIST) or 0.2 (Adult). We retrained DP-SGD and the non-private model at Global-Adapt's learning rate, reusing it rather than tuning a new one (five seeds; $\varepsilon$ is unchanged). We subsequently find that **at a matched learning rate, DP-SGD performs as well as Global-Adapt**:
+
+- **MNIST:** the gap falls from 52.4 to 14.4 ± 2.4, against 15.2 ± 2.3 for Global-Adapt. It narrows but does not close ([details](notebooks/01_mnist_class_imbalance.ipynb#mnist-lr)).
+- **Adult:** the gap falls from 7.05 to 0.23 ± 0.27, against 0.21 ± 0.19. DP-SGD no longer predicts "≤ \$50K" for nearly everyone: instead it misses 40.5% of high-earning men and 50.4% of women, close to the non-private model's 42.4% and 49.5%, rather than 95–98% ([details](notebooks/02_adult_subgroup_disparity.ipynb#adult-lr)).
+- **Folktables:** the gap is 0.25 ± 0.15, 0.10 ± 0.17 and 0.20 ± 0.18 at 5,000, 25,000 and all 157,000 training examples, against 0.13 ± 0.15, 0.09 ± 0.19 and 0.36 ± 0.19 ([details](notebooks/05_folktables.ipynb#tbl-folk-baseline)).
+
+At a learning rate of 0.01, DP-SGD's clipped updates are small, so within the training budget the model learns little beyond the majority answer, and the group with the most left to learn bears the largest cost. Larger steps remove the gap on Adult and Folktables and reduce it on MNIST. In our runs, Global-Adapt's advantage is therefore consistent with its larger learning rate rather than its scaling rule.
+
+**In relation to the literature:** Esipova et al's comparison of DP-SGD and Global-Adapt is confounded by learning rate. The paper itself notes that magnitude error "could be completely compensated for by adapting the learning rate" (Sec. 4), and raises Global-Adapt's learning rate for that reason (App. B.7), but keeps DP-SGD at 0.01. Our result is also consistent with Demelius et al. (2025), who find that conclusions about DP-SGD's disparate impact depend on hyperparameters. 
+
+## Understanding the mechanism
+
+Our work in the [mechanism page](notebooks/03_mechanism.ipynb) measures this inside of training:
+
+![Esipova et al. (2023), Figure 2. Red and blue are gradients from two groups; black ($g_B$) is their average, purple ($\tilde g_B$) the private update. Clipping shortens the long blue gradient most, turning the update away from group $b$; global scaling preserves its direction. In our runs, DP-SGD at the same learning rate performed as well, so the preserved direction alone does not account for Global-Adapt's smaller gap. The paper's $C_0$ is $C$ on this site.](figures/dpsgd-diagram.png){#fig-mech-idea fig-alt="Diagram of gradient arrows inside circles of radius C0 and Z, showing that per-example clipping turns the averaged update away from the group with the larger gradient, while shared scaling keeps its direction."}
+
+The main idea behind the mechanism that causes subgroup disparity with DPSGD is that the hard-to-learn group is clipped most. With MNIST, every training 8 is clipped, against about a quarter of the 2s ([figure](notebooks/03_mechanism.ipynb#fig-mech-clip)), whereas with Adult about 40% of men are clipped against 13% of women ([figure](notebooks/03_mechanism.ipynb#fig-mech-adult)).
+
+- Clipping both shrinks and turns the update. After clipping, the update's alignment with the 8s falls from 0.38 to 0.02 ([figure](notebooks/03_mechanism.ipynb#fig-mech-align)). In noiseless training with one error at a time, the turn alone leaves the 8 at 84.9% accuracy and the shrink alone at 63.0%; together they reduce it to 24.9% ([table](notebooks/03_mechanism.ipynb#tbl-mech-ablation)). At a tenfold larger learning rate, DP-SGD reaches 67.5% on the 8.
+- Importantly, noise contributes little to the disparity at these hyperparameter settings. Clipping without noise matches full DP-SGD on MNIST (24.9% vs 25.1% on the 8), and on Folktables the gap stays at 2.9–3.0 points as $\varepsilon$ ranges from 0.5 to 8 ([figure](notebooks/05_folktables.ipynb#fig-folk-eps)).
+- On Adult, alignment does not distinguish the groups. Clipping turns the update away from both (men 0.97 to 0.13, women 0.89 to −0.05), so the clipping rate is the only group-specific evidence there.
+
+These measurements over five seeds on two datasets are consistent with the paper's account of gradient misalignment, albeit not directly proving the phenomenon.
+
+## What Folktables adds
+
+To extend beyond what the paper does, we decide to try the methodologies with the larger Folktables datasets. Folktables comprises 2018 American Community Survey data on 195,665 Californians, with $\varepsilon$ fixed at Adult's 3.41. 
+
+- At a learning rate of 0.01, the gap depends strongly on dataset size. We find the gap to be about 10 points at 5,000–10,000 training examples and 0.1 on all of California, where DP-SGD no longer falls back to the majority answer. At 0.2, no gap appears at any size we tested, so again the size effect is consistent with undertraining rather than simply with the amount of data.
+
+{{< embed notebooks/05_folktables.ipynb#fig-folk-sweep >}}
+
+{{< embed notebooks/05_folktables.ipynb#fig-folk-baseline-pi >}}
+
+- Equal accuracy loss can conceal unequal harm. On all of California, DP-SGD costs both sexes a little under 4 points of accuracy, yet misses about 7 more high-earning women per 100 than the non-private model (34 vs 27) and about 3 more men (22 vs 20).
+
+{{< embed notebooks/05_folktables.ipynb#fig-folk-fnr >}}
+
+- Race: white and black Californians bear nearly equal costs at full size (gap 0.4 ± 0.2; [figure](notebooks/05_folktables.ipynb#fig-folk-race-gap)), although DP-SGD shifts errors for black Californians toward false positives.
+
+## Rarity vs. difficulty
+
+In our runs, **only rarity left a noticeable gap.**
+
+- On Adult and Folktables, the groups are of similar size. At a learning rate of 0.01, the group that pays more is the one about which the non-private model had learned more beyond the majority answer (men on Adult, the harder group). These gaps disappear at the larger learning rate.
+- However, with MNIST, the digit 8 is made to be much rarer than the other digits in the dataset, and its gap narrows but persists. This is consistent with Sanyal et al. (2022), who argue that part of such a gap is fundamental, since any private learner struggles with rare examples.
+
+A larger learning rate thus removed the part of the gap attributable to slow training, but not the part attributable to rarity. How rare a group must be remains an open question: black Californians are both smaller (6.6% of that subset) and harder to predict, yet show no meaningful gap at full size.
+
+## Real world implications from our findings
+
+- Be sure to report accuracy and error rates per group. On Adult at lr 0.01, women's accuracy remains about 88.5% while DP-SGD misses about 98% of high-earning women.
+- Measure each group's privacy cost against a stated non-private baseline. On Folktables, a better-trained baseline turned Global-Adapt's apparent gains (−6.1 / −5.5 at 5,000 examples) into costs (+2.7 / +2.6) ([see our baseline check for Folktables](notebooks/05_folktables.ipynb#tbl-folk-baseline)).
+- Examine DP-SGD's learning rate before adopting a fairness intervention. In our runs, a larger learning rate achieved largely similar results as what Global-Adapt achieved.
+- Don't treat a small gap as sufficient. Equal accuracy loss on Folktables concealed unequal false negatives, and Sanyal et al. (2022) predict that under very strict privacy a gap may shrink only because every group performs poorly.
+
+<!-- 
+LIMITATIONS, REPRODUCIBLITY SECTIONS - REVISE MORE WHEN DONE AND INCLUDE IN FINAL PAGE AT THE END
+
+## Limitations
+
+**Design**
+
+- Five seeds per setting and the paper's hyperparameters only; nothing was tuned, and the matched runs reuse Global-Adapt's learning rate.
+- A matched learning rate is not a matched step size: DP-SGD clips each large gradient to $C$, whereas Global-Adapt scales every gradient by $C/Z$.
+- Some non-private runs at the larger learning rates end at a poor solution: one MNIST seed (gaps of 16.6 and 17.2 without it) and 3 of 40 Folktables runs.
+- On Folktables, DP-SGD at lr 0.2 was run only at 5,000, 25,000 and all of California (natural sex ratio). A fixed-steps size sweep was not run, as at lr 0.2 there is no size effect to separate from training length.
+
+**Data**
+
+- MNIST, Adult and Folktables only; no CelebA or Dutch. MNIST contains no people and supports no conclusions about fairness to people.
+- Folktables covers California in 2018 only. A larger share of its population earns over \$50K than in Adult, which makes the "≤ \$50K" fallback more costly, and its training length grows with dataset size (400 steps at 5,000 examples, 12,240 on all of California).
+
+**Mechanism**
+
+- Measurements use training examples (probe sets), not test examples, and show consistency with gradient misalignment rather than proof. Alignment for the 2s is noisy once they are learned.
+- The paper does not specify its ablation setup, so ours (DP-SGD's MNIST settings without noise) is an assumption. The paper's shrink-only row (99.0% and 93.5%) is difficult to reconcile with its reported losses (0.002 and 0.005); ours gives 63.0% on the 8.
+- The Folktables clipping-only check uses one seed.
+
+**Reproduction**
+
+- Our MNIST DP-SGD gap exceeds the paper's by about 4 points (about three standard errors). Our CNN has 97,114 parameters, matching the authors' released configuration, whereas the paper's appendix lists 80,522.
+- On Adult, the rerun's $\varepsilon$ is 3.37 for two seeds, so the original 3.41 is slightly conservative there.
+- Not yet checked against the authors' code (`fair-dp@c61a163`): how the sexes are balanced (we keep every woman and sample men); whether sex is an input feature (the paper's parameter count suggests it is); whether Global-Adapt's count is normalized by the realized or expected batch size; and why our Global-Adapt $\varepsilon$ is 3.42 when the paper reports it matches DP-SGD's 3.41. 
+
+## Reproducibility
+
+- **Code:** all logic lives in the `dpdisparity` Python package; the notebooks behind each page only call it. Setup described in the repository README.
+- **Sources of results:** MNIST and Adult numbers come from our [original paper reproduction repository](https://github.com/YunzheOVE/dp-subgroup-disparity), Folktables results were trained in this repository after the fact (`results/folktables/`).
+- **Hyperparameters:** Esipova et al. (2023), App. B: learning rate 0.01 for DP-SGD and the non-private model, and 0.1 (MNIST) or 0.2 (Adult, Folktables) for Global-Adapt.
+- **Privacy:** Poisson sampling, an RDP accountant and $\delta = 10^{-6}$, with Global-Adapt's private count included in $\varepsilon$. On Folktables, $\varepsilon$ is fixed at 3.41 and the noise multiplier $\sigma$ is solved per run with Opacus's `get_noise_multiplier`, so runs of different sizes receive the same guarantee; the solved $\sigma$ is stored with each result.
+- **Statistics:** means over 5 seeds ± standard error ($\text{SE} = \text{SD}/\sqrt{5}$), matching the paper. The gap is $\lvert \operatorname{mean}(\pi_a - \pi_b) \rvert$ over seeds, not the raw accuracy gap.
+- **Folktables data:** the US Census Bureau's 2018 1-Year American Community Survey Public Use Microdata Sample, California person file. The `folktables` package downloads it from census.gov into `data/folktables/` (about 255 MB); its SHA-256 is pinned in the loader.
+- **Hardware:** the MNIST rerun and all Folktables runs used an NVIDIA RTX 5060 Ti (CUDA 12.8, PyTorch 2.11, Opacus 1.6); exact versions are stored in every result file.
+- **Retraining** (a GPU is recommended for MNIST and Folktables; runs at a non-preset learning rate are stored separately, e.g. `lr0.1/`, `..._lr0.2/`):
+
+```bash
+uv run python scripts/sweep.py --dataset mnist              # or: adult
+uv run python scripts/sweep.py --dataset folktables_sex     # natural sex ratio; add --balance for balanced
+uv run python scripts/sweep.py --dataset folktables_sex --n-train 5000 10000 25000 50000 100000   # size sweep
+uv run python scripts/sweep.py --dataset folktables_race
+uv run python scripts/sweep.py --dataset folktables_sex --n-train 25000 --methods dpsgd global_adapt --target-epsilon 0.5 1 2 8   # ε sweep
+# matched learning rate (for Folktables, add the same --n-train / --balance options)
+uv run python scripts/sweep.py --dataset mnist --methods nonprivate dpsgd --lr 0.1
+uv run python scripts/sweep.py --dataset adult --methods nonprivate dpsgd --lr 0.2
+uv run python scripts/sweep.py --dataset folktables_sex --methods nonprivate dpsgd --lr 0.2 
+```-->
+
+## References
+
+**Main paper**
+
+- Esipova, M. S., Ashari Ghomi, A., Luo, Y., & Cresswell, J. C. (2023). *Disparate Impact in Differential Privacy from Gradient Misalignment*. ICLR 2023. [OpenReview](https://openreview.net/forum?id=qLOaeRvteqbx) · [arXiv:2206.07737](https://arxiv.org/abs/2206.07737) · code: [layer6ai-labs/fair-dp, commit c61a163](https://github.com/layer6ai-labs/fair-dp/tree/c61a163)
+
+**Related work**
+
+- Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., & Zhang, L. (2016). *Deep Learning with Differential Privacy*. ACM CCS 2016. [arXiv:1607.00133](https://arxiv.org/abs/1607.00133) Introduces DP-SGD.
+- Bagdasaryan, E., Poursaeed, O., & Shmatikov, V. (2019). *Differential Privacy Has Disparate Impact on Model Accuracy*. NeurIPS 2019. [arXiv:1905.12101](https://arxiv.org/abs/1905.12101) First observed that DP-SGD hurts underrepresented groups more.
+- Farrand, T., Mireshghallah, F., Singh, S., & Trask, A. (2020). *Neither Private Nor Fair: Impact of Data Imbalance on Utility and Fairness in Differential Privacy*. PPMLP 2020 (Workshop on Privacy-Preserving Machine Learning in Practice). [arXiv:2009.06389](https://arxiv.org/abs/2009.06389) Even modest imbalance produces measurable disparity.
+- Xu, D., Du, W., & Wu, X. (2021). *Removing Disparate Impact on Model Accuracy in Differentially Private Stochastic Gradient Descent*. KDD 2021. [arXiv:2003.03699](https://arxiv.org/abs/2003.03699) (the preprint's title differs slightly). Esipova et al. follow this paper for both the MNIST comparison of digit 8 with digit 2 and the sex-balanced Adult sample (App. B.1).
+- Sanyal, A., Hu, Y., & Yang, F. (2022). *How Unfair is Private Learning?* UAI 2022. [arXiv:2206.03985](https://arxiv.org/abs/2206.03985) Argue that part of the gap is fundamental, because DP limits learning rare examples.
+- Mangold, P., Perrot, M., Bellet, A., & Tommasi, M. (2023). *Differential Privacy has Bounded Impact on Fairness in Classification*. ICML 2023. [arXiv:2210.16242](https://arxiv.org/abs/2210.16242) The fairness gap from privacy is bounded and shrinks with more data; our comparison point for the Folktables size sweep.
+- Yao, K., & Juarez, M. (2025). *SoK: What Makes Private Learning Unfair?* IEEE SaTML 2025. [arXiv:2501.14414](https://arxiv.org/abs/2501.14414) Survey of proposed causes of disparate impact.
+- Demelius, L., Kowald, D., Kopeinik, S., Kern, R., & Trügler, A. (2025). *Private and Fair Machine Learning: Revisiting the Disparate Impact of Differentially Private SGD*. TMLR 2025. [arXiv:2510.01744](https://arxiv.org/abs/2510.01744) Conclusions depend on the metric and hyperparameters; questions Global-Adapt's robustness.
+
+**Datasets, Software**
+
+- Becker, B., & Kohavi, R. (1996). *Adult*. UCI Machine Learning Repository. [doi:10.24432/C5XW20](https://doi.org/10.24432/C5XW20)
+- LeCun, Y., Cortes, C., & Burges, C. J. C. *The MNIST Database of Handwritten Digits*. [Archived project page](https://web.archive.org/web/20191230150738/http://yann.lecun.com/exdb/mnist/)
+- Le Quy, T., Roy, A., Iosifidis, V., Zhang, W., & Ntoutsi, E. (2022). *A Survey on Datasets for Fairness-Aware Machine Learning*. WIREs Data Mining and Knowledge Discovery, e1452. [arXiv:2110.00530](https://arxiv.org/abs/2110.00530). Esipova et al. preprocess Adult as in this survey.
+- Ding, F., Hardt, M., Miller, J., & Schmidt, L. (2021). *Retiring Adult: New Datasets for Fair Machine Learning*. NeurIPS 2021. [arXiv:2108.04884](https://arxiv.org/abs/2108.04884) · package: [socialfoundations/folktables](https://github.com/socialfoundations/folktables)
+- Yousefpour, A., Shilov, I., Sablayrolles, A., Testuggine, D., Prasad, K., Malek, M., Nguyen, J., Ghosh, S., Bharadwaj, A., Zhao, J., Cormode, G., & Mironov, I. (2021). *Opacus: User-Friendly Differential Privacy Library in PyTorch*. PriML Workshop, NeurIPS 2021. [arXiv:2109.12298](https://arxiv.org/abs/2109.12298) · code: [pytorch/opacus](https://github.com/pytorch/opacus)

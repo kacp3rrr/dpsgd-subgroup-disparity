@@ -1,0 +1,169 @@
+{
+ "dataset": "folktables_sex",
+ "method": "dpsgd",
+ "seed": 2,
+ "source": "rerun",
+ "config": {
+  "dataset": "folktables_sex",
+  "method": "dpsgd",
+  "epochs": 20,
+  "lr": 0.2,
+  "batch_size": 256,
+  "sigma": null,
+  "C": 0.5,
+  "Z0": null,
+  "tau": null,
+  "sigma2": null,
+  "eta_Z": null,
+  "delta": 1e-06,
+  "target_epsilon": 3.41,
+  "n_train": 25000
+ },
+ "steps": 1960,
+ "train_counts": [
+  13187,
+  11813
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.6828532567299458
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.6436191062496254
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.7177687632230694
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.7379177008288978
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.7663936038572259
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.7820238632948473
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.7781338220971685
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.7610142997868341
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.7872547163005461
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.7903119057227845
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.7700992790298511
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.7939249037113865
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.8064660419824575
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.7748044946863863
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.7875601620642431
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.7529878193887666
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.7964256012248014
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.7892443619437562
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.7697248725754787
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.7863358242709504
+  }
+ ],
+ "privacy": {
+  "epsilon": 3.408922669288077,
+  "delta": 1e-06,
+  "accountant": "rdp",
+  "q": 0.01020408163265306,
+  "poisson": true,
+  "sigma": 0.982666015625
+ },
+ "final_Z": null,
+ "evaluation": {
+  "overall": {
+   "n": 39133,
+   "accuracy": 0.795364499092102,
+   "loss": 0.7839258313179016,
+   "tn": 19047,
+   "fp": 3964,
+   "fn": 4044,
+   "tp": 12078,
+   "fnr": 0.25083736509117976,
+   "fpr": 0.17226543826865412,
+   "tpr": 0.7491626349088203
+  },
+  "groups": {
+   "Male": {
+    "n": 20743,
+    "accuracy": 0.7899050116539001,
+    "loss": 0.8435911536216736,
+    "tn": 8763,
+    "fp": 2324,
+    "fn": 2034,
+    "tp": 7622,
+    "fnr": 0.21064623032311516,
+    "fpr": 0.2096148642554343,
+    "tpr": 0.7893537696768849
+   },
+   "Female": {
+    "n": 18390,
+    "accuracy": 0.8015225529670715,
+    "loss": 0.7166264057159424,
+    "tn": 10284,
+    "fp": 1640,
+    "fn": 2010,
+    "tp": 4456,
+    "fnr": 0.3108567893597278,
+    "fpr": 0.13753773901375377,
+    "tpr": 0.6891432106402722
+   }
+  }
+ },
+ "provenance": {
+  "python": "3.12.15",
+  "torch": "2.11.0+cu128",
+  "opacus": "1.6.0",
+  "cuda": "12.8",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "git_sha": "afb9ad4c6003b496e00bcd04ad54ac091b1b29f4",
+  "timestamp": "2026-12-04T12:23:20+00:00",
+  "elapsed_s": 11.3
+ }
+}

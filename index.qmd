@@ -4,16 +4,18 @@ subtitle: "Analyzing Differentially Private Stochastic Gradient Descent (DPSGD) 
 author: "Kacper Lisowicz, Yunzhe Zheng, Daniel Lin"
 ---
 
-Training a model with **differential privacy** (DP) guarantees that no single person's record changes the model much. The standard method, **DP-SGD**, does this by capping each example's influence (*clipping*) and adding random *noise*. The guarantee is defined **per record**, but the cost in accuracy is felt **per group**. Overall accuracy can hide that a few groups pay most of it.
+## Abstract 
 
-This project reproduces and analyses Esipova et al., *Disparate Impact in Differential Privacy from Gradient Misalignment* (ICLR 2023). We ask two questions:
+Training a model with **differential privacy** (DP) guarantees that no single person's record changes the model much. The standard method, **DP-SGD**, caps each example's influence (*clipping*) and adds random *noise*. The guarantee holds **per record**, but the accuracy cost is felt **per group**, and overall accuracy can hide that a few groups pay most of it.
 
-1. Does DP-SGD's accuracy cost fall unevenly when a group is **rare** (MNIST) and when it is just **harder to learn** (Adult)? And how does that change on larger, modern census data as the training set grows (Folktables, our extension)?
-2. Does the paper's mitigation, **DPSGD-Global-Adapt**, reduce that unevenness?
+This project reproduces and extends Esipova et al., *Disparate Impact in Differential Privacy from Gradient Misalignment* (ICLR 2023). We ask two questions:
+
+1. Does DP-SGD's accuracy cost fall unevenly when a group is **rare** (MNIST) or just **harder to learn** (Adult)? And how does that change on larger, modern census data as the training set grows (Folktables)?
+2. Does the paper's suggested mitigation strategy, **DPSGD-Global-Adapt**, reduce that unevenness?
 
 ## How we measure it
 
-For each group $k$, the **privacy cost** is $\pi_k$ = accuracy without privacy − accuracy with privacy, in percentage points. The **privacy-cost gap** $\lvert \pi_a - \pi_b \rvert$ is how much more one group pays than the other. The gap is not the plain accuracy difference, because groups can differ in accuracy before any privacy is added.
+For each group $k$, the **privacy cost** $\pi_k$ is its accuracy without privacy minus its accuracy with privacy, in percentage points. The **privacy-cost gap** $\lvert \pi_a - \pi_b \rvert$ is how much more one group pays than the other. Unlike the plain accuracy difference, it ignores gaps that exist before privacy is added.
 
 ## Results
 
@@ -24,8 +26,9 @@ For each group $k$, the **privacy cost** is $\pi_k$ = accuracy without privacy �
 
 The digit 8 is made rare on purpose (~1% of training data).
 
-- **DP-SGD:** the 8 loses about **61 points** of accuracy, the 2 about **9**.
-- **Global-Adapt:** **shrinks** the gap from about 53 to about 13 points, but does not close it.
+- **DP-SGD (lr 0.01):** the 8 loses about **61 points** of accuracy, the 2 about **9**.
+- **Global-Adapt (lr 0.1):** **shrinks** the gap from about 53 to about 13 points, but does not close it.
+- **DP-SGD at lr 0.1:** matches Global-Adapt, with a gap of **14.4 ± 2.4** (ours), but the rare digit keeps a cost.
 :::
 
 ::: {.g-col-12 .g-col-md-6}
@@ -34,8 +37,9 @@ The digit 8 is made rare on purpose (~1% of training data).
 
 Census income prediction, with men and women balanced to equal size.
 
-- **DP-SGD:** costs the harder group (men) about **11 points**, women about **4**.
-- **Global-Adapt:** **nearly closes** the gap (about 0.1 ± 0.2 points).
+- **DP-SGD (lr 0.01):** costs the harder group (men) about **11 points**, women about **4**.
+- **Global-Adapt (lr 0.2):** **nearly closes** the gap (about 0.1 ± 0.2 points).
+- **DP-SGD at lr 0.2:** also nearly closes it (**0.23 ± 0.27**, ours), and stops falling back to "≤ \$50K".
 :::
 
 ::: {.g-col-12 .g-col-md-6 .g-start-md-4}
@@ -44,23 +48,32 @@ Census income prediction, with men and women balanced to equal size.
 
 2018 California census data (195,665 people) at a fixed $\varepsilon = 3.41$, varying training-set size.
 
-- **DP-SGD:** costs men about **10 points** more than women at 5–10k examples, under **1 point** from 50k on.
-- **Global-Adapt:** keeps the gap at or below about **0.6 points** at every size.
+- **DP-SGD (lr 0.01):** costs men about **10 points** more than women at 5–10k examples, under **1 point** from 50k on.
+- **Global-Adapt (lr 0.2):** keeps the gap at or below about **0.6 points** at every size.
+- **DP-SGD at lr 0.2:** keeps it at or below **0.25** at 5k, 25k and full size; the size effect disappears.
 :::
 :::
 
-MNIST and Adult **closely track** the paper's published numbers (hatched bars: Esipova et al.; solid: ours). Folktables has no published DP-SGD target: all its numbers are ours, and it is an extension, not a reproduction.
+MNIST and Adult closely track the paper's published numbers. Folktables has no published DP-SGD target as it's our own extension. The learning rates in parentheses are the paper's; the matched DP-SGD runs reuse Global-Adapt's rather than a tuned one.
 
-## Why it Happens
+## Main finding
 
-- **Large gradients get clipped most.** Examples the model fits poorly produce large gradients, and clipping shrinks those the most.
-- **Clipping changes direction, not just size.** That tilts each update toward the well-fit majority. Esipova et al. call this **gradient misalignment**.
-- **The bias accumulates.** The noise is random and largely averages out over training; the clipping bias is systematic.
-- **Global-Adapt's fix:** it scales *all* gradients by one shared factor, which preserves their relative sizes and the update's direction. It never uses group labels.
+**At the paper's learning rate, DP-SGD's disparity is *consistent with* being largely an undertraining effect.** At lr 0.01 its clipped steps are small, so the model gets little past the majority answer, and the group with the most left to learn pays the most. At Global-Adapt's larger learning rate, DP-SGD's gap disappears on Adult (0.23 ± 0.27) and Folktables (at most 0.25) and shrinks on MNIST (14.4 ± 2.4), matching Global-Adapt each time. The rare MNIST digit keeps a cost that the larger learning rate does not remove, *consistent with* Sanyal et al. (2022), who argue that part of such a gap is fundamental.
 
-Our results so far are *consistent with* this explanation. Testing it directly is the next step. On Folktables, the large gaps appear when DP-SGD falls back to the majority answer, which happens with small training sets. There, the cost comes almost entirely from clipping rather than noise: the gap barely changes between $\varepsilon = 0.5$ and 8. Because every run trains for 20 epochs, data size and training length also grow together in that sweep.
+**In relation to the literature:** we reproduce the paper's results, but its DP-SGD vs Global-Adapt comparison is confounded by learning rate in the settings we tested (MNIST, Adult and Folktables at the paper's other hyperparameters). That is *consistent with* the paper's own remark that magnitude error can be compensated by the learning rate, and with Demelius et al. (2025).
 
-## Next Steps
-- Mechanism experiments with per-group clipping and gradient angles.
-- Smaller checks: Adult at its natural sex ratio, and a matched-learning-rate check of Global-Adapt vs DP-SGD. On Folktables, the non-private baseline has already been checked at Global-Adapt's learning rate; the gap conclusions hold.
-- Folktables follow-up, with a size sweep at a fixed number of training steps, to separate data size from training length.
+More details about our findings are in the [conclusions page](conclusions.qmd).
+
+## Understanding the mechanism behind disparity
+
+**The hard-to-train group gets clipped the most.** Examples the model fits poorly have large gradients, and clipping cuts those the most. Clipping shrinks and turns the update, tilting it toward the well-fit majority (what Esipova et al. call gradient misalignment).
+The step size decides how much that hurts. At lr 0.01 the clipped steps are too small for the model to learn its way out, whereas at a larger learning rate, most of that gap disappears.
+
+One of the main points made in Esipova et al. is that **the added noise isn't the problem**. It averages out over training, whereas the cost comes from clipping (on MNIST, clipping without noise matches full DP-SGD; on Folktables, the gap barely changes between $\varepsilon = 0.5$ and 8).
+This is where DPSGD-Global-Adapt helps, as it scales all gradients by one shared factor, retaining the update's overall direction. In our runs, DP-SGD at the same learning rate performed just as well.
+
+More details about the mechanism behind subgroup disparity in DPSGD are in the [mechanism page](notebooks/03_mechanism.html) .
+
+<!-- ## Next Steps
+- A smaller check: Adult at its natural sex ratio.
+- The planned fixed-steps Folktables size sweep is superseded: at lr 0.2, DP-SGD's gap shows no size effect to separate. -->

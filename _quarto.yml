@@ -4,6 +4,7 @@ project:
   render:
     - index.qmd
     - about.qmd
+    - conclusions.qmd
     - notebooks/*.ipynb
 
 website:
@@ -18,8 +19,10 @@ website:
         text: Adult
       - href: notebooks/05_folktables.ipynb
         text: Folktables
-      - href: about.qmd
-        text: About
+      - href: notebooks/03_mechanism.ipynb
+        text: Mechanism
+      - href: conclusions.qmd
+        text: Conclusions
   page-navigation: true
   page-footer:
     center: "Reproduction and Expansion of Esipova et al. (ICLR 2023) · By Kacper Lisowicz, Yunzhe Zheng, and Daniel Lin"

@@ -52,5 +52,4 @@ dpsgd-subgroup-disparity/
 
 ## TODO's
 
-- Get live site running
-- Folktables size sweep at a fixed number of training steps, to separate data size from training length, and be able to make the claim that disparity scales down with input size
+- Folktables fixed-steps size sweep: superseded. At lr 0.2, DP-SGD's gap shows no size effect to separate (matched-learning-rate check, Dec 2026)
