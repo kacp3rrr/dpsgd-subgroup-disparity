@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,14 +78,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d73632b6edfcf2cb5865c4f049755b27.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-49c787a6c175d90e42264fbd7996148e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-10b3e3e28695980afac6016d0cb778bd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-55aa978c2705baeac2feb961c3f7a1b0.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-10b3e3e28695980afac6016d0cb778bd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-dc1fea3c55676f3ff3570801747a2001.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-46ece81a3b1e3dc27f43e6522a6a0ff7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-87e8e4b90120d939e1a5bd1faf1b8e2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-328247d020bc623de1277161554f3785.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-87e8e4b90120d939e1a5bd1faf1b8e2d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -436,7 +436,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dpdisparity <span class="im">import</span> analysis <span class="im">as</span> A, plots, runner</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"legacy"</span>  <span class="co"># "legacy" = frozen dp-testing runs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SOURCE <span class="op">=</span> <span class="st">"legacy"</span>  <span class="co"># "legacy" = frozen test runs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.551683Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.551558Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.557253Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.556967Z&quot;}}" data-execution_count="2">
@@ -444,7 +444,7 @@ window.Quarto = {
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>A.settings_table(<span class="st">"mnist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-mnist-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.551683Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.551558Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.557253Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.556967Z&quot;}}" data-execution_count="2">
+<div id="tbl-mnist-settings" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.551683Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.551558Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.557253Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.556967Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-settings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
@@ -537,7 +537,7 @@ Table&nbsp;1: Hyperparameters per method (Esipova et al., App. B).
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>acc[(acc.method <span class="op">==</span> <span class="st">"nonprivate"</span>) <span class="op">&amp;</span> acc.group.isin([<span class="st">"2"</span>, <span class="st">"8"</span>])].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-mnist-phase1" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.572102Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.572033Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.575448Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.574979Z&quot;}}" data-execution_count="4">
+<div id="tbl-mnist-phase1" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.572102Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.572033Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.575448Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.574979Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-phase1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Non-private test accuracy (%), mean ± SE over 5 seeds (ours).
@@ -716,7 +716,7 @@ Figure&nbsp;4: Privacy-cost gap <span class="math inline">\(\lvert \pi_2 - \pi_8
 <span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">|</span> lr_rows(runner.load(<span class="st">"mnist"</span>, <span class="st">"rerun"</span>, lr<span class="op">=</span><span class="fl">0.1</span>), <span class="fl">0.1</span>, [<span class="st">"nonprivate"</span>, <span class="st">"dpsgd"</span>, <span class="st">"global_adapt"</span>], <span class="st">"mnist"</span>, [<span class="st">"2"</span>, <span class="st">"8"</span>], <span class="dv">1</span>)</span>
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>             ).T.rename_axis([<span class="st">"method"</span>, <span class="st">"lr"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-mnist-lr" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.912042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.911959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.932844Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.932656Z&quot;}}" data-execution_count="9">
+<div id="tbl-mnist-lr" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-04T12:54:08.912042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-04T12:54:08.911959Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-04T12:54:08.932844Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-04T12:54:08.932656Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnist-lr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: DP-SGD and the non-private model at the paper’s learning rate (0.01) and at Global-Adapt’s (0.1); each gap is against the non-private model at the same rate (ours, this repository’s reruns; mean ± SE over 5 seeds).
