@@ -43,13 +43,6 @@ quarto preview            # live-preview the site
 quarto render             # build the site into _site/
 ```
 
-**How results flow:**
-
-- **Training.** Every run is saved as JSON under `results/`. `scripts/sweep.py` and the notebooks reuse a saved run when its config matches and train only what is missing. A non-preset learning rate is stored as its own variant (e.g. `lr0.1/`, `n5000_lr0.2/`), so it never overwrites a preset run. Run `uv run python scripts/sweep.py --help` for all options.
-- **Mechanism page.** Its training logs and ablations are cached in `results/mechanism/`. They are defined in `notebooks/03_mechanism.ipynb`, not in the package. Regenerating the ablations needs a CUDA GPU.
-- **Rendering.** The site renders from the outputs saved in each notebook (`execute: enabled: false` in `_quarto.yml`), so `quarto render` needs neither Python nor a GPU. After changing results, re-run the notebook and save it to update its page.
-- **Publishing.** Pushing to `main` publishes the site to GitHub Pages via `.github/workflows/publish.yml`.
-
 **Retraining every run on the site** (a GPU is recommended for MNIST and Folktables):
 
 ```bash
