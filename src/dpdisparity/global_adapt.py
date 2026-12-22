@@ -47,7 +47,7 @@ class GlobalAdaptOptimizer(DPOptimizer):
         return loss
 
     def _update_Z(self):
-        # Uses the Z that scaled this batch, after the parameter step (as in dp-testing / Alg. 2).
+        # Uses the Z that scaled this batch, after the parameter step (as in the test runs / Alg. 2).
         # Divides by the realized batch size; whether fair-dp uses the expected size is an open check.
         count = (self._norms > self.tau * self.Z).sum().item()
         noise = torch.normal(0.0, self.sigma2, (1,), generator=self.generator).item()

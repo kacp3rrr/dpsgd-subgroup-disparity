@@ -20,7 +20,7 @@ from .config import ROOT, RunCfg
 from .global_adapt import GlobalAdaptOptimizer
 from .models import build_model
 
-# Training-RNG offsets per method (as dp-testing's Adult runs). The data subset and initial
+# Training-RNG offsets per method (as in the Adult test runs). The data subset and initial
 # weights depend only on the seed, so methods are paired within a seed.
 SEED_OFFSET = {"nonprivate": 1000, "dpsgd": 2000, "global_adapt": 4000}
 

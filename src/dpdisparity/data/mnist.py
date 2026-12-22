@@ -16,7 +16,7 @@ def load_mnist(seed: int, keep_eight: float = 0.09, data_dir=DATA_DIR) -> dict:
     train = datasets.MNIST(str(data_dir), train=True, download=True)
     test = datasets.MNIST(str(data_dir), train=False, download=True)
 
-    # Same draw sequence as dp-testing / the authors: one random.random() per 8, in index order.
+    # Same draw sequence as the test runs / the authors: one random.random() per 8, in index order.
     rng = random.Random(seed)
     keep = [i for i, y in enumerate(train.targets.tolist()) if y != 8 or rng.random() <= keep_eight]
 

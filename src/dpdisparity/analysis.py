@@ -3,7 +3,7 @@
 Definitions (CONTEXT.md §4):
   privacy cost      pi_k = A_k(non-private) - A_k(private), paired by seed
   privacy-cost gap  |pi_a - pi_b|: reported as |mean over seeds of (pi_a - pi_b)|, with the SE of that
-                    per-seed difference. dp-testing's mean of per-seed |.| is kept as `gap_abs_mean`.
+                    per-seed difference. The test runs' mean of per-seed |.| is kept as `gap_abs_mean`.
 SE = SD / sqrt(n_seeds), matching the paper's ± convention.
 """
 
@@ -110,7 +110,7 @@ def settings_table(dataset: str) -> pd.DataFrame:
 
 
 def headline(results: list[dict], dataset: str) -> pd.Series:
-    """Key numbers (means over seeds) for comparing two sets of runs, e.g. dp-testing vs a rerun."""
+    """Key numbers (means over seeds) for comparing two sets of runs, e.g. test runs vs a rerun."""
     a, b = GROUPS[dataset]
     df = to_frame(results)
     acc = df.groupby(["method", "group"]).accuracy.mean()

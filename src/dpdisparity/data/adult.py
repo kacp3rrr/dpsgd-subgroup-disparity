@@ -1,6 +1,6 @@
 """UCI Adult, sex-balanced (Esipova et al., 2023, App. B.1, following Le Quy et al. 2022 / Xu et al. 2021).
 
-Pipeline (ported unchanged from dp-testing):
+Pipeline (ported unchanged from the test runs):
 48,842 raw rows -> drop rows with '?' -> 45,222 (30,527 male, 14,695 female) -> drop fnlwgt ->
 standardize 5 numeric columns over the full complete-case pool (ddof=1) -> race to white/non-white ->
 keep every woman and each man with p = 14695/30527 (~14.7k per sex) -> one-hot 6 categoricals ->
@@ -63,7 +63,7 @@ def load_adult(seed: int, data_dir=DATA_DIR) -> dict:
     df["sex"] = (df["sex"] == "Female").astype(np.int64)
     df["race"] = (df["race"] != "White").astype(np.int64)
 
-    # Balance by sex. Same draw sequence as dp-testing: one rng.random() per row, in row order.
+    # Balance by sex. Same draw sequence as the test runs: one rng.random() per row, in row order.
     rng = random.Random(seed)
     p_keep = np.where(df["sex"] == 1, 1.0, n_female / n_male)
     df = df[np.array([rng.random() for _ in range(len(df))]) <= p_keep].reset_index(drop=True)

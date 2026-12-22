@@ -35,11 +35,11 @@ def test_privacy_cost_gap_is_not_raw_gap():
 
 
 @pytest.mark.skipif(not (DATA_DIR / "adult.data").exists(), reason="Adult not downloaded")
-def test_adult_split_matches_dp_testing():
+def test_adult_split_matches_test_runs():
     from dpdisparity.data import load_adult
     d = load_adult(seed=0)
     assert d["meta"]["input_dim"] == 98
-    assert d["meta"]["train_counts"] == [11719, 11765]  # dp-testing pairing_seed_0.json
+    assert d["meta"]["train_counts"] == [11719, 11765]  # test runs' pairing_seed_0.json
     assert len(d["y_test"]) == 5871
 
 

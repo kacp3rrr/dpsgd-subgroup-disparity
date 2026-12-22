@@ -1,7 +1,7 @@
-"""Load results: frozen dp-testing runs (results/legacy/) or this repo's reruns (results/<dataset>/).
+"""Load results: frozen test runs (results/legacy/) or this repo's reruns (results/<dataset>/).
 
-Legacy files are unmodified copies of dp-testing/results/{mnist,adult}/phase{1,2,4}_seed_{0-4}.json
-(dp-testing commit 8ae750c). They are translated on read into the same shape `train.train` writes.
+Legacy files are unmodified copies of the test runs' results/{mnist,adult}/phase{1,2,4}_seed_{0-4}.json
+(test-run commit 8ae750c). They are translated on read into the same shape `train.train` writes.
 """
 
 import json
@@ -68,7 +68,7 @@ def _legacy_common(r: dict, dataset: str) -> dict:
     method = PHASE_METHOD[r["phase"]]
     eps = r.get("achieved_epsilon")
     return {
-        "dataset": dataset, "method": method, "seed": r["seed"], "source": "dp-testing",
+        "dataset": dataset, "method": method, "seed": r["seed"], "source": "test-runs",
         "config": preset(dataset, method).asdict(), "final_Z": r.get("final_Z"),
         "privacy": None if eps is None else {"epsilon": eps, "delta": r.get("target_delta", r.get("delta")),
                                              "accountant": "rdp", "q": r.get("sample_rate_q"), "poisson": True},
